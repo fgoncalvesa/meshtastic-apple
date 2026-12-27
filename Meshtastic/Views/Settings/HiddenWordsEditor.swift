@@ -45,7 +45,7 @@ struct HiddenWordsEditor: View {
 			.navigationTitle("Hidden Words")
 			.navigationBarTitleDisplayMode(.inline)
 			.toolbar {
-				ToolbarItem(placement: .topBarLeading) {
+				ToolbarItem(placement: .topBarTrailing) {
 					EditButton()
 				}
 			}

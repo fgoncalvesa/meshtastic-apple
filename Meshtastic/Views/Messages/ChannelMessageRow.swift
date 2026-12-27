@@ -127,7 +127,6 @@ struct ChannelMessageRow: View {
 		.buttonStyle(.plain)
 		.padding(.horizontal)
 		.accessibilityHint(String(localized: "Shows the message", comment: "VoiceOver hint: reveals a message hidden by the word list"))
-		.id(message.messageId)
 	}
 
 	@ViewBuilder private var rowContent: some View {

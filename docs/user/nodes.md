@@ -52,13 +52,13 @@ Each node is configured with a role that determines how it behaves on the mesh. 
 
 ## Complete Node Row Examples
 
-The full node row shows the circle avatar, battery level, encryption status, last-heard time, device role, signal strength, and log indicators all at once.
+The full node row shows the circle avatar, battery level, encryption status, last-heard time, device role and channel. A node your radio hears without a relay says **Direct** with its signal, such as **Direct · Good**; any other node says how many hops away it is, such as **2 hops**.
 
 A node that has set a status message shows it under its name, after a notes icon: up to two lines in the full row, one line in the compact row. The row shows a new status as soon as it arrives from the mesh or you save one.
 
 A node with a PM2.5 sensor also shows its US EPA air quality index under the battery level, for example **AQI 92**, with a dot in the category color (green for Good, yellow for Moderate, and so on up to Hazardous). It's the same NowCast AQI as the AQI tile in the node's details, worked out from the last 12 hours of PM2.5 readings and refreshed at most every two minutes. It shows only once there's enough recent history for a NowCast, and it goes away when that tile would: a NowCast needs readings in two of the last three clock hours, so the AQI hides at the top of the first hour where the node's readings no longer cover that, even with the list left open. In the compact row it sits in the icon strip and follows the **Log Icons** setting.
 
-The signal meter shown here (and on a node's detail screen) rates link quality from SNR relative to your radio preset — using your radio's recently reported noise floor when available — and the strength bar and the SNR text color always reflect the same rating. See [Signal Meter](signal-meter.md) for how it works.
+The signal rating shown here (and on a node's detail screen) rates link quality from SNR relative to your radio preset — using your radio's recently reported noise floor when available — and the strength bar and the SNR text color always reflect the same rating. See [Signal Meter](signal-meter.md) for how it works.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../assets/screenshots/standard_directConnected_dark.png" />
@@ -76,6 +76,8 @@ The signal meter shown here (and on a node's detail screen) rates link quality f
 </picture>
 
 ## Compact Node Row Examples
+
+The compact row can also show one icon for each kind of log the node has. Choose what it shows in **Settings → App Settings → Node Layout**.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../assets/screenshots/compact_directConnected_allInfo_dark.png" />
@@ -124,7 +126,7 @@ Long-press any node in the list to access quick actions:
 - **Trace Route** — discover the path messages take to reach this node (see [Trace Routes](traceroute.md))
 - **Open Mesh View** — find the node through the camera (see [Mesh View](#mesh-view)); on an iPhone or iPad with a compass, for a node with a position
 - **Ignore / Remove from ignored** — hide this node from normal views
-- **Remove** — remove the node from your local database
+- **Delete Node** — remove the node and its history from the app and your radio
 
 Open a node and choose **Track in Live Activity** to keep it on your Lock Screen and in the Dynamic Island: its battery, signal, when it was last heard and how far away it is. See [Live Activity](bluetooth.md#live-activity).
 
@@ -136,7 +138,7 @@ Display names are stored only on this device and are never sent over the mesh, s
 
 ## Filtering & Search
 
-Tap the filter icon above the list to narrow which nodes are shown. Filters apply across the Nodes list, the contacts picker in Messages, and the map, so a filter set in one place takes effect everywhere.
+Tap **Filter** under the search field to narrow which nodes are shown. Filters apply across the Nodes list, the contacts picker in Messages, and the map, so a filter set in one place takes effect everywhere.
 
 | Filter | What it shows |
 |--------|---------------|
@@ -154,9 +156,11 @@ Filters are **remembered between launches** — the app reopens with the same fi
 
 The map has one additional filter of its own — **Precise Locations Only**, which hides nodes reporting an approximate (reduced-precision) location. See [Map & Waypoints](map.md) for details.
 
+When a search or filter leaves nothing to show, the list says so and offers **Clear Filters** and **Clear Search**.
+
 ## Sorting
 
-Tap the arrows icon next to the filter icon to choose the order of the node list. The choice is remembered between launches and only affects the Nodes list.
+The button under the search field shows the current order, such as **Last Heard**. Tap it to choose another order for the node list. The choice is remembered between launches and only affects the Nodes list.
 
 | Order | What comes first |
 |-------|------------------|
@@ -173,7 +177,7 @@ Downloaded offline maps include the local road network. Pedestrian streets rende
 
 ## Additional Icons
 
-Tap a node and scroll to the Logs section for detailed metrics:
+Tap a node and scroll to the Logs section for detailed metrics. Only logs that have data are listed:
 
 | Log | Description |
 |-----|-------------|
@@ -187,7 +191,7 @@ Tap a node and scroll to the Logs section for detailed metrics:
 
 ### Requesting Telemetry
 
-Since firmware 2.7.13 nodes don't broadcast telemetry by default, so asking is often the only way to see a node's readings. For another node, while you're connected, the Device Metrics, Environment Metrics, Air Quality Metrics, Power Metrics and Local Stats logs each have a request button (`arrow.clockwise`) beside them. Tapping it asks the node for that kind of reading and says the request was sent; each kind can be asked again after 30 seconds. The reply shows in node details and in that log, and a log with nothing in it yet opens once the reply arrives. If the mesh reports that the request failed, for example because the node has no such sensor or couldn't be reached, the app says so with the node, the kind of reading and the reason, even if you've left the node.
+Since firmware 2.7.13 nodes don't broadcast telemetry by default, so asking is often the only way to see a node's readings. For another node, while you're connected, the Device Metrics, Environment Metrics, Air Quality Metrics, Power Metrics and Local Stats logs each have a request button (`arrow.clockwise`) beside them. Readings the node has no log for yet are under **Request Telemetry** at the end of the section. Tapping it asks the node for that kind of reading and says the request was sent; each kind can be asked again after 30 seconds. The reply shows in node details and in that log, and a log with nothing in it yet opens once the reply arrives. If the mesh reports that the request failed, for example because the node has no such sensor or couldn't be reached, the app says so with the node, the kind of reading and the reason, even if you've left the node.
 
 Linux nodes running `meshtasticd` also have a **Host Metrics Log** (`server.rack`) with its own request button. Host metrics are the computer's uptime, free memory, load average (1, 5 and 15 minutes), free disk space and an optional note set on the node. The newest reading also shows in a **Host** section in node details.
 
@@ -206,7 +210,7 @@ Noise floor is displayed in dBm when the node reports it. Treat it as a directio
 
 ## Node Detail View
 
-Tap any node to see the full detail view with hardware info, signal metrics, environment sensors, and log navigation:
+Tap any node to open its details. The name, last-heard time, signal or hops and battery come first, then the actions used most: **Message**, **Add to favorites** and **Trace Route**. Below them are the node's details, sensor readings, logs, other actions and administration, with the hardware picture and links at the end:
 
 ![Node Detail](../assets/screenshots/nodeDetail.png)
 

@@ -107,28 +107,30 @@ struct ChannelMessageRow: View {
 		// the message is no longer live; the List drops it on its next rebuild. Mirrors the NodeListItem
 		// guard.
 		if message.modelContext != nil && !message.isDeleted {
-			if isCollapsed {
-				collapsedContent
-			} else {
-				rowContent
-			}
+			rowContent
 		} else {
 			EmptyView()
 		}
 	}
 
-	private var collapsedContent: some View {
-		Button {
+	/// Stands in for the bubble of a message the word list hides.
+	private var hiddenMessageButton: some View {
+		let text = String(localized: "Message hidden by your word list")
+		let sender = message.fromUser?.displayLongName ?? "Unknown".localized
+		return Button {
 			isRevealed = true
 		} label: {
-			Label("Message hidden by your word list", systemImage: "eye.slash")
-				.font(.footnote)
-				.foregroundColor(.onSurfaceVariant)
-				.frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
-				.contentShape(Rectangle())
+			HStack(alignment: .firstTextBaseline, spacing: 6) {
+				Image(systemName: "eye.slash")
+					.imageScale(.small)
+				Text(text)
+					.italic()
+					.multilineTextAlignment(.leading)
+			}
+			.messagePill()
 		}
 		.buttonStyle(.plain)
-		.padding(.horizontal)
+		.accessibilityLabel(String(localized: "Message from \(sender): \(text)", comment: "VoiceOver: label for a received message. First value is the sender, second is the message text"))
 		.accessibilityHint(String(localized: "Shows the message", comment: "VoiceOver hint: reveals a message hidden by the word list"))
 	}
 
@@ -139,48 +141,15 @@ struct ChannelMessageRow: View {
 			if message.displayTimestamp(aboveMessage: previousMessage) {
 				Text(message.timestamp.formatted(date: .abbreviated, time: .shortened))
 					.font(.caption)
-					.foregroundColor(.gray)
+					.foregroundStyle(Color.onSurfaceVariant)
 					.frame(maxWidth: .infinity, alignment: .center)
 					.padding(.vertical, 5)
 			}
-			
-			// Reply Message Block
-			if message.replyID > 0 {
-				HStack {
-					Spacer(minLength: isCurrentUser ? 50 : 0)
-					
-					Button {
-						if let messageNum = replyMessage?.messageId {
-							withAnimation(.easeInOut(duration: 0.5)) {
-								messageToHighlight = messageNum
-							}
-							scrollView.scrollTo(messageNum, anchor: .center)
-							Task {
-								DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) {
-									// Only clear if this jump's highlight is still the active one — a search
-									// (or later jump) may have moved the highlight elsewhere in the meantime.
-									if messageToHighlight == messageNum {
-										withAnimation(.easeInOut(duration: 0.5)) {
-											messageToHighlight = -1
-										}
-									}
-								}
-							}
-						}
-					} label: {
-						Text(replyMessage?.displayedPayload ?? "EMPTY MESSAGE").foregroundColor(.accentColor).font(.caption2)
-							.padding(10)
-							.overlay(RoundedRectangle(cornerRadius: 18).stroke(Color.blue, lineWidth: 0.5))
-						Image(systemName: "arrowshape.turn.up.left.fill")
-							.symbolRenderingMode(.hierarchical).imageScale(.large)
-							.foregroundColor(.accentColor).padding(.trailing)
-					}
-					.accessibilityLabel(String(localized: "Replying to: \(replyMessage?.displayedPayload ?? "EMPTY MESSAGE")", comment: "VoiceOver: button that jumps to the quoted message being replied to. %@ is the quoted text"))
-					if !isCurrentUser { Spacer(minLength: 50) }
-				}
-			}
+
 			// Main Message Row Content
-			HStack(alignment: .bottom) {
+			// The default spacing depends on what the row holds, which put a hidden message's
+			// stand-in further right than the bubbles around it.
+			HStack(alignment: .bottom, spacing: isCollapsed ? 0 : nil) {
 				if isCurrentUser { Spacer(minLength: 50) }
 				// Node Detail Tap
 				if !isCurrentUser {
@@ -191,50 +160,54 @@ struct ChannelMessageRow: View {
 					.padding(.all, 5).offset(y: -7)
 				}
 				
-				VStack(alignment: isCurrentUser ? .trailing : .leading) {
+				VStack(alignment: isCurrentUser ? .trailing : .leading, spacing: 4) {
 					let deliveryStatus = isCurrentUser ? message.deliveryStatus(isDirectMessage: false) : nil
 					let isDetectionSensorMessage = message.isDetectionSensorMessage(destination: .channel(channel))
 					
 					// Sender Name Header
 					if !isCurrentUser && message.fromUser != nil {
-						Text("\(message.fromUser?.displayLongName ?? "Unknown".localized ) (\(message.fromUser?.userId ?? "?"))")
-							.font(.caption).foregroundColor(.gray).offset(y: 8)
+						Text(message.fromUser?.displayLongName ?? "Unknown".localized)
+							.font(.caption)
+							.foregroundStyle(Color.onSurfaceVariant)
+							.lineLimit(1)
 							.accessibilityHidden(true) // Folded into the message bubble's combined label
 					}
 					
-					// Message Bubble
-					HStack {
-						MessageText(
-							message: message,
-							tapBackDestination: .channel(channel),
-							isCurrentUser: isCurrentUser
-						) {
-							self.replyMessageId = message.messageId
-							self.messageFieldFocused = true
-						} onTapback: {
-							onTapback(message)
-						} onDelete: {
-							onDelete(message)
+					if isCollapsed {
+						hiddenMessageButton
+					} else {
+						if message.replyID > 0 {
+							ReplyQuote(text: ReplyQuote.text(of: replyMessage), onTap: jumpToOriginal)
 						}
-						.accessibilityElement(children: .combine)
-						.accessibilityLabel(messageAccessibilityLabel)
-						
-						if let deliveryStatus, deliveryStatus.canRetry {
-							RetryButton(
+
+						// Message Bubble
+						HStack {
+							MessageText(
+								message: message,
+								tapBackDestination: .channel(channel),
+								isCurrentUser: isCurrentUser
+							) {
+								self.replyMessageId = message.messageId
+								self.messageFieldFocused = true
+							} onTapback: {
+								onTapback(message)
+							} onDelete: {
+								onDelete(message)
+							}
+							.accessibilityElement(children: .combine)
+							.accessibilityLabel(messageAccessibilityLabel)
+						}
+					
+						TapbackResponses(tapbacks: tapbacks)
+					
+						// ACK Status / Error
+						if let deliveryStatus, !isDetectionSensorMessage || deliveryStatus.canRetry {
+							MessageDeliveryFooter(
 								message: message,
 								destination: .channel(channel),
 								status: deliveryStatus,
 								onMessageSent: onMessageRetried
 							)
-						}
-					}
-					
-					TapbackResponses(tapbacks: tapbacks)
-					
-					// ACK Status / Error
-					HStack {
-						if let deliveryStatus, !isDetectionSensorMessage {
-							MessageDeliveryStatusLabel(status: deliveryStatus)
 						}
 					}
 				}
@@ -253,5 +226,22 @@ struct ChannelMessageRow: View {
 				.padding(.horizontal, 4)
 		)
 		.animation(.easeInOut(duration: 0.3), value: messageToHighlight)
+	}
+
+	private func jumpToOriginal() {
+		guard let messageNum = replyMessage?.messageId else { return }
+		withAnimation(.easeInOut(duration: 0.5)) {
+			messageToHighlight = messageNum
+		}
+		scrollView.scrollTo(messageNum, anchor: .center)
+		DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) {
+			// Only clear if this jump's highlight is still the active one — a search
+			// (or later jump) may have moved the highlight elsewhere in the meantime.
+			if messageToHighlight == messageNum {
+				withAnimation(.easeInOut(duration: 0.5)) {
+					messageToHighlight = -1
+				}
+			}
+		}
 	}
 }

@@ -16,6 +16,7 @@ import OSLog
 struct Connect: View {
 	
 	@Environment(\.modelContext) private var context
+	@Environment(\.dynamicTypeSize) private var dynamicTypeSize
 	@EnvironmentObject var accessoryManager: AccessoryManager
 	@EnvironmentObject var lockdown: LockdownCoordinator
 	@Environment(\.openURL) private var openURL
@@ -134,6 +135,18 @@ struct Connect: View {
 #endif
 	}
 
+	/// The radio's picture beside its details, or above them when the text is very large.
+	private var cardLayout: AnyLayout {
+		dynamicTypeSize.isAccessibilitySize
+			? AnyLayout(VStackLayout(alignment: .leading, spacing: 12))
+			: AnyLayout(HStackLayout())
+	}
+
+	/// Stops the attempt while connecting, and drops the radio once connected.
+	private var disconnectTitle: LocalizedStringKey {
+		accessoryManager.isConnected ? "Disconnect" : "Cancel"
+	}
+
 	var body: some View {
 		NavigationStack {
 			List {
@@ -145,7 +158,7 @@ struct Connect: View {
 						if let connectedDevice = accessoryManager.activeConnection?.device,
 						   accessoryManager.isConnected || accessoryManager.isConnecting {
 							VStack(alignment: .leading) {
-								HStack {
+								cardLayout {
 									VStack(alignment: .center) {
 										CircleText(text: safeNode?.user?.shortName?.addingVariationSelectors ?? "?", color: Color(UIColor(hex: UInt32(safeNode?.num ?? 0))), circleSize: 90)
 											.padding(.trailing, 5)
@@ -154,11 +167,12 @@ struct Connect: View {
 												.padding(.trailing, 5)
 										}
 									}
-									.padding(.trailing)
 									VStack(alignment: .leading) {
 										if safeNode != nil {
 											HStack {
-												Text((connectedDevice.num.flatMap(NodeDisplayNameStore.displayName(for:)) ?? connectedDevice.longName)?.addingVariationSelectors ?? "Unknown".localized).font(.title2)
+												Text((connectedDevice.num.flatMap(NodeDisplayNameStore.displayName(for:)) ?? connectedDevice.longName)?.addingVariationSelectors ?? "Unknown".localized)
+													.font(.title2.weight(.semibold))
+													.foregroundColor(.primary)
 												if connectedDevice.wasRestored {
 													Circle()
 														.fill(Color.gray)
@@ -166,10 +180,12 @@ struct Connect: View {
 												}
 											}
 										}
-										Text("Connection Name").font(.callout)+Text(": \(connectedDevice.name.addingVariationSelectors)")
-											.font(.callout).foregroundColor(Color.gray)
+										if safeNode == nil || connectedDevice.name != connectedDevice.longName {
+											Text("Connection Name").font(.callout)+Text(": \(connectedDevice.name.addingVariationSelectors)")
+												.font(.callout).foregroundColor(Color.onSurfaceVariant)
+										}
 										HStack(alignment: .firstTextBaseline) {
-											TransportIcon(transportType: connectedDevice.transportType)
+											TransportIcon(transportType: connectedDevice.transportType, isConnected: accessoryManager.state == .subscribed)
 											if connectedDevice.transportType == .ble {
 												connectedDevice.getSignalStrength().map { SignalStrengthIndicator(signalStrength: $0, width: 5, height: 20) }
 											}
@@ -178,14 +194,14 @@ struct Connect: View {
 										.padding(0)
 										if safeNode != nil {
 											Text("Firmware Version").font(.callout)+Text(": \(safeNode?.metadata?.firmwareVersion ?? "Unknown".localized)")
-												.font(.callout).foregroundColor(Color.gray)
+												.font(.callout).foregroundColor(Color.onSurfaceVariant)
 										}
 										if let presetName {
 											// The preset names are a known, short set — the longest `ModemPresets`
 											// renders is "Long Range - Moderate" — so they get one line and shrink
 											// to fit rather than wrapping the row in this narrow column.
 											(Text("Preset").font(.callout)+Text(": \(presetName)")
-												.font(.callout).foregroundColor(Color.gray))
+												.font(.callout).foregroundColor(Color.onSurfaceVariant))
 												.lineLimit(1)
 												.minimumScaleFactor(0.6)
 										}
@@ -203,7 +219,7 @@ struct Connect: View {
 																.font(.headline)
 															Image(systemName: "chevron.right")
 																.font(.caption2)
-																.foregroundColor(.gray)
+																.foregroundColor(Color.onSurfaceVariant)
 														}
 														EventFirmwareIcon(
 															edition: eventPresentation.edition,
@@ -223,13 +239,13 @@ struct Connect: View {
 												Text("Firmware Edition").font(.callout)
 													+ Text(": \(eventFirmware?.displayName ?? accessoryManager.firmwareEdition.name)")
 													.font(.callout)
-													.foregroundColor(Color.gray)
+													.foregroundColor(Color.onSurfaceVariant)
 											}
 										}
 										switch accessoryManager.state {
 										case .subscribed:
-											Text("Subscribed").font(.callout)
-												.foregroundColor(.green)
+											// The line with the Bluetooth, Wi-Fi or USB symbol says it.
+											EmptyView()
 										case .retrievingDatabase(let nodeCount):
 											HStack {
 												Image(systemName: "square.stack.3d.down.forward")
@@ -264,7 +280,7 @@ struct Connect: View {
 													.symbolEffect(.variableColor.reversing.cumulative, options: .repeat(20).speed(3))
 													.foregroundColor(.orange)
 												Text("Communicating").font(.callout)
-													.foregroundColor(.orange)
+													.foregroundColor(.warningText)
 											}
 											.accessibilityElement(children: .combine)
 										case .retrying(let attempt):
@@ -274,7 +290,7 @@ struct Connect: View {
 													.symbolEffect(.variableColor.reversing.cumulative, options: .repeat(20).speed(3))
 													.foregroundColor(.orange)
 												Text("Retrying (attempt \(attempt))").font(.callout)
-													.foregroundColor(.orange)
+													.foregroundColor(.warningText)
 											}
 											.accessibilityElement(children: .combine)
 										default:
@@ -284,7 +300,7 @@ struct Connect: View {
 								}
 							}
 							.font(.caption)
-							.foregroundColor(Color.gray)
+							.foregroundColor(Color.onSurfaceVariant)
 							.padding([.top])
 							.contextMenu {
 								
@@ -313,7 +329,7 @@ struct Connect: View {
 												}
 											}
 										} label: {
-											Label("Disconnect", systemImage: "antenna.radiowaves.left.and.right.slash")
+											Label(disconnectTitle, systemImage: accessoryManager.isConnected ? "antenna.radiowaves.left.and.right.slash" : "xmark")
 										}
 										Button(role: .destructive) {
 											// Re-check liveness at tap time: the menu-captured `node` can fault if
@@ -346,7 +362,7 @@ struct Connect: View {
 											Text("Region not set")
 												.font(.caption)
 										}
-										.foregroundColor(.red)
+										.foregroundColor(.errorText)
 									} else {
 										Label("Edit Radio Settings", systemImage: "slider.horizontal.3")
 											.font(.callout)
@@ -367,17 +383,19 @@ struct Connect: View {
 										.padding(.trailing)
 									switch accessoryManager.state {
 									case .connecting, .communicating:
-										Text("Connecting . .")
+										Text("Connecting…")
 											.font(.title2)
-											.foregroundColor(.orange)
+											.lineLimit(1)
+											.minimumScaleFactor(0.7)
+											.foregroundColor(.warningText)
 									case .retrievingDatabase:
-										Text("Retreiving nodes . .")
+										Text("Retrieving nodes")
 											.font(.callout)
-											.foregroundColor(.orange)
+											.foregroundColor(.warningText)
 									case .retrying(let attempt, let maxAttempts):
 										Text("Connection Attempt \(attempt) of \(maxAttempts)")
 											.font(.callout)
-											.foregroundColor(.orange)
+											.foregroundColor(.warningText)
 									default:
 										EmptyView()
 									}
@@ -386,7 +404,7 @@ struct Connect: View {
 							} else {
 								
 								if let lastError = accessoryManager.lastConnectionError as? Error {
-									Text(lastError.localizedDescription).font(.callout).foregroundColor(.red)
+									Text(lastError.localizedDescription).font(.callout).foregroundColor(.errorText)
 										.padding(.top, 8)
 									Divider()
 								}
@@ -402,6 +420,30 @@ struct Connect: View {
 								.padding()
 							}
 						}
+						#if !targetEnvironment(macCatalyst)
+						// The Mac has this button under the list.
+						if (accessoryManager.isConnected || accessoryManager.isConnecting) && accessoryManager.allowDisconnect {
+							Button(role: .destructive) {
+								Task {
+									try await accessoryManager.disconnect()
+								}
+							} label: {
+								// Colored part by part: a list gives label symbols the app tint.
+								Label {
+									Text(disconnectTitle)
+								} icon: {
+									Image(systemName: accessoryManager.isConnected ? "antenna.radiowaves.left.and.right.slash" : "xmark")
+										.foregroundStyle(accessoryManager.isConnected ? Color.red : Color.accentColor)
+								}
+								.foregroundStyle(accessoryManager.isConnected ? Color.errorText : Color.accentColor)
+								.frame(maxWidth: .infinity)
+							}
+							// Bordered, so only the button takes the tap and not the whole row.
+							.buttonStyle(.bordered)
+							.controlSize(.large)
+							.padding(.bottom, 8)
+						}
+						#endif
 						}
 						.swipeActions {
 							if (accessoryManager.isConnected || accessoryManager.isConnecting) && accessoryManager.allowDisconnect {
@@ -410,7 +452,7 @@ struct Connect: View {
 										try await accessoryManager.disconnect()
 									}
 								} label: {
-									Label("Disconnect", systemImage: "antenna.radiowaves.left.and.right.slash")
+									Label(disconnectTitle, systemImage: accessoryManager.isConnected ? "antenna.radiowaves.left.and.right.slash" : "xmark")
 								}
 								// Tinted explicitly: a destructive role alone leaves the swipe action
 								// the default gray here, and dropping the radio should read as
@@ -450,6 +492,9 @@ struct Connect: View {
 									// found over other transports (TCP/manual).
 									if accessoryManager.isBluetoothPoweredOff {
 										BluetoothPoweredOffRow()
+									}
+									if sortedAvailableDevices.isEmpty {
+										FindRadioRow(isSearching: accessoryManager.state == .discovering && !accessoryManager.isBluetoothPoweredOff)
 									}
 									ForEach(sortedAvailableDevices) { device in
 										DeviceConnectRow(device: device, isSwitchingRadio: $isSwitchingRadio)
@@ -506,7 +551,7 @@ struct Connect: View {
 									}
 								}
 							}) {
-								Label("Disconnect", systemImage: "antenna.radiowaves.left.and.right.slash")
+								Label(disconnectTitle, systemImage: accessoryManager.isConnected ? "antenna.radiowaves.left.and.right.slash" : "xmark")
 							}
 							.buttonStyle(.bordered)
 							.buttonBorderShape(.capsule)
@@ -564,11 +609,11 @@ struct Connect: View {
 			// on disconnect) so the confirmation survives a connection state change between
 			// the long-press and the user tapping "Shutdown Node?".
 			.hostedConfirmation(
-				"Are you sure?",
+				Text("Power off \(accessoryManager.activeConnection?.device.longName ?? String(localized: "this radio"))?"),
 				isPresented: $showingShutdownConfirm,
 				titleVisibility: .visible
 			) {
-				Button("Shutdown Node?", role: .destructive) {
+				Button("Power Off", role: .destructive) {
 					Task {
 						// Resolve the target at confirm time rather than capturing it ahead of the
 						// dialog: a cached @Model can fault if the context is recreated (disconnect/
@@ -587,6 +632,8 @@ struct Connect: View {
 						}
 					}
 				}
+			} message: {
+				PowerOffWarning()
 			}
 			// Attached here for the same reason as the dialog above: the connected-device
 			// row unmounts on disconnect, which would tear the sheet down with it.
@@ -821,6 +868,8 @@ struct BluetoothPoweredOffRow: View {
 
 struct TransportIcon: View {
 	var transportType: TransportType
+	/// Say that this is how the radio is connected, not just which kind it is.
+	var isConnected = false
 	@EnvironmentObject var accessoryManager: AccessoryManager
 	
 	var body: some View {
@@ -834,8 +883,15 @@ struct TransportIcon: View {
 				Image(systemName: "questionmark")
 					.font(.title2)
 			}
-			Text(transport?.type.rawValue ?? "Unknown".localized)
-				.font(.title3)
+			if let type = transport?.type {
+				Text(isConnected ? type.connectedText : type.displayName)
+					.font(.callout)
+					.foregroundStyle(isConnected ? Color.successText : Color.onSurfaceVariant)
+					.fixedSize(horizontal: false, vertical: true)
+			} else {
+				Text("Unknown".localized)
+					.font(.callout)
+			}
 		}
 	}
 }
@@ -883,7 +939,7 @@ private struct FirmwareUpdateConnectNotice: View {
 				if downloadFailed {
 					Text("Couldn't download the firmware. Check your internet connection and try again.")
 						.font(.footnote)
-						.foregroundColor(.red)
+						.foregroundColor(.errorText)
 						.fixedSize(horizontal: false, vertical: true)
 				}
 				HStack(spacing: 10) {
@@ -1033,7 +1089,7 @@ struct DeviceConnectRow: View {
 					.padding(.trailing)
 			} else {
 				Image(systemName: "circle.fill")
-					.imageScale(.large).foregroundColor(.gray)
+					.imageScale(.large).foregroundColor(Color.onSurfaceVariant)
 					.padding(.trailing)
 			}
 			VStack(alignment: .leading) {
@@ -1388,7 +1444,7 @@ struct NymeaDeviceConnectRow: View {
 	var body: some View {
 		HStack {
 			Image(systemName: "circle.fill")
-				.foregroundColor(.gray)
+				.foregroundColor(Color.onSurfaceVariant)
 			VStack(alignment: .leading) {
 				Text(device.name).font(.callout)
 				HStack(alignment: .center) {

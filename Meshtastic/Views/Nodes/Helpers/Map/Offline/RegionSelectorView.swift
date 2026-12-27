@@ -535,7 +535,7 @@ struct RegionSelectorView: View {
 			if let warning {
 				Label(warning, systemImage: "exclamationmark.triangle.fill")
 					.font(.caption)
-					.foregroundStyle(.orange)
+					.foregroundStyle(Color.warningText)
 					.multilineTextAlignment(.center)
 			}
 

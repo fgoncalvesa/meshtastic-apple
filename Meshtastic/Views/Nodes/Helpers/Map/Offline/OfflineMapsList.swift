@@ -156,7 +156,7 @@ struct OfflineMapRow: View {
 				if region.hasBasemap, let warning = region.zoomCoverage.warningLabel {
 					Label(warning, systemImage: "exclamationmark.triangle")
 						.font(.caption2)
-						.foregroundStyle(.orange)
+						.foregroundStyle(Color.warningText)
 				}
 			}
 		}
@@ -180,14 +180,14 @@ struct OfflineMapDownloadRow: View {
 				} else {
 					Button("Cancel") { manager.cancelDownload() }
 						.font(.caption)
-						.foregroundStyle(.red)
+						.foregroundStyle(Color.errorText)
 				}
 			}
 			switch download.state {
 			case .failed(let message):
 				Text(message)
 					.font(.caption)
-					.foregroundStyle(.red)
+					.foregroundStyle(Color.errorText)
 			case .preparing:
 				ProgressView()
 				Text("Preparing…")

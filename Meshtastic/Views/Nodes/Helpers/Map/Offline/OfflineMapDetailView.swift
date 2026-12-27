@@ -67,7 +67,7 @@ struct OfflineMapDetailView: View {
 					if let warning = current.zoomCoverage.warningLabel {
 						Label(warning, systemImage: "exclamationmark.triangle")
 							.font(.callout)
-							.foregroundStyle(.orange)
+							.foregroundStyle(Color.warningText)
 					}
 					LabeledContent("Map updated", value: current.updatedDate.formatted(.relative(presentation: .named)))
 					LabeledContent("Source", value: current.sourceBuild == "Imported" ? "Imported PMTiles" : "Protomaps \(current.sourceBuild)")

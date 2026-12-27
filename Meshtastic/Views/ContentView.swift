@@ -560,13 +560,13 @@ struct DatabaseResettingPlaceholder: View {
 					.font(.title3)
 				Text("Bringing in messages and nodes from an earlier version…")
 					.font(.callout)
-					.foregroundColor(.gray)
+					.foregroundColor(Color.onSurfaceVariant)
 			} else {
 				Text("Switching Radios")
 					.font(.title3)
 				Text("Backing up and restoring the node database…")
 					.font(.callout)
-					.foregroundColor(.gray)
+					.foregroundColor(Color.onSurfaceVariant)
 			}
 		}
 		.multilineTextAlignment(.center)

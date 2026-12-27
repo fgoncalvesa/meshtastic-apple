@@ -99,7 +99,7 @@ struct RouteRecorder: View {
 										.font(.title)
 									Spacer()
 									Text("\(Image(systemName: "mappin.and.ellipse")) \(locationsHandler.count)")
-										.foregroundColor(.red)
+										.foregroundColor(.errorText)
 										.font(.title2)
 								}
 								.padding()

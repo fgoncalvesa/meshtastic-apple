@@ -39,7 +39,7 @@ struct LoRaSignalStrengthMeter: View {
 						.frame(width: 30)
 					Text("Signal \(signalStrength.description)")
 						.font(UIDevice.current.userInterfaceIdiom == .phone ? .callout : .caption)
-						.foregroundColor(.gray)
+						.foregroundColor(Color.onSurfaceVariant)
 						.fixedSize()
 				}
 				.gaugeStyle(.accessoryLinear)

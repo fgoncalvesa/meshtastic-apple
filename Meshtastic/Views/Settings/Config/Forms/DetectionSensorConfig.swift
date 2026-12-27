@@ -110,7 +110,7 @@ private struct DetectionEnabledRows: View {
 			}
 			if let description = Self.metadata?.description {
 				Text(description)
-					.foregroundColor(.gray)
+					.foregroundColor(Color.onSurfaceVariant)
 					.font(.callout)
 			}
 		}

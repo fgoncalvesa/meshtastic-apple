@@ -88,7 +88,7 @@ struct PositionPopover: View {
 									.foregroundColor(.primary)
 									.font(idiom == .phone ? .callout : .body)
 							} icon: {
-								Image(systemName: "hare")
+								Image(systemName: "point.3.connected.trianglepath.dotted")
 									.symbolRenderingMode(.hierarchical)
 									.frame(width: 35)
 							}

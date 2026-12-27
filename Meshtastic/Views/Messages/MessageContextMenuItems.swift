@@ -28,8 +28,8 @@ struct MessageContextMenuItems: View {
 			if message.xeddsaSigned {
 				Label("Signed · verified", systemImage: "checkmark.shield.fill")
 			}
-			if !tapBackDestination.isArchived {
-				Text("Channel") + Text(": \(message.channel)")
+			if case .channel = tapBackDestination, !tapBackDestination.isArchived {
+				Text(tapBackDestination.displayName)
 			}
 		}
 		.onAppear {
@@ -44,7 +44,7 @@ struct MessageContextMenuItems: View {
 
 		// An archived conversation can't be sent to. Copy, details and delete below still apply.
 		if !tapBackDestination.isArchived {
-			Button("Tapback") {
+			Button("React") {
 				// The context menu needs a moment to dismiss before the focus state can be changed.
 				DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
 					onTapback()
@@ -93,7 +93,7 @@ struct MessageContextMenuItems: View {
 
 			VStack {
 				Text("\(messageDate.formatted(date: .numeric, time: .standard))")
-					.foregroundColor(.gray)
+					.foregroundColor(Color.onSurfaceVariant)
 			}
 
 			if message.xeddsaSigned {
@@ -103,7 +103,7 @@ struct MessageContextMenuItems: View {
 			if let relayDisplay {
 				let prefix = message.realACK ? "Ack Relay: " : "Relay: "
 				Text(prefix + relayDisplay)
-					.foregroundColor(relayDisplay.contains("Node ") ? .gray : .primary)
+					.foregroundColor(relayDisplay.contains("Node ") ? .onSurfaceVariant : .primary)
 					.font(relayDisplay.contains("Node ") ? .caption : .body)
 			}
 
@@ -131,7 +131,7 @@ struct MessageContextMenuItems: View {
 			if isCurrentUser {
 				if let sixMonthsAgo, ackDate >= sixMonthsAgo {
 					Text("Ack Time: \(ackDate.formatted(date: .omitted, time: .standard))")
-						.foregroundColor(.gray)
+						.foregroundColor(Color.onSurfaceVariant)
 				}
 			}
 
@@ -139,7 +139,7 @@ struct MessageContextMenuItems: View {
 				VStack {
 					Text("Ack SNR: \(String(format: "%.2f", message.ackSNR)) dB")
 						.font(.caption2)
-						.foregroundColor(.gray)
+						.foregroundColor(Color.onSurfaceVariant)
 				}
 			}
 		}

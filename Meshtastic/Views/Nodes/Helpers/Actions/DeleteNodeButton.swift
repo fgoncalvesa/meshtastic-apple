@@ -10,7 +10,6 @@ struct DeleteNodeButton: View {
 	var connectedNode: NodeInfoEntity
 	var node: NodeInfoEntity
 	@Environment(\.dismiss) private var dismiss
-	@Environment(\.presentationHost) private var presentationHost
 	@State private var isPresentingAlert = false
 	/// Whether a node is on a Node Tracker widget, for the delete confirmation.
 	@ObservedObject private var trackedWidgets = TrackedWidgetNodes.shared
@@ -27,25 +26,8 @@ struct DeleteNodeButton: View {
 						.symbolRenderingMode(.multicolor)
 				}
 			}
-			// The confirmation below shares this flag. In a panel only the confirmation shows, as
-			// a page; an alert banner on top of it would be a second copy.
-			.if(presentationHost == .window) {
-				$0.alert(
-					"Are you sure?",
-					isPresented: $isPresentingAlert
-				) {
-					Button("OK") {	}.keyboardShortcut(.defaultAction)
-				} message: {
-					// One Text: an alert's message doesn't stack views.
-					if trackedWidgets.contains(node.num) {
-						Text("Delete Node?") + Text(" ") + Text(TrackedWidgetNodes.deleteWarning)
-					} else {
-						Text("Delete Node?")
-					}
-				}
-			}
 			.hostedConfirmation(
-				"Are you sure?",
+				Text("Delete \(node.user?.displayLongName ?? node.num.toHex())?"),
 				isPresented: $isPresentingAlert,
 				titleVisibility: .visible
 			) {
@@ -73,9 +55,7 @@ struct DeleteNodeButton: View {
 					}
 				}
 			} message: {
-				if trackedWidgets.contains(node.num) {
-					Text(TrackedWidgetNodes.deleteWarning)
-				}
+				DeleteNodeWarning(isOnWidget: trackedWidgets.contains(node.num))
 			}
 			.task {
 				await TrackedWidgetNodes.shared.refresh()

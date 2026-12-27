@@ -69,7 +69,7 @@ struct PowerChannelCompactWidget: View {
 		.foregroundStyle(.secondary)
 		.padding(.top, 6)
 		value
-			.font(.system(size: 22))
+			.font(.title2)
 	}
 }
 

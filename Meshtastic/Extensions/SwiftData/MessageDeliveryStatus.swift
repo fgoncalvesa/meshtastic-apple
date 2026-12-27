@@ -11,7 +11,7 @@ struct MessageDeliveryStatus {
 		text: "Sending...".localized,
 		detail: "Waiting for the mesh to acknowledge this message.".localized,
 		systemImage: "clock",
-		color: Color(uiColor: .systemOrange),
+		color: .warningText,
 		canRetry: false
 	)
 
@@ -19,7 +19,7 @@ struct MessageDeliveryStatus {
 		text: "Delivered to mesh".localized,
 		detail: "A node on the mesh confirmed this message.".localized,
 		systemImage: "checkmark.circle.fill",
-		color: Color(uiColor: .secondaryLabel),
+		color: .onSurfaceVariant,
 		canRetry: false
 	)
 
@@ -27,7 +27,7 @@ struct MessageDeliveryStatus {
 		text: "Relayed, not confirmed by recipient".localized,
 		detail: "A node relayed this message, but the recipient has not confirmed it.".localized,
 		systemImage: "exclamationmark.circle.fill",
-		color: Color(uiColor: .systemOrange),
+		color: .warningText,
 		canRetry: true
 	)
 
@@ -40,7 +40,7 @@ struct MessageDeliveryStatus {
 		text: "Not delivered".localized,
 		detail: RoutingError.maxRetransmit.description,
 		systemImage: "exclamationmark.circle.fill",
-		color: Color(uiColor: .systemOrange),
+		color: .warningText,
 		canRetry: true
 	)
 
@@ -48,7 +48,7 @@ struct MessageDeliveryStatus {
 		text: "Delivered to recipient".localized,
 		detail: "The recipient confirmed this message.".localized,
 		systemImage: "checkmark.circle.fill",
-		color: Color(uiColor: .secondaryLabel),
+		color: .onSurfaceVariant,
 		canRetry: false
 	)
 

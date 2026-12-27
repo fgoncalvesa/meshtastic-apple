@@ -967,34 +967,38 @@ struct MessageEntityComputedTests {
 		#expect(msg.canRetry == false)
 	}
 
-	@Test @MainActor func displayTimestamp_firstMessage_returnsFalse() throws {
+	@Test @MainActor func displayTimestamp_firstMessage_returnsTrue() throws {
 		let (_, msg) = try makeMessage()
 		msg.messageTimestamp = 1700000000
-		#expect(msg.displayTimestamp(aboveMessage: nil) == false)
+		#expect(msg.displayTimestamp(aboveMessage: nil))
 	}
 
-	@Test @MainActor func displayTimestamp_withinHour_returnsFalse() throws {
-		let container = try makeTestContainer()
-		let context = container.mainContext
+	/// 10, 15, 16 and 60 minutes after 1700000000, which is 22:13:20 UTC.
+	@Test(arguments: [(600, false), (900, false), (960, true), (3600, true)] as [(Int, Bool)])
+	@MainActor func displayTimestamp_followsTheGap(seconds: Int, expected: Bool) throws {
+		let context = try makeTestContainer().mainContext
+		var calendar = Calendar(identifier: .gregorian)
+		calendar.timeZone = try #require(TimeZone(identifier: "UTC"))
 		let above = MessageEntity()
 		above.messageTimestamp = 1700000000
 		context.insert(above)
 		let current = MessageEntity()
-		current.messageTimestamp = 1700000000 + 1800 // 30 min later
+		current.messageTimestamp = Int32(1700000000 + seconds)
 		context.insert(current)
-		#expect(current.displayTimestamp(aboveMessage: above) == false)
+		#expect(current.displayTimestamp(aboveMessage: above, calendar: calendar) == expected)
 	}
 
-	@Test @MainActor func displayTimestamp_overHour_returnsTrue() throws {
-		let container = try makeTestContainer()
-		let context = container.mainContext
+	@Test @MainActor func displayTimestamp_newDay_returnsTrue() throws {
+		let context = try makeTestContainer().mainContext
+		var calendar = Calendar(identifier: .gregorian)
+		calendar.timeZone = try #require(TimeZone(identifier: "UTC"))
 		let above = MessageEntity()
-		above.messageTimestamp = 1700000000
+		above.messageTimestamp = 1700006340 // 23:59 UTC
 		context.insert(above)
 		let current = MessageEntity()
-		current.messageTimestamp = 1700000000 + 7200 // 2 hours later
+		current.messageTimestamp = 1700006460 // 00:01 UTC
 		context.insert(current)
-		#expect(current.displayTimestamp(aboveMessage: above) == true)
+		#expect(current.displayTimestamp(aboveMessage: above, calendar: calendar))
 	}
 }
 

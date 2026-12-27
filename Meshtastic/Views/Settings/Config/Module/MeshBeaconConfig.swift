@@ -194,7 +194,7 @@ struct MeshBeaconConfig: View {
 			if !hasConfiguredRegion {
 				Section {
 					Label("Set a LoRa region before configuring a mesh beacon.", systemImage: "exclamationmark.triangle.fill")
-						.foregroundStyle(.orange)
+						.foregroundStyle(Color.warningText)
 						.font(.callout)
 				}
 			}
@@ -284,7 +284,7 @@ struct MeshBeaconConfig: View {
 			if !isMessageValid {
 				Text("Message must be \(MeshBeaconValidation.maxMessageBytes) bytes or fewer.")
 					.font(.caption)
-					.foregroundStyle(.red)
+					.foregroundStyle(Color.errorText)
 			}
 		}
 	}
@@ -297,7 +297,7 @@ struct MeshBeaconConfig: View {
 			if !hasOfferChannel && nodeChannels.isEmpty {
 				Text("This radio's channels aren't available, so a channel can't be offered. Connect to it directly to set one.")
 					.font(.caption)
-					.foregroundStyle(.orange)
+					.foregroundStyle(Color.warningText)
 			}
 			regionRow
 			offerPresetRow
@@ -326,7 +326,7 @@ struct MeshBeaconConfig: View {
 			if !isIntervalValid {
 				Text("Interval must be at least one hour.")
 					.font(.caption)
-					.foregroundStyle(.red)
+					.foregroundStyle(Color.errorText)
 			}
 		}
 	}
@@ -339,7 +339,7 @@ struct MeshBeaconConfig: View {
 					if isChannelMissing(target) {
 						Text("Channel \(target.channelIndex) isn't on this radio. Pick another channel.")
 							.font(.caption)
-							.foregroundStyle(.red)
+							.foregroundStyle(Color.errorText)
 					}
 					presetPicker("Preset", selection: $target.preset)
 					slotField(selection: $target.frequencySlot, count: slotCount(for: target))
@@ -383,12 +383,12 @@ struct MeshBeaconConfig: View {
 			), format: .number)
 				.multilineTextAlignment(.trailing)
 				.keyboardType(.numbersAndPunctuation)
-				.foregroundColor(.gray)
+				.foregroundColor(Color.onSurfaceVariant)
 		}
 		if !MeshBeaconSlots.isValid(selection.wrappedValue, count: count) {
 			Text("Use a slot from 1 to \(count), or leave it empty.")
 				.font(.caption)
-				.foregroundStyle(.red)
+				.foregroundStyle(Color.errorText)
 		}
 	}
 

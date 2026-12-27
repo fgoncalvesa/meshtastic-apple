@@ -1890,7 +1890,7 @@ struct MessagePreviewSnapshotTests {
 					}
 				}
 				Spacer()
-				TextMessageSize(maxbytes: 200, totalBytes: 68, compact: true)
+				TextMessageSize(maxbytes: 200, totalBytes: 180, compact: true)
 					.layoutPriority(1)
 			}
 			.padding(.vertical, 8)

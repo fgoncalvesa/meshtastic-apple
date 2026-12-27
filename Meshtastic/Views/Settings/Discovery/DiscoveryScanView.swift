@@ -190,7 +190,7 @@ struct DiscoveryScanView: View {
 				if let errorMessage = engine.errorMessage {
 					Section {
 						Label(errorMessage, systemImage: "exclamationmark.triangle")
-							.foregroundStyle(.red)
+							.foregroundStyle(Color.errorText)
 					}
 				}
 			}

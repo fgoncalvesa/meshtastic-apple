@@ -204,7 +204,7 @@ private struct RegionRow: View {
 			}
 			if let description = Self.metadata?.description {
 				Text(description)
-					.foregroundColor(.gray)
+					.foregroundColor(Color.onSurfaceVariant)
 					.font(.callout)
 			}
 			if LoRaRegionValidation.supportedRegion(rawValue: config.region.rawValue) == nil {
@@ -236,7 +236,7 @@ struct LicensedBandNotice: View {
 							  comment: "Licensed band notice, operator is licensed")
 					 : String(localized: "This region is restricted to licensed amateur radio operators. Enable \u{201C}Licensed Operator\u{201D} and set your call sign in User Config before transmitting.",
 							  comment: "Licensed band notice, operator is not licensed"))
-					.foregroundColor(.gray)
+					.foregroundColor(Color.onSurfaceVariant)
 					.font(.caption)
 			}
 		}
@@ -248,7 +248,7 @@ struct UnsupportedRegionNotice: View {
 	var body: some View {
 		Label("This radio uses a newer region that this app does not support. Choose a supported region before saving.",
 			  systemImage: "exclamationmark.triangle.fill")
-			.foregroundStyle(.orange)
+			.foregroundStyle(Color.warningText)
 			.font(.callout)
 	}
 }
@@ -295,7 +295,7 @@ private struct ModemPresetRow: View {
 			.fixedSize()
 			if let description = Self.metadata?.description {
 				Text(description)
-					.foregroundColor(.gray)
+					.foregroundColor(Color.onSurfaceVariant)
 					.font(.callout)
 			}
 			if let warning = ModemPresets.usBandwidthWarning(
@@ -304,7 +304,7 @@ private struct ModemPresetRow: View {
 				supports2_8: supports2_8) {
 				Label {
 					Text(warning)
-						.foregroundColor(.gray)
+						.foregroundColor(Color.onSurfaceVariant)
 						.font(.caption)
 				} icon: {
 					Image(systemName: "exclamationmark.triangle.fill").foregroundColor(.orange)
@@ -381,22 +381,22 @@ private struct CodingRateRows: View {
 		VStack(alignment: .leading) {
 			Text("Coding Rate")
 			Text(CodingRates.description(for: normalized, modemPreset: preset))
-				.foregroundColor(.gray)
+				.foregroundColor(Color.onSurfaceVariant)
 				.font(.callout)
 			if config.usePreset, !supportsOverride {
 				Text("Raising the coding rate above the preset's needs firmware \(CodingRates.overrideFirmwareVersion) or later. This radio uses \(preset.description)'s 4/\(presetDefault).")
-					.foregroundColor(.gray)
+					.foregroundColor(Color.onSurfaceVariant)
 					.font(.caption)
 			} else if config.usePreset {
 				Toggle("Follow Preset Coding Rate", isOn: followsPreset)
 					.disabled(!canOverride)
 				if !canOverride {
 					Text("This preset already uses 4/\(presetDefault), the highest redundancy available.")
-						.foregroundColor(.gray)
+						.foregroundColor(Color.onSurfaceVariant)
 						.font(.caption)
 				} else if normalized == 0 {
 					Text("Uses \(preset.description)'s 4/\(presetDefault) coding rate. Turn this off to raise it.")
-						.foregroundColor(.gray)
+						.foregroundColor(Color.onSurfaceVariant)
 						.font(.caption)
 				} else {
 					Slider(value: value,
@@ -408,7 +408,7 @@ private struct CodingRateRows: View {
 						Text("4/\(CodingRates.validRange.upperBound)")
 					}
 					Text("Uses 4/\(normalized) while keeping the \(preset.description) bandwidth and spread factor. Every packet takes longer on air, which uses more of the duty cycle and channel utilization budget.")
-						.foregroundColor(.gray)
+						.foregroundColor(Color.onSurfaceVariant)
 						.font(.caption)
 				}
 			} else {
@@ -421,7 +421,7 @@ private struct CodingRateRows: View {
 					Text("4/\(CodingRates.validRange.upperBound)")
 				}
 				Text("Coding rate controls error-correction redundancy. Higher values can help noisy links, but reduce throughput.")
-					.foregroundColor(.gray)
+					.foregroundColor(Color.onSurfaceVariant)
 					.font(.caption)
 			}
 		}
@@ -458,7 +458,7 @@ private struct CustomBandwidthPicker: View {
 				} icon: {
 					Image(systemName: "exclamationmark.triangle.fill")
 				}
-				.foregroundStyle(.orange)
+				.foregroundStyle(Color.warningText)
 				.font(.callout)
 			}
 		}

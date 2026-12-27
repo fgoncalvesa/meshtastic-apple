@@ -32,12 +32,11 @@ struct NodeDetail: View {
 	/// One row of the node's trust state: a green glyph, what it is, and how it was earned.
 	@ViewBuilder
 	private func trustRow(icon: AnyView, title: LocalizedStringKey, detail: LocalizedStringKey) -> some View {
-		HStack {
+		DetailRow {
 			Label { Text(title) } icon: { icon }
-			Spacer()
+		} value: {
 			Text(detail)
 				.foregroundStyle(.secondary)
-				.multilineTextAlignment(.trailing)
 		}
 		.accessibilityElement(children: .combine)
 	}
@@ -51,6 +50,7 @@ struct NodeDetail: View {
 		rawValue: UserDefaults.modemPreset
 	) ?? ModemPresets.longFast
 	@Environment(\.modelContext) private var context
+	@Environment(\.dynamicTypeSize) private var dynamicTypeSize
 	@EnvironmentObject var accessoryManager: AccessoryManager
 	@EnvironmentObject var router: Router
 	@State private var showingShutdownConfirm: Bool = false
@@ -115,6 +115,7 @@ struct NodeDetail: View {
 		}
 		return shareNode
 	}
+	private var confirmationName: String { currentUser?.displayLongName ?? nodeNum.toHex() }
 	private var administrationUserPair: (fromUser: UserEntity, toUser: UserEntity)? {
 		guard let fromUser = connectedUser,
 			  let toUser = currentUser else {
@@ -221,8 +222,8 @@ struct NodeDetail: View {
 	@ViewBuilder
 	private var nodeDetailList: some View {
 		List {
-			NodeInfoItem(nodeNum: nodeNum, liveScreen: liveScreen)
-				.id(nodeNum)
+			summarySection
+			mainActionsSection
 			nodeSection
 			environmentSection
 			airQualitySection
@@ -231,7 +232,10 @@ struct NodeDetail: View {
 			logsSection
 			actionsSection
 			administrationSection
+			NodeInfoItem(nodeNum: nodeNum, liveScreen: liveScreen)
+				.id(nodeNum)
 		}
+		.labelStyle(.largeText)
 		.listStyle(.insetGrouped)
 		// The 3D model opens full screen from here rather than from its row: a sheet on a list row is
 		// rebuilt whenever the list rebuilds the row, which it does every few seconds.
@@ -272,48 +276,72 @@ struct NodeDetail: View {
 		nodeNum == accessoryManager.activeDeviceNum && accessoryManager.isConnected && node.metadata?.hasDisplay == true
 	}
 
-	// MARK: - Node Section
+	// MARK: - Summary Section
 
+	/// How well a node heard without a relay comes in, or nil when it is reached another way.
+	private var directSignal: LoRaSignalStrength? {
+		guard node.snr != 0, !node.viaMqtt, node.hopsAway == 0 else { return nil }
+		return getLoRaSignalStrength(snr: node.snr, rssi: node.rssi, preset: modemPreset, noiseFloor: connectedNode?.recentNoiseFloor)
+	}
+
+	/// Who this is and whether it can be reached now.
 	@ViewBuilder
-	private var nodeSection: some View {
-		Section("Node") {
-			HStack(alignment: .center) {
-				Spacer()
+	private var summarySection: some View {
+		Section {
+			let layout = dynamicTypeSize.isAccessibilitySize
+				? AnyLayout(VStackLayout(alignment: .leading, spacing: 12))
+				: AnyLayout(HStackLayout(alignment: .center, spacing: 14))
+			layout {
 				CircleText(
 					text: currentUser?.shortName ?? "?",
 					color: Color(UIColor(hex: UInt32(nodeNum))),
-					circleSize: 75
+					circleSize: 72
 				)
-				if node.snr != 0 && !node.viaMqtt && node.hopsAway == 0 {
-					Spacer()
-					VStack {
-						let signalStrength = getLoRaSignalStrength(snr: node.snr, rssi: node.rssi, preset: modemPreset, noiseFloor: connectedNode?.recentNoiseFloor)
-						LoRaSignalStrengthIndicator(signalStrength: signalStrength)
-						Text("Signal \(signalStrength.description)").font(.footnote)
-						Text("SNR \(String(format: "%.2f", node.snr))dB")
-							.foregroundColor(signalStrength.color)
-							.font(.caption)
-						Text("RSSI \(node.rssi)dB")
-							.foregroundColor(getRssiColor(rssi: node.rssi))
-							.font(.caption)
+				VStack(alignment: .leading, spacing: 6) {
+					Text((currentUser?.displayLongName ?? "Unknown".localized).addingVariationSelectors)
+						.font(.title3.weight(.semibold))
+					if let lastHeard = node.lastHeard, lastHeard.timeIntervalSince1970 > 0,
+					   let age = Self.relativeFormatter.string(for: lastHeard) {
+						HStack(alignment: .firstTextBaseline, spacing: 4) {
+							Image(systemName: node.isOnline ? "checkmark.circle.fill" : "moon.circle.fill")
+								.foregroundStyle(node.isOnline ? Color.green : Color.orange)
+								.accessibilityHidden(true)
+							Text("Last heard \(age)")
+								.foregroundStyle(Color.onSurfaceVariant)
+						}
+						.font(.subheadline)
 					}
-					.accessibilityElement(children: .combine)
+					WrappingHStack {
+						if nodeNum == accessoryManager.activeDeviceNum {
+							NodeRowFact(systemName: "antenna.radiowaves.left.and.right.circle.fill", color: .green, text: "Connected".localized)
+						} else if node.hopsAway > 0 {
+							NodeRowFact(systemName: "point.3.connected.trianglepath.dotted", text: NodeListItem.hopsText(node.hopsAway))
+						} else if let signal = directSignal {
+							NodeRowFact(
+								systemName: signal == .none ? "antenna.radiowaves.left.and.right.slash" : "antenna.radiowaves.left.and.right",
+								color: signal.color,
+								text: NodeListItem.directText(signal)
+							)
+						}
+						if node.viaMqtt, nodeNum != accessoryManager.activeDeviceNum {
+							NodeRowFact(systemName: "dot.radiowaves.up.forward", text: "MQTT")
+						}
+						if let batteryLevel = latestDeviceMetrics?.batteryLevel {
+							BatteryCompact(batteryLevel: batteryLevel, font: .footnote, iconFont: .footnote, color: .secondary)
+						}
+					}
 				}
-				if latestDeviceMetrics != nil {
-					Spacer()
-					BatteryGauge(node: node)
-				}
-				Spacer()
+				.frame(maxWidth: .infinity, alignment: .leading)
 			}
+			.padding(.vertical, 4)
 			.accessibilityElement(children: .combine)
-			.listRowSeparator(.hidden)
 			if let user = currentUser {
 				if !user.keyMatch {
 					Label {
 						VStack(alignment: .leading) {
 							Text("Public Key Mismatch")
 								.font(.title3)
-								.foregroundStyle(.red)
+								.foregroundStyle(Color.errorText)
 							Text("Verify who you are messaging with by comparing public keys in person or over the phone. The most recent public key for this node does not match the previously recorded key. You can delete the node and let it exchange keys again if the key change was due to a factory reset or other intentional action but this also may indicate a more serious security problem.")
 								.foregroundStyle(.secondary)
 								.font(.callout)
@@ -326,63 +354,99 @@ struct NodeDetail: View {
 					}
 				}
 			}
+			if node.isUnheardOnCurrentLora {
+				Label {
+					Text(UnheardOnCurrentLora.label)
+				} icon: {
+					Image(systemName: UnheardOnCurrentLora.systemImage)
+						.foregroundStyle(.secondary)
+						.accessibilityHidden(true)
+				}
+			}		}
+	}
+
+	/// What people open this screen to do.
+	@ViewBuilder
+	private var mainActionsSection: some View {
+		if connectedNode != nil {
+			Section {
+				if accessoryManager.activeDeviceNum != nodeNum, currentUser?.showsDirectMessageAction == true {
+					Button {
+						if let url = URL(string: "meshtastic:///messages?userNum=\(nodeNum)") {
+							UIApplication.shared.open(url)
+						}
+					} label: {
+						Label("Message", systemImage: "message")
+					}
+				}
+				FavoriteNodeButton(node: node)
+				if accessoryManager.activeDeviceNum != nodeNum {
+					TraceRouteButton(node: node)
+				}
+			}
+		}
+	}
+
+	// MARK: - Node Section
+
+	@ViewBuilder
+	private var nodeSection: some View {
+		Section("Node") {
 			// Local-only display name shown instead of the device long name. Never leaves this
 			// device (not sent over the mesh, not exported/shared) — see NodeDisplayNameStore.
 			Button {
 				nodeForDisplayNameEdit = node
 			} label: {
-				HStack {
+				DetailRow {
 					Label {
 						Text("Name")
 					} icon: {
 						Image(systemName: "person.crop.circle")
 							.symbolRenderingMode(.hierarchical)
 					}
-					Spacer()
+				} value: {
 					Text(currentUser?.displayLongName ?? "—")
-						.foregroundStyle(.secondary)
-						.lineLimit(1)
+						.foregroundStyle(Color.onSurfaceVariant)
 				}
 			}
 			.accessibilityElement(children: .combine)
 			// When a local display name hides the node's real broadcast long name, show the real
 			// one too so it can still be seen without clearing the display name (#2604).
 			if let longName = currentUser?.longNameHiddenByDisplayName {
-				HStack {
+				DetailRow {
 					Label {
 						Text("Long Name")
 					} icon: {
 						Image(systemName: "person.wave.2")
 							.symbolRenderingMode(.hierarchical)
 					}
-					Spacer()
+				} value: {
 					Text(longName.addingVariationSelectors)
 						.foregroundStyle(.secondary)
-						.lineLimit(1)
 						.textSelection(.enabled)
 				}
 				.accessibilityElement(children: .combine)
 			}
-			HStack {
+			DetailRow {
 				Label {
 					Text("Node Number")
 				} icon: {
 					Image(systemName: "number")
 						.symbolRenderingMode(.hierarchical)
 				}
-				Spacer()
+			} value: {
 				Text(String(nodeNum))
 					.textSelection(.enabled)
 			}
 			.accessibilityElement(children: .combine)
-			HStack {
+			DetailRow {
 				Label {
 					Text("User Id")
 				} icon: {
 					Image(systemName: "person")
 						.symbolRenderingMode(.multicolor)
 				}
-				Spacer()
+			} value: {
 				Text(nodeNum.toHex())
 					.textSelection(.enabled)
 			}
@@ -433,14 +497,14 @@ struct NodeDetail: View {
 							.foregroundColor(.yellow)
 					}
 				} else {
-					HStack {
+					DetailRow {
 						Label {
 							Text("Public Key")
 						} icon: {
 							Image(systemName: "lock.fill")
 								.foregroundColor(.green)
 						}
-						Spacer()
+					} value: {
 						Button(action: {
 							UIPasteboard.general.string = publicKey
 						}) {
@@ -454,27 +518,27 @@ struct NodeDetail: View {
 				}
 			}
 			if let metadata = node.metadata {
-				HStack {
+				DetailRow {
 					Label {
 						Text("Firmware Version")
 					} icon: {
 						Image(systemName: "memorychip")
 							.symbolRenderingMode(.multicolor)
 					}
-					Spacer()
+				} value: {
 					Text(metadata.firmwareVersion ?? "Unknown".localized)
 				}
 				.accessibilityElement(children: .combine)
 			}
 			if let role = currentUser?.role, let deviceRole = DeviceRoles(rawValue: Int(role)) {
-				HStack {
+				DetailRow {
 					Label {
 						Text("Role")
 					} icon: {
 						Image(systemName: deviceRole.systemName)
 							.symbolRenderingMode(.multicolor)
 					}
-					Spacer()
+				} value: {
 					Text(deviceRole.name)
 				}
 				.accessibilityElement(children: .combine)
@@ -493,60 +557,76 @@ struct NodeDetail: View {
 				Button {
 					nodeForStatusMessageEdit = node
 				} label: {
-					HStack(alignment: .top) {
+					DetailRow(alignment: .top) {
 						Label {
 							Text("Status Message")
 						} icon: {
 							Image(systemName: NodeStatusStyle.glyph)
 								.symbolRenderingMode(.hierarchical)
 						}
-						Spacer()
+					} value: {
 						Text(node.statusMessageDisplay ?? "—")
-							.foregroundStyle(.secondary)
-							.multilineTextAlignment(.trailing)
+							.foregroundStyle(Color.onSurfaceVariant)
 							.lineLimit(6)
 					}
 				}
 				.accessibilityElement(children: .combine)
 			} else if let status = node.statusMessageDisplay {
-				HStack(alignment: .top) {
+				DetailRow(alignment: .top) {
 					Label {
 						Text("Status Message")
 					} icon: {
 						Image(systemName: NodeStatusStyle.glyph)
 							.symbolRenderingMode(.hierarchical)
 					}
-					Spacer()
+				} value: {
 					Text(status)
-						.multilineTextAlignment(.trailing)
 						.lineLimit(6)
 						.textSelection(.enabled)
 				}
 				.accessibilityElement(children: .combine)
 			}
 			if currentUser?.unmessagable ?? false {
-				HStack {
+				DetailRow {
 					Label {
 						Text("Messaging")
 					} icon: {
 						Image(systemName: "iphone.slash")
 							.symbolRenderingMode(.multicolor)
 					}
-					Spacer()
+				} value: {
 					Text("Unmonitored")
 				}
 				.accessibilityElement(children: .combine)
 			}
-				if let dm = latestDeviceMetrics, let uptimeSeconds = dm.uptimeSeconds {
-					HStack {
-						Label {
-							Text("\("Uptime".localized)")
+			if let signal = directSignal {
+				DetailRow {
+					Label("Signal", systemImage: "antenna.radiowaves.left.and.right")
+				} value: {
+					Text(verbatim: "\(signal.description) · SNR \(String(format: "%.2f", node.snr)) dB · RSSI \(node.rssi) dBm")
+						.foregroundStyle(Color.onSurfaceVariant)
+				}
+				.accessibilityElement(children: .combine)
+			}
+			if let metrics = latestDeviceMetrics, let voltage = metrics.voltage, voltage > 0 {
+				DetailRow {
+					Label("Voltage", systemImage: "bolt")
+				} value: {
+					Text(verbatim: String(format: "%.2f V", voltage))
+						.foregroundStyle(Color.onSurfaceVariant)
+				}
+				.accessibilityElement(children: .combine)
+			}
+			if let dm = latestDeviceMetrics, let uptimeSeconds = dm.uptimeSeconds {
+				DetailRow {
+					Label {
+						Text("\("Uptime".localized)")
 					} icon: {
 						Image(systemName: "checkmark.circle.fill")
 							.foregroundColor(.green)
 							.symbolRenderingMode(.hierarchical)
 					}
-					Spacer()
+				} value: {
 					let now = Date.now
 					let later = now + TimeInterval(uptimeSeconds)
 					let uptime = (now..<later).formatted(.components(style: .narrow))
@@ -556,14 +636,14 @@ struct NodeDetail: View {
 				.accessibilityElement(children: .combine)
 			}
 			if let firstHeard = node.firstHeard, firstHeard.timeIntervalSince1970 > 0 && firstHeard < Calendar.current.date(byAdding: .year, value: 1, to: Date())! {
-				HStack {
+				DetailRow {
 					Label {
 						Text("First heard")
 					} icon: {
 						Image(systemName: "clock")
 							.symbolRenderingMode(.multicolor)
 					}
-					Spacer()
+				} value: {
 					if dateFormatRelative, let text = Self.relativeFormatter.string(for: firstHeard) {
 						Text(text)
 							.textSelection(.enabled)
@@ -582,14 +662,14 @@ struct NodeDetail: View {
 				}
 			}
 			if let lastHeard = node.lastHeard, lastHeard.timeIntervalSince1970 > 0 && lastHeard < Calendar.current.date(byAdding: .year, value: 1, to: Date())! {
-				HStack {
+				DetailRow {
 					Label {
 						Text("Last heard")
 					} icon: {
 						Image(systemName: "clock.arrow.circlepath")
 							.symbolRenderingMode(.multicolor)
 					}
-					Spacer()
+				} value: {
 					if dateFormatRelative, let text = Self.relativeFormatter.string(for: lastHeard) {
 						if lastHeard.formatted() != "Unknown Age".localized {
 							Text(text)
@@ -609,15 +689,7 @@ struct NodeDetail: View {
 					dateFormatRelative.toggle()
 				}
 			}
-			if node.isUnheardOnCurrentLora {
-				Label {
-					Text(UnheardOnCurrentLora.label)
-				} icon: {
-					Image(systemName: UnheardOnCurrentLora.systemImage)
-						.foregroundStyle(.secondary)
-						.accessibilityHidden(true)
-				}
-			}
+
 		}
 	}
 
@@ -795,35 +867,38 @@ struct NodeDetail: View {
 		let hasPowerMetrics = logAvailability.hasPowerMetrics
 		let hasDetectionSensorMetrics = logAvailability.hasDetectionSensorMetrics
 		let hasPax = logAvailability.hasPax
+		let requests = requestsWithoutLog
+		let hasLogs = hasDeviceMetrics || hasPositions || hasEnvironmentMetrics || hasAirQualityMetrics || hasTraceRoutes
+			|| hasPowerMetrics || hasDetectionSensorMetrics || hasPax || node.hasLocalStats || latestHostMetrics != nil
 
-		Section("Logs") {
-			HStack {
-				NavigationLink {
-					DeviceMetricsLog(node: node)
-				} label: {
-					Label {
-						Text("Device Metrics Log")
-					} icon: {
-						Image(systemName: "flipphone")
-							.symbolRenderingMode(.multicolor)
+		if hasLogs || !requests.isEmpty {
+			Section("Logs") {
+				if hasDeviceMetrics {
+					HStack {
+						NavigationLink {
+							DeviceMetricsLog(node: node)
+						} label: {
+							Label {
+								Text("Device Metrics Log")
+							} icon: {
+								Image(systemName: "flipphone")
+									.symbolRenderingMode(.multicolor)
+							}
+						}
+						telemetryRequest(.device)
 					}
 				}
-				.disabled(!hasDeviceMetrics)
-				telemetryRequest(.device)
-			}
-			if showMapLink {
-				NavigationLink {
-					NodeMapSwiftUI(node: node, showUserLocation: accessoryManager.activeDeviceNum == nodeNum)
-				} label: {
-					Label {
-						Text("Node Map")
-					} icon: {
-						Image(systemName: "map")
-							.symbolRenderingMode(.multicolor)
+				if showMapLink, hasPositions {
+					NavigationLink {
+						NodeMapSwiftUI(node: node, showUserLocation: accessoryManager.activeDeviceNum == nodeNum)
+					} label: {
+						Label {
+							Text("Node Map")
+						} icon: {
+							Image(systemName: "map")
+								.symbolRenderingMode(.multicolor)
+						}
 					}
-				}
-				.disabled(!hasPositions)
-				if hasPositions {
 					Button {
 						router.selectedTab = .map
 						router.mapState = .coverageEstimate(nodeNum)
@@ -835,128 +910,159 @@ struct NodeDetail: View {
 						}
 					}
 				}
-			}
-			NavigationLink {
-				PositionLog(node: node)
-			} label: {
-				Label {
-					Text("Position Log")
-				} icon: {
-					Image(systemName: "mappin.and.ellipse")
-						.symbolRenderingMode(.multicolor)
-				}
-			}
-			.disabled(!hasPositions)
-			HStack {
-				NavigationLink {
-					EnvironmentMetricsLog(node: node)
-				} label: {
-					Label {
-						Text("Environment Metrics Log")
-					} icon: {
-						Image(systemName: "cloud.sun.rain")
-							.symbolRenderingMode(.multicolor)
-					}
-				}
-				.disabled(!hasEnvironmentMetrics)
-				telemetryRequest(.environment)
-			}
-			HStack {
-				NavigationLink {
-					AirQualityMetricsLog(node: node)
-				} label: {
-					Label {
-						Text("Air Quality Metrics Log")
-					} icon: {
-						Image(systemName: "aqi.medium")
-							.symbolRenderingMode(.multicolor)
-					}
-				}
-				.disabled(!hasAirQualityMetrics)
-				telemetryRequest(.airQuality)
-			}
-			NavigationLink {
-				TraceRouteLog(node: node)
-			} label: {
-				Label {
-					Text("Trace Route Log")
-				} icon: {
-					Image(systemName: "signpost.right.and.left")
-						.symbolRenderingMode(.multicolor)
-				}
-			}
-			.disabled(!hasTraceRoutes)
-			HStack {
-				NavigationLink {
-					PowerMetricsLog(node: node)
-				} label: {
-					Label {
-						Text("Power Metrics Log")
-					} icon: {
-						Image(systemName: "bolt")
-							.symbolRenderingMode(.multicolor)
-					}
-				}
-				.disabled(!hasPowerMetrics)
-				telemetryRequest(.power)
-			}
-			NavigationLink {
-				DetectionSensorLog(node: node)
-			} label: {
-				Label {
-					Text("Detection Sensor Log")
-				} icon: {
-					Image(systemName: "sensor")
-						.symbolRenderingMode(.multicolor)
-				}
-			}
-			.disabled(!hasDetectionSensorMetrics)
-			HStack {
-				NavigationLink {
-					LocalStatsLog(node: node)
-				} label: {
-					Label {
-						Text("Local Stats Log")
-					} icon: {
-						Image(systemName: "chart.bar")
-							.symbolRenderingMode(.multicolor)
-					}
-				}
-				.disabled(!node.hasLocalStats)
-				telemetryRequest(.localStats)
-			}
-			if node.isLinuxNative || latestHostMetrics != nil {
-				HStack {
+				if hasPositions {
 					NavigationLink {
-						HostMetricsLog(node: node)
+						PositionLog(node: node)
 					} label: {
 						Label {
-							Text("Host Metrics Log")
+							Text("Position Log")
 						} icon: {
-							Image(systemName: "server.rack")
+							Image(systemName: "mappin.and.ellipse")
 								.symbolRenderingMode(.multicolor)
 						}
 					}
-					.disabled(latestHostMetrics == nil)
-					if node.isLinuxNative {
-						telemetryRequest(.host)
+				}
+				if hasEnvironmentMetrics {
+					HStack {
+						NavigationLink {
+							EnvironmentMetricsLog(node: node)
+						} label: {
+							Label {
+								Text("Environment Metrics Log")
+							} icon: {
+								Image(systemName: "cloud.sun.rain")
+									.symbolRenderingMode(.multicolor)
+							}
+						}
+						telemetryRequest(.environment)
 					}
 				}
-			}
-			if hasPax {
-				NavigationLink {
-					PaxCounterLog(node: node)
-				} label: {
-					Label {
-						Text("paxcounter.log")
-					} icon: {
-						Image(systemName: "figure.walk.motion")
-							.symbolRenderingMode(.multicolor)
+				if hasAirQualityMetrics {
+					HStack {
+						NavigationLink {
+							AirQualityMetricsLog(node: node)
+						} label: {
+							Label {
+								Text("Air Quality Metrics Log")
+							} icon: {
+								Image(systemName: "aqi.medium")
+									.symbolRenderingMode(.multicolor)
+							}
+						}
+						telemetryRequest(.airQuality)
 					}
 				}
-				.disabled(!hasPax)
+				if hasTraceRoutes {
+					NavigationLink {
+						TraceRouteLog(node: node)
+					} label: {
+						Label {
+							Text("Trace Route Log")
+						} icon: {
+							Image(systemName: "signpost.right.and.left")
+								.symbolRenderingMode(.multicolor)
+						}
+					}
+				}
+				if hasPowerMetrics {
+					HStack {
+						NavigationLink {
+							PowerMetricsLog(node: node)
+						} label: {
+							Label {
+								Text("Power Metrics Log")
+							} icon: {
+								Image(systemName: "bolt")
+									.symbolRenderingMode(.multicolor)
+							}
+						}
+						telemetryRequest(.power)
+					}
+				}
+				if hasDetectionSensorMetrics {
+					NavigationLink {
+						DetectionSensorLog(node: node)
+					} label: {
+						Label {
+							Text("Detection Sensor Log")
+						} icon: {
+							Image(systemName: "sensor")
+								.symbolRenderingMode(.multicolor)
+						}
+					}
+				}
+				if node.hasLocalStats {
+					HStack {
+						NavigationLink {
+							LocalStatsLog(node: node)
+						} label: {
+							Label {
+								Text("Local Stats Log")
+							} icon: {
+								Image(systemName: "chart.bar")
+									.symbolRenderingMode(.multicolor)
+							}
+						}
+						telemetryRequest(.localStats)
+					}
+				}
+				if latestHostMetrics != nil {
+					HStack {
+						NavigationLink {
+							HostMetricsLog(node: node)
+						} label: {
+							Label {
+								Text("Host Metrics Log")
+							} icon: {
+								Image(systemName: "server.rack")
+									.symbolRenderingMode(.multicolor)
+							}
+						}
+						if node.isLinuxNative {
+							telemetryRequest(.host)
+						}
+					}
+				}
+				if hasPax {
+					NavigationLink {
+						PaxCounterLog(node: node)
+					} label: {
+						Label {
+							Text("paxcounter.log")
+						} icon: {
+							Image(systemName: "figure.walk.motion")
+								.symbolRenderingMode(.multicolor)
+						}
+					}
+				}
+				if !requests.isEmpty {
+					DisclosureGroup {
+						ForEach(requests) { kind in
+							TelemetryRequestButton(
+								node: node,
+								kind: kind,
+								style: .labeled(title: LocalizedStringKey(kind.requestTitle), cooldownTitle: LocalizedStringKey(kind.requestTitle))
+							)
+						}
+					} label: {
+						Label("Request Telemetry", systemImage: "arrow.down.circle")
+					}
+				}
 			}
 		}
+	}
+
+	/// Telemetry this node can be asked for that has no log yet, so no row of its own.
+	private var requestsWithoutLog: [TelemetryRequestKind] {
+		guard accessoryManager.isConnected, let active = accessoryManager.activeDeviceNum, active != nodeNum else { return [] }
+		var logged: Set<TelemetryRequestKind> = []
+		if logAvailability.hasDeviceMetrics { logged.insert(.device) }
+		if logAvailability.hasEnvironmentMetrics { logged.insert(.environment) }
+		if logAvailability.hasAirQualityMetrics { logged.insert(.airQuality) }
+		if logAvailability.hasPowerMetrics { logged.insert(.power) }
+		if node.hasLocalStats { logged.insert(.localStats) }
+		if latestHostMetrics != nil { logged.insert(.host) }
+		return TelemetryRequestKind.withoutLog(logged: logged, isLinuxNative: node.isLinuxNative)
 	}
 
 	/// The request for a log's telemetry, beside its row: for another node, while connected.
@@ -988,19 +1094,7 @@ struct NodeDetail: View {
 				}
 			}
 			if let connectedNode {
-				FavoriteNodeButton(
-					node: node
-				)
 				if accessoryManager.activeDeviceNum != nodeNum {
-					if currentUser?.showsDirectMessageAction == true {
-						Button(action: {
-							if let url = URL(string: "meshtastic:///messages?userNum=\(nodeNum)") {
-								UIApplication.shared.open(url)
-							}
-						}) {
-							Label("Message", systemImage: "message")
-						}
-					}
 					ExchangePositionsButton(
 						node: node,
 						connectedNode: connectedNode
@@ -1008,9 +1102,6 @@ struct NodeDetail: View {
 					ExchangeUserInfoButton(
 						node: node,
 						connectedNode: connectedNode
-					)
-					TraceRouteButton(
-						node: node
 					)
 					TrackInLiveActivityButton(nodeNum: nodeNum)
 					if node.isStoreForwardRouter {
@@ -1157,10 +1248,11 @@ struct NodeDetail: View {
 					} label: {
 						Label("Power Off", systemImage: "power")
 					}.hostedConfirmation(
-						"Are you sure?",
-						isPresented: $showingShutdownConfirm
+						Text("Power off \(confirmationName)?"),
+						isPresented: $showingShutdownConfirm,
+						titleVisibility: .visible
 					) {
-						Button("Shutdown Node?", role: .destructive) {
+						Button("Power Off", role: .destructive) {
 							Task {
 								guard let administrationUserPair else { return }
 								do {
@@ -1173,6 +1265,8 @@ struct NodeDetail: View {
 								}
 							}
 						}
+					} message: {
+						PowerOffWarning()
 					}
 					.disabled(administrationUserPair == nil)
 				}
@@ -1185,10 +1279,11 @@ struct NodeDetail: View {
 							systemImage: "arrow.triangle.2.circlepath"
 						)
 					}.hostedConfirmation(
-						"Are you sure?",
-						isPresented: $showingRebootConfirm
+						Text("Reboot \(confirmationName)?"),
+						isPresented: $showingRebootConfirm,
+						titleVisibility: .visible
 					) {
-						Button("Reboot node?", role: .destructive) {
+						Button("Reboot", role: .destructive) {
 							Task {
 								guard let administrationUserPair else { return }
 								do {
@@ -1201,6 +1296,8 @@ struct NodeDetail: View {
 								}
 							}
 						}
+					} message: {
+						Text("It goes offline for a moment while it restarts.")
 					}
 					.disabled(administrationUserPair == nil)
 				}

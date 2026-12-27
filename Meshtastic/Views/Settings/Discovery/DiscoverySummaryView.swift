@@ -399,11 +399,11 @@ struct DiscoverySummaryView: View {
 				// Right column
 				VStack(alignment: .leading, spacing: 4) {
 					Label(String(format: "%.1f%% errors", errorRate), systemImage: "xmark.circle")
-						.foregroundStyle(errorRate > 10 ? .red : (errorRate > 5 ? .orange : .green))
+						.foregroundStyle(errorRate > 10 ? Color.errorText : (errorRate > 5 ? Color.warningText : Color.successText))
 					Label("\(result.numTxRelay) relayed", systemImage: "arrow.triangle.swap")
 						.foregroundStyle(.purple)
 					Label("\(result.numTxRelayCanceled) relay canceled", systemImage: "arrow.triangle.pull")
-						.foregroundStyle(.orange)
+						.foregroundStyle(Color.warningText)
 					Label("\(result.numRxDupe) duplicate", systemImage: "doc.on.doc")
 						.foregroundStyle(.secondary)
 					if result.noiseFloorSampleCount > 0 {

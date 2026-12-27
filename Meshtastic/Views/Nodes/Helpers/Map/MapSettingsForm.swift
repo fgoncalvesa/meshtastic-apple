@@ -73,8 +73,8 @@ struct MapSettingsForm: View {
 								Text("Waypoints")
 							} icon: {
 								Image(systemName: "signpost.right.and.left")
-									.symbolRenderingMode(.multicolor)
 							}
+							.labelStyle(.largeText)
 						}
 						Toggle(isOn: $preciseLocationsOnly) {
 							Label {
@@ -87,6 +87,7 @@ struct MapSettingsForm: View {
 							} icon: {
 								Image(systemName: "scope")
 							}
+							.labelStyle(.largeText)
 						}
 						Toggle(isOn: $enableMapClustering) {
 							Label {
@@ -99,29 +100,33 @@ struct MapSettingsForm: View {
 							} icon: {
 								Image(systemName: "circle.grid.3x3.fill")
 							}
+							.labelStyle(.largeText)
 						}
 						Toggle(isOn: $enableMapUserLocation) {
 							Label {
 								Text("My Location")
 							} icon: {
 								Image(systemName: "location.fill")
-									.symbolRenderingMode(.multicolor)
 							}
+							.labelStyle(.largeText)
 						}
 						DirectLinksToggle()
 					}
 					if !meshMap {
 						Toggle(isOn: $nodeHistory) {
 							Label("Node History", systemImage: "building.columns.fill")
+							.labelStyle(.largeText)
 						}
 						.toggleStyle(SwitchToggleStyle(tint: .accentColor))
 						Toggle(isOn: $enableMapRouteLines) {
 							Label("Route Lines", systemImage: "road.lanes")
+							.labelStyle(.largeText)
 						}
 
 					}
 					Toggle(isOn: $convexHull) {
-						Label("Convex Hull", systemImage: "button.angledbottom.horizontal.right")
+						Label("Mesh Outline", systemImage: "button.angledbottom.horizontal.right")
+						.labelStyle(.largeText)
 					}
 					.toggleStyle(SwitchToggleStyle(tint: .accentColor))
 					.onTapGesture {
@@ -130,6 +135,7 @@ struct MapSettingsForm: View {
 					}
 					Toggle(isOn: $traffic) {
 						Label("Traffic", systemImage: "car")
+						.labelStyle(.largeText)
 					}
 					.toggleStyle(SwitchToggleStyle(tint: .accentColor))
 					.onTapGesture {
@@ -141,8 +147,8 @@ struct MapSettingsForm: View {
 							Text("Points of Interest")
 						} icon: {
 							Image(systemName: "mappin.and.ellipse")
-								.symbolRenderingMode(.multicolor)
 						}
+						.labelStyle(.largeText)
 					}
 					.onTapGesture {
 						self.pointsOfInterest.toggle()
@@ -186,6 +192,7 @@ struct MapSettingsForm: View {
 							} icon: {
 								Image(systemName: "square.dashed")
 							}
+							.labelStyle(.largeText)
 						}
 						Toggle(isOn: $showHillshade) {
 							Label {
@@ -198,6 +205,7 @@ struct MapSettingsForm: View {
 							} icon: {
 								Image(systemName: "mountain.2")
 							}
+							.labelStyle(.largeText)
 						}
 						.disabled(!hasTerrainData)
 						if showHillshade {
@@ -212,6 +220,7 @@ struct MapSettingsForm: View {
 								} icon: {
 									Image(systemName: "sun.haze")
 								}
+								.labelStyle(.largeText)
 							}
 						}
 						Toggle(isOn: $showContours) {
@@ -225,6 +234,7 @@ struct MapSettingsForm: View {
 							} icon: {
 								Image(systemName: "point.topleft.down.to.point.bottomright.curvepath")
 							}
+							.labelStyle(.largeText)
 						}
 						.disabled(!hasTerrainData)
 					}
@@ -245,6 +255,7 @@ struct MapSettingsForm: View {
 							Image(systemName: "map")
 								.symbolRenderingMode(.multicolor)
 						}
+						.labelStyle(.largeText)
 					}
 					.disabled(!hasUserData && !mapOverlaysEnabled)
 
@@ -279,7 +290,10 @@ struct MapSettingsForm: View {
 						}
 					}
 				}
-			}
+			}			.labelStyle(.largeText)
+			.tint(Color.accentColor)
+			.listItemTint(.fixed(Color.accentColor))
+
 			.navigationTitle("Map Options")
 			.navigationBarTitleDisplayMode(.inline)
 			.sheetCloseButton()
@@ -356,6 +370,7 @@ struct MapSettingsForm: View {
 				Image(systemName: isEnabled ? "doc.fill" : "doc")
 					.foregroundColor(isEnabled ? .accentColor : .secondary)
 			}
+			.labelStyle(.largeText)
 		}
 		.swipeActions(edge: .trailing) {
 			Button(role: .destructive) {
@@ -513,6 +528,7 @@ private struct WeatherRadarToggle: View {
 				} icon: {
 					Image(systemName: "cloud.rain")
 				}
+				.labelStyle(.largeText)
 			}
 		}
 	}
@@ -550,6 +566,7 @@ private struct DirectLinksToggle: View {
 			} icon: {
 				Image(systemName: "point.3.connected.trianglepath.dotted")
 			}
+			.labelStyle(.largeText)
 		}
 	}
 }

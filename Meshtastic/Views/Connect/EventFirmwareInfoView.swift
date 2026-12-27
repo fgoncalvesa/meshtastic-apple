@@ -224,7 +224,7 @@ struct EventFirmwareInfoView: View {
 		case .matches:
 			Label("Device is on the event build", systemImage: "checkmark.seal.fill")
 				.font(.callout)
-				.foregroundColor(.green)
+				.foregroundColor(.successText)
 		case .updateAvailable:
 			Label("Event metadata lists a different build", systemImage: "info.circle")
 				.font(.callout)

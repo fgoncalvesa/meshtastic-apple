@@ -65,12 +65,12 @@ struct BatteryCompact: View {
 				}
 				// Battery text label
 				if isPluggedIn {
-					Text("PWD", comment: "Battery label in the node list: short for \"powered\", the node runs on external power. Keep it as short as the English.")
+					Text("Plugged in".localized)
 						.foregroundStyle(.secondary)
 						.font(font)
 						.accessibilityHidden(true)
 				} else if isCharging {
-					Text("CHG", comment: "Battery label in the node list: short for \"charging\". Keep it as short as the English.")
+					Text("Charging".localized)
 						.foregroundStyle(.secondary)
 						.font(font)
 						.accessibilityHidden(true)
@@ -99,10 +99,10 @@ struct BatteryCompact: View {
 		// Set appropriate value based on the battery state using a computed property
 		.accessibilityValue(batteryLevel.map { level in
 		if level > 100 {
-				// Plugged in - same as PWD visual indicator
+				// Plugged in - same as the visible label
 			return "Plugged in".localized
 			} else if level == 100 {
-				// Charging - same as CHG visual indicator
+				// Charging - same as the visible label
 				return "Charging".localized
 			} else {
 				// Normal battery level

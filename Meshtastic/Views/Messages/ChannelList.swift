@@ -23,18 +23,17 @@ struct ChannelList: View {
 	@AppStorage(HiddenWords.wordsKey) private var hiddenWords = ""
 	@AppStorage(HiddenWords.excludedChannelsKey) private var hiddenWordsExcludedChannels = ""
 
-	/// The text under the channel's name, or a stand-in when the word list hides the message.
-	private func previewText(for message: MessageEntity?, channel: ChannelEntity) -> String {
-		guard !hiddenWords.isEmpty, let message else { return message?.messagePayload ?? " " }
+	/// Whether the word list hides this message.
+	private func isHidden(_ message: MessageEntity?, channel: ChannelEntity) -> Bool {
+		guard !hiddenWords.isEmpty, let message else { return false }
 		let localNodeNum = accessoryManager.activeDeviceNum ?? Int64(UserDefaults.preferredPeripheralNum)
-		guard message.fromUser?.num != localNodeNum, HiddenWords.hides(
+		return message.fromUser?.num != localNodeNum && HiddenWords.hides(
 			message.messagePayload,
 			channelKey: HiddenWords.channelKey(name: channel.name, index: channel.index),
 			localNodeNum: localNodeNum,
 			storedWords: hiddenWords,
 			storedExcludedChannels: hiddenWordsExcludedChannels
-		) else { return message.messagePayload ?? " " }
-		return String(localized: "Message hidden by your word list")
+		)
 	}
 
 	/// Turns the word list off or back on for one channel.
@@ -78,63 +77,41 @@ struct ChannelList: View {
 		NavigationLink(value: channel) {
 			let mostRecent = channel.mostRecentPrivateMessage
 			let hasMessages = mostRecent != nil
+			let isHidden = isHidden(mostRecent, channel: channel)
 			// `channel.unreadMessages` runs a FetchRequest; fetch once and reuse for both the
 			// indicator and its VoiceOver label instead of hitting Core Data twice per row.
 			let unreadCount = channel.unreadMessages
-			let hasUnreadMessages = hasMessages && (unreadCount > 0)
 			let lastMessageTime = Date(timeIntervalSince1970: TimeInterval(Int64((mostRecent?.messageTimestamp ?? 0 ))))
 
-			ZStack {
-				Image(systemName: "circle.fill")
-					.opacity(hasUnreadMessages ? 1 : 0)
-					.font(.system(size: 10))
-					.foregroundColor(.accentColor)
-					.brightness(0.2)
-			}
-			.accessibilityHidden(!hasUnreadMessages)
-			.accessibilityLabel(String(localized: "\(unreadCount) unread", comment: "VoiceOver: number of unread messages in a channel"))
-			if isArchived {
-				Image(systemName: "archivebox")
-					.font(.title2)
-					.foregroundColor(.onSurfaceVariant)
-					.frame(width: 45, height: 45)
-					.accessibilityHidden(true)
-			} else {
-				CircleText(text: String(channel.index), color: .accentFill)
-					.brightness(0.2)
-			}
-
-			VStack(alignment: .leading) {
-				HStack {
-					if !isArchived {
-						ChannelLock(channel: channel)
-					}
-					Text(channel.conversationTitle)
-						.font(.headline)
-
-					Spacer()
-
-					if hasMessages {
-						ConversationTimeText(date: lastMessageTime)
-					}
-					if channel.mute {
-						Image(systemName: "bell.slash")
-							.accessibilityLabel(String(localized: "Muted", comment: "VoiceOver: channel notifications are muted"))
-					}
-				}
-
+			ConversationRow(
+				title: channel.conversationTitle,
+				subtitle: isArchived ? "Archived, no longer on the radio" : nil,
+				date: hasMessages ? lastMessageTime : nil,
+				preview: isHidden
+					? String(localized: "Message hidden by your word list")
+					: hasMessages ? mostRecent?.messagePayload ?? " " : nil,
+				isPreviewPlaceholder: isHidden,
+				unreadCount: hasMessages ? unreadCount : 0,
+				unreadLabel: String(localized: "\(unreadCount) unread", comment: "VoiceOver: number of unread messages in a channel")
+			) {
 				if isArchived {
-					Text("Archived, no longer on the radio")
-						.font(.caption)
+					Image(systemName: "archivebox")
+						.font(.title2)
 						.foregroundColor(.onSurfaceVariant)
+						.frame(width: 45, height: 45)
+						.accessibilityHidden(true)
+				} else {
+					CircleText(text: String(channel.index), color: .accentFill)
+						.brightness(0.2)
 				}
-
-				if hasMessages {
-					HStack(alignment: .top) {
-						MessagePreviewText(previewText(for: mostRecent, channel: channel))
-							.font(.footnote)
-							.foregroundColor(.onSurfaceVariant)
-					}
+			} accessories: {
+				if !isArchived {
+					ChannelLock(channel: channel)
+				}
+				if channel.mute {
+					Image(systemName: "bell.slash")
+						.foregroundStyle(Color.secondary)
+						.accessibilityLabel(String(localized: "Muted", comment: "VoiceOver: channel notifications are muted"))
 				}
 			}
 		}

@@ -105,7 +105,7 @@ extension MessageEntity {
 			text: "Could not send message".localized,
 			detail: "The radio reported an unknown delivery error.".localized,
 			systemImage: "exclamationmark.circle.fill",
-			color: Color(uiColor: .systemOrange),
+			color: .warningText,
 			canRetry: true
 		)
 	}
@@ -123,11 +123,12 @@ extension MessageEntity {
 		return (try? context.fetch(descriptor)) ?? []
 	}
 
-	func displayTimestamp(aboveMessage: MessageEntity?) -> Bool {
-		if let aboveMessage = aboveMessage {
-			return aboveMessage.timestamp.addingTimeInterval(3600) < timestamp  // 60 minutes
-		}
-		return false  // First message will have no timestamp
+	/// Whether a time goes above this message: on the first one, after a quiet quarter of an hour,
+	/// and on a new day.
+	func displayTimestamp(aboveMessage: MessageEntity?, calendar: Calendar = .current) -> Bool {
+		guard let aboveMessage else { return true }
+		return timestamp.timeIntervalSince(aboveMessage.timestamp) > 15 * 60
+			|| !calendar.isDate(timestamp, inSameDayAs: aboveMessage.timestamp)
 	}
 
 	@MainActor

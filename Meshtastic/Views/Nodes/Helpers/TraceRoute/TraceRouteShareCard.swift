@@ -124,7 +124,7 @@ struct TraceRouteShareCard: View {
 						if model.observed {
 							Text("Observed")
 								.font(.system(size: 12, weight: .semibold))
-								.foregroundStyle(Color.orange)
+								.foregroundStyle(Color.warningText)
 								.padding(.horizontal, 8)
 								.padding(.vertical, 3)
 								.background(Color.orange.opacity(0.15), in: Capsule())

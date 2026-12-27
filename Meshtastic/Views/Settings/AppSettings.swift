@@ -12,6 +12,7 @@ struct AppSettings: View {
 	@EnvironmentObject var accessoryManager: AccessoryManager
 	@State var totalDownloadedTileSize = ""
 	@State private var isPresentingCoreDataResetConfirm = false
+	@State private var isPresentingSettingsResetConfirm = false
 	@State private var isPresentingDeleteMapTilesConfirm = false
 	@State private var isPresentingAppIconSheet = false
 	@State private var isPresentingHiddenWords = false
@@ -51,12 +52,14 @@ struct AppSettings: View {
 					}
 					Toggle(isOn: $enableAdministration) {
 						Label("Administration", systemImage: "gearshape.2")
+						.labelStyle(.largeText)
 					}
 					Text("PKI based node administration, requires firmware version 2.5+")
 						.foregroundStyle(.secondary)
 						.font(.caption)
 					Toggle(isOn: $usageDataAndCrashReporting) {
 						Label("Usage and Crash Data", systemImage: "pencil.and.list.clipboard")
+						.labelStyle(.largeText)
 					}
 					Text("Provide anonymous usage statistics and crash reports.")
 						.foregroundStyle(.secondary)
@@ -64,6 +67,7 @@ struct AppSettings: View {
 					if showAutoConnect {
 						Toggle(isOn: autoconnectBinding) {
 							Label("Automatically Connect", systemImage: "app.connected.to.app.below.fill")
+							.labelStyle(.largeText)
 						}
 					}
 #if targetEnvironment(macCatalyst)
@@ -141,6 +145,7 @@ struct AppSettings: View {
 					VStack(alignment: .leading) {
 						Toggle(isOn: $environmentEnableWeatherKit) {
 							Label("Weather Conditions", systemImage: "cloud.sun")
+							.labelStyle(.largeText)
 						}
 					}
 				}
@@ -151,6 +156,7 @@ struct AppSettings: View {
 						} icon: {
 							Image(systemName: "list.bullet.circle")
 						}
+						.labelStyle(.largeText)
 					}
 					.onFirstAppear {
 						purgeStaleNodes = purgeStaleNodeDays > 0
@@ -194,15 +200,20 @@ struct AppSettings: View {
 					Button {
 						isPresentingCoreDataResetConfirm = true
 					} label: {
-						Label("Clear App Data", systemImage: "trash")
-							.foregroundColor(.red)
+						Label {
+							Text("Clear App Data")
+						} icon: {
+							Image(systemName: "trash")
+								.foregroundStyle(Color.errorText)
+						}
+						.foregroundStyle(Color.errorText)
 					}
 					.hostedConfirmation(
-						"Are you sure?",
+						"Erase all app data?",
 						isPresented: $isPresentingCoreDataResetConfirm,
 						titleVisibility: .visible
 					) {
-						Button("Erase all app data?", role: .destructive) {
+						Button("Erase App Data", role: .destructive) {
 							Task {
 								try await accessoryManager.disconnect()
 								
@@ -227,23 +238,43 @@ struct AppSettings: View {
 								}
 							}
 						}
+					} message: {
+						Text("This erases all nodes, messages, channels, waypoints, routes and logs in this app, plus your saved node backups, and disconnects your radio. Radio and app settings stay. This can't be undone.")
 					}
 					Button {
-						UserDefaults.standard.reset()
+						isPresentingSettingsResetConfirm = true
 					} label: {
-						Label("Reset App Settings", systemImage: "arrow.counterclockwise.circle")
-							.foregroundColor(.red)
+						Label {
+							Text("Reset App Settings")
+						} icon: {
+							Image(systemName: "arrow.counterclockwise.circle")
+								.foregroundStyle(Color.errorText)
+						}
+						.foregroundStyle(Color.errorText)
+					}
+					.hostedConfirmation(
+						"Reset app settings?",
+						isPresented: $isPresentingSettingsResetConfirm,
+						titleVisibility: .visible
+					) {
+						Button("Reset App Settings", role: .destructive) {
+							UserDefaults.standard.reset()
+						}
+					} message: {
+						Text("Notifications, map options and other preferences go back to their defaults. Your quick messages, hidden words, manual connections and preferred radio are cleared. Nodes and messages stay. This can't be undone.")
 					}
 				}
 				Section(header: Text("Documentation Translations")) {
 					Toggle(isOn: $participateInDistributedTranslations) {
 						Label("Participate in Distributed Translations", systemImage: "globe")
+						.labelStyle(.largeText)
 					}
 					Text("Upload on-device translated documentation to help improve translations for the community. Translated docs are shared anonymously so other users get instant translations without needing on-device models.")
 						.foregroundStyle(.secondary)
 						.font(idiom == .phone ? .caption : .callout)
 				}
 			}
+			.labelStyle(.largeText)
 		}
 		.navigationTitle("App Settings")
 		.toolbar {
@@ -254,10 +285,12 @@ struct AppSettings: View {
 	}
 }
 
+/// A sample row for the layout picked above. It uses the node list's own rows, so it always matches.
 struct BuildTestNode: View {
 	@Environment(\.modelContext) private var context
 	@Binding var nodeListDensity: NodeListDensity
-	@State private var previewNode: BuildTestNodeSnapshot?
+	@EnvironmentObject private var accessoryManager: AccessoryManager
+	@State private var previewNode: NodeInfoEntity?
 	
 	init(nodeListDensity: Binding<NodeListDensity>) {
 		self._nodeListDensity = nodeListDensity
@@ -265,12 +298,14 @@ struct BuildTestNode: View {
 
 	var body: some View {
 		VStack {
-			if let previewNode {
+			// Clearing the app data on this screen deletes the node.
+			if let previewNode, previewNode.modelContext != nil, !previewNode.isDeleted {
+				let connected = accessoryManager.activeDeviceNum ?? 0
 				switch nodeListDensity {
 				case .standard:
-					BuildTestNodeStandardRow(node: previewNode)
+					NodeListItem(node: previewNode, isDirectlyConnected: previewNode.num == connected, connectedNode: connected)
 				case .compact:
-					BuildTestNodeCompactRow(node: previewNode)
+					NodeListItemCompact(node: previewNode, isDirectlyConnected: previewNode.num == connected, connectedNode: connected)
 				}
 			}
 		}
@@ -289,179 +324,6 @@ struct BuildTestNode: View {
 			previewNode = nil
 			return
 		}
-		previewNode = BuildTestNodeSnapshot(node: exampleNode)
-	}
-}
-
-private struct BuildTestNodeSnapshot {
-	let shortName: String
-	let longName: String
-	let isFavorite: Bool
-	let isOnline: Bool
-	let lastHeardText: String
-	let roleName: String
-	let roleSystemName: String
-	let isUnmonitored: Bool
-	let isStoreForwardRouter: Bool
-	let viaMqtt: Bool
-	let channel: Int
-	let hopsAway: Int
-	let snr: Float
-	let keyStatusImage: String
-	let keyStatusColor: Color
-
-	init(node: NodeInfoEntity) {
-		let role = DeviceRoles(rawValue: Int(node.user?.role ?? 0))
-		shortName = node.user?.shortName ?? "?"
-		longName = node.user?.localLongName?.addingVariationSelectors ?? "Unknown".localized
-		isFavorite = node.favorite
-		isOnline = node.isOnline
-		lastHeardText = node.lastHeard?.formatted(date: .numeric, time: .shortened) ?? "Unknown Age".localized
-		roleName = role?.name ?? "Unknown".localized
-		roleSystemName = role?.systemName ?? "figure"
-		isUnmonitored = node.user?.unmessagable ?? false
-		isStoreForwardRouter = node.storeForwardConfig?.isRouter ?? false
-		viaMqtt = node.viaMqtt
-		channel = Int(node.channel)
-		hopsAway = Int(node.hopsAway)
-		snr = node.snr
-
-		let indicator = NodeSecurityIndicator.status(
-			firmwareVersion: node.metadata?.firmwareVersion,
-			pkiEncrypted: node.user?.pkiEncrypted ?? false,
-			keyMatch: node.user?.keyMatch ?? false,
-			signed: node.hasXeddsaSigned,
-			verified: node.isKeyManuallyVerified
-		)
-		keyStatusImage = indicator.glyph.image
-		keyStatusColor = indicator.glyph.color
-	}
-}
-
-private struct BuildTestNodeStandardRow: View {
-	let node: BuildTestNodeSnapshot
-	private var modemPreset: ModemPresets { ModemPresets(rawValue: UserDefaults.modemPreset) ?? .longFast }
-
-	var body: some View {
-		// Plain VStack, not LazyVStack: a LazyVStack inside a List cell returns inconsistent
-		// self-sized heights and trips the recursive layout-loop trap on iOS 18+/26.
-		VStack(alignment: .leading) {
-			HStack {
-				VStack(alignment: .center) {
-					CircleText(text: node.shortName, color: Color(UIColor(hex: 0x76A5AF)), circleSize: 70)
-						.padding(.trailing, 5)
-				}
-				VStack(alignment: .leading) {
-					HStack {
-						IconAndText(systemName: node.keyStatusImage,
-									imageColor: node.keyStatusColor,
-									text: node.longName,
-									textColor: .primary)
-						if node.isFavorite {
-							Spacer()
-							Image(systemName: "star.fill")
-								.symbolRenderingMode(.multicolor)
-						}
-					}
-					IconAndText(systemName: "antenna.radiowaves.left.and.right.circle.fill",
-								imageColor: .green,
-								text: "Connected".localized)
-					IconAndText(systemName: node.isOnline ? "checkmark.circle.fill" : "moon.circle.fill",
-								imageColor: node.isOnline ? .green : .orange,
-								text: node.lastHeardText)
-					IconAndText(systemName: node.roleSystemName,
-								text: String(localized: "Role: \(node.roleName)"))
-					if node.isUnmonitored {
-						IconAndText(systemName: "iphone.slash",
-									renderingMode: .multicolor,
-									text: "Unmonitored".localized)
-					}
-					if node.isStoreForwardRouter {
-						IconAndText(systemName: "envelope.arrow.triangle.branch",
-									renderingMode: .multicolor,
-									text: "Store & Forward".localized)
-					}
-					HStack {
-						if node.channel > 0 {
-							IconAndText(systemName: "\(node.channel).circle.fill", text: "Channel".localized)
-						}
-						if node.viaMqtt {
-							IconAndText(systemName: "dot.radiowaves.up.forward",
-										renderingMode: .multicolor,
-										text: "MQTT")
-						}
-					}
-					if node.hopsAway > 0 {
-						HStack {
-							IconAndText(systemName: "hare", text: "Hops Away:".localized)
-							Image(systemName: "\(node.hopsAway).square")
-								.font(.title2)
-						}
-					} else if node.snr != 0 && !node.viaMqtt {
-						LoRaSignalStrengthMeter(snr: node.snr, rssi: 0, preset: modemPreset, compact: true)
-							.padding(.top, 15)
-					}
-				}
-			}
-		}
-	}
-}
-
-private struct BuildTestNodeCompactRow: View {
-	let node: BuildTestNodeSnapshot
-
-	var body: some View {
-		// Plain VStack, not LazyVStack: a LazyVStack inside a List cell returns inconsistent
-		// self-sized heights and trips the recursive layout-loop trap on iOS 18+/26.
-		VStack(alignment: .leading) {
-			HStack {
-				VStack(alignment: .center) {
-					CircleText(text: node.shortName, color: Color(UIColor(hex: 0x76A5AF)), circleSize: 42)
-						.padding(.trailing, 5)
-				}
-				VStack(alignment: .leading, spacing: 2) {
-					HStack(alignment: .firstTextBaseline) {
-						IconAndText(systemName: node.keyStatusImage,
-									imageColor: node.keyStatusColor,
-									text: node.longName,
-									textColor: .primary)
-						if node.isFavorite {
-							Spacer()
-							Image(systemName: "star.fill")
-								.symbolRenderingMode(.multicolor)
-						}
-					}
-					IconAndText(systemName: node.isOnline ? "checkmark.circle.fill" : "moon.circle.fill",
-								imageColor: node.isOnline ? .green : .orange,
-								text: node.lastHeardText)
-					HStack(alignment: .center, spacing: 6) {
-						if node.hopsAway > 0 {
-							DefaultIconCompact(systemName: "\(node.hopsAway).square")
-						} else if node.snr != 0 && !node.viaMqtt {
-							DefaultIconCompact(systemName: "dot.radiowaves.left.and.right")
-						}
-						if node.channel > 0 {
-							Divider().frame(height: 15)
-							DefaultIconCompact(systemName: "\(node.channel).circle.fill")
-						}
-						Divider().frame(height: 15)
-						DefaultIconCompact(systemName: node.roleSystemName)
-						if node.isUnmonitored {
-							DefaultIconCompact(systemName: "iphone.slash")
-						}
-						if node.isStoreForwardRouter {
-							DefaultIconCompact(systemName: "envelope.arrow.triangle.branch")
-						}
-						if node.viaMqtt {
-							DefaultIconCompact(systemName: "dot.radiowaves.up.forward")
-						}
-					}
-					.padding(EdgeInsets(top: 0, leading: 6, bottom: 0, trailing: 0))
-				}
-				.frame(maxWidth: .infinity, alignment: .leading)
-			}
-		}
-		.padding(.top, 2)
-		.padding(.bottom, 2)
+		previewNode = exampleNode
 	}
 }

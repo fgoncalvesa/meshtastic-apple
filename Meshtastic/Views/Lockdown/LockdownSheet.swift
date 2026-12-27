@@ -146,7 +146,7 @@ private struct PassphraseEntryContent: View {
 					.focused($passphraseFocused)
 				if let inlineError {
 					Label(inlineError, systemImage: "exclamationmark.triangle.fill")
-						.foregroundStyle(.red)
+						.foregroundStyle(Color.errorText)
 						.font(.footnote)
 				}
 			} footer: {

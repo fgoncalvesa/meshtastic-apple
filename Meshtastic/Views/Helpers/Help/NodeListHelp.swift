@@ -39,7 +39,7 @@ struct NodeListHelp: View {
 					)
 					HelpItem(
 						symbol: AnyView(
-							Image(systemName: "hare")
+							Image(systemName: "point.3.connected.trianglepath.dotted")
 								.font(.title3)
 								.foregroundColor(.secondary)
 						),

@@ -43,7 +43,7 @@ struct ChannelForm: View {
 						)
 						.disableAutocorrection(true)
 						.keyboardType(.alphabet)
-						.foregroundColor(Color.gray)
+						.foregroundColor(Color.onSurfaceVariant)
 						.onChange(of: channelName) {
 							channelName = channelName.replacing(" ", with: "")
 							var totalBytes = channelName.utf8.count
@@ -62,7 +62,7 @@ struct ChannelForm: View {
 						} icon: {
 							Image(systemName: "exclamationmark.triangle.fill")
 						}
-						.foregroundColor(.orange)
+						.foregroundColor(.warningText)
 					}
 					HStack {
 						Picker("Key Size", selection: $channelKeySize) {
@@ -101,7 +101,7 @@ struct ChannelForm: View {
 						.padding(6)
 						.disableAutocorrection(true)
 						.keyboardType(.alphabet)
-						.foregroundColor(Color.gray)
+						.foregroundColor(Color.onSurfaceVariant)
 						.textSelection(.enabled)
 						.background(
 							RoundedRectangle(cornerRadius: 10.0)
@@ -183,7 +183,7 @@ struct ChannelForm: View {
 								.accessibilityLabel(String(localized: "Approximate location precision", comment: "VoiceOver label for the approximate location precision slider"))
 								.accessibilityValue(PositionPrecision(rawValue: Int(positionPrecision))?.description ?? "")
 								Text(PositionPrecision(rawValue: Int(positionPrecision))?.description ?? "")
-									.foregroundColor(.gray)
+									.foregroundColor(Color.onSurfaceVariant)
 									.font(.callout)
 							}
 						}

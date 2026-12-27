@@ -43,13 +43,13 @@ struct ConfigFormFieldRow<M: ConfigSchemaMessage>: View {
 				control
 				if let description = metadata?.description {
 					Text(description)
-						.foregroundColor(.gray)
+						.foregroundColor(Color.onSurfaceVariant)
 						.font(.callout)
 				}
 				if field.field.isDeprecated {
 					Label(String(localized: "Deprecated", comment: "Config field marker"), systemImage: "exclamationmark.triangle")
 						.font(.caption)
-						.foregroundStyle(.orange)
+						.foregroundStyle(Color.warningText)
 				}
 			}
 		}
@@ -208,9 +208,9 @@ private struct IntegerRow<M: ConfigSchemaMessage>: View {
 			TextField(label, value: $value, format: .number)
 				.multilineTextAlignment(.trailing)
 				.keyboardType(.numbersAndPunctuation)
-				.foregroundColor(.gray)
+				.foregroundColor(Color.onSurfaceVariant)
 			if let unit = metadata?.unit {
-				Text(unit).foregroundColor(.gray)
+				Text(unit).foregroundColor(Color.onSurfaceVariant)
 			}
 		}
 	}
@@ -262,7 +262,7 @@ private struct FloatRow: View {
 			field
 				.multilineTextAlignment(.trailing)
 				.keyboardType(.decimalPad)
-				.foregroundColor(.gray)
+				.foregroundColor(Color.onSurfaceVariant)
 		}
 	}
 
@@ -297,7 +297,7 @@ private struct StringRow<M: ConfigSchemaMessage>: View {
 				SecureInput(label, text: $text, isValid: .constant(true))
 			} else {
 				TextField(label, text: $text, axis: .vertical)
-					.foregroundColor(.gray)
+					.foregroundColor(Color.onSurfaceVariant)
 					.multilineTextAlignment(.trailing)
 					// Config strings are identifiers - topics, addresses, a TZ rule, never prose.
 					.autocorrectionDisabled()
@@ -365,7 +365,7 @@ private struct EnumRow<M: ConfigSchemaMessage>: View {
 		// selected one's beneath the picker.
 		if let description = meta(selection)?.description {
 			Text(description)
-				.foregroundColor(.gray)
+				.foregroundColor(Color.onSurfaceVariant)
 				.font(.callout)
 		}
 	}
@@ -416,7 +416,7 @@ private struct FlagRows<M: ConfigSchemaMessage>: View {
 	var body: some View {
 		if let description {
 			Text(description)
-				.foregroundColor(.gray)
+				.foregroundColor(Color.onSurfaceVariant)
 				.font(.callout)
 		}
 		ForEach(flags.filter { $0.shownWhen?.evaluate(config, environment) ?? true }, id: \.rawValue) { flag in
@@ -475,7 +475,7 @@ struct IPv4Row: View {
 			TextField(required ? "192.168.1.10" : String(localized: "Optional", comment: "Optional address field"),
 					  text: $text)
 				.multilineTextAlignment(.trailing)
-				.foregroundColor(isValid ? .gray : .red)
+				.foregroundColor(isValid ? .onSurfaceVariant : .red)
 				.keyboardType(.numbersAndPunctuation)
 				.autocorrectionDisabled()
 				.textInputAutocapitalization(.never)

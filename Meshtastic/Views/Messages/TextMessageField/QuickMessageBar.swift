@@ -13,20 +13,14 @@ struct QuickMessageBar: View {
 					Button {
 						onSelect(message)
 					} label: {
-						HStack(spacing: 4) {
+						HStack(spacing: 6) {
 							Text(QuickMessages.buttonTitle(message.text))
-								.lineLimit(1)
 							if message.sendsImmediately {
 								Image(systemName: "paperplane.fill")
 									.imageScale(.small)
 							}
 						}
-						.font(.subheadline)
-						.padding(.horizontal, 12)
-						.frame(minHeight: 32)
-						.background(Color(.secondarySystemBackground), in: Capsule())
-						.frame(minHeight: 44)
-						.contentShape(Rectangle())
+						.chip()
 					}
 					.buttonStyle(.plain)
 					.accessibilityLabel(message.text)
@@ -64,16 +58,16 @@ struct QuickMessagesEditor: View {
 				Section {
 					TextField("New quick message", text: $newText)
 						.onSubmit(add)
-					Button("Add", systemImage: "plus", action: add)
+					AddRowButton(action: add)
 						.disabled(newMessageText.isEmpty)
 				}
 				Section {
 					ForEach(messages) { message in
-						VStack(alignment: .leading) {
+						VStack(alignment: .leading, spacing: 8) {
 							TextField("Message", text: textBinding(for: message), axis: .vertical)
 							Toggle("Send right away", isOn: sendsImmediatelyBinding(for: message))
 								.font(.subheadline)
-								.foregroundStyle(.secondary)
+								.foregroundStyle(Color.onSurfaceVariant)
 						}
 					}
 					.onDelete { offsets in
@@ -84,6 +78,7 @@ struct QuickMessagesEditor: View {
 					}
 				} footer: {
 					Text("Tapping a quick message adds it to the message box, or sends it at once when Send right away is on. Quick messages stay on this device.")
+						.foregroundStyle(Color.onSurfaceVariant)
 				}
 			}
 			.navigationTitle("Quick Messages")

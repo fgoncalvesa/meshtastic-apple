@@ -526,7 +526,7 @@ enum SettingsSearchCatalogue {
 			sectionTitle: String(localized: "User Details", comment: "Settings section"),
 			listSection: .deviceConfiguration,
 			label: String(localized: "Unmessagable", comment: "Settings control"),
-			subtitle: String(localized: "Used to identify unmonitored or infrastructure nodes so that messaging is not avaliable to nodes that will never respond.", comment: "Settings control"),
+			subtitle: String(localized: "Used to identify unmonitored or infrastructure nodes so that messaging is not available to nodes that will never respond.", comment: "Settings control"),
 			requiresConnection: true),
 		.init(
 			destination: .user,

@@ -27,7 +27,7 @@ struct RtttlConfig: View {
 				HStack {
 					Label("Ringtone", systemImage: "music.quarternote.3")
 					TextField("Ringtone Transfer Language", text: $ringtone, axis: .vertical)
-						.foregroundColor(.gray)
+						.foregroundColor(Color.onSurfaceVariant)
 						.autocapitalization(.none)
 						.disableAutocorrection(true)
 						.onChange(of: ringtone) {
@@ -38,12 +38,12 @@ struct RtttlConfig: View {
 								totalBytes = ringtone.utf8.count
 							}
 						}
-						.foregroundColor(.gray)
+						.foregroundColor(Color.onSurfaceVariant)
 				}
 				.keyboardType(.default)
 				.listRowSeparator(.hidden)
 				Text("Ringtone Transfer Language(RTTTL) Ringtone String used by supported buzzers in external notifications.")
-					.foregroundColor(.gray)
+					.foregroundColor(Color.onSurfaceVariant)
 					.font(.callout)
 			}
 		}

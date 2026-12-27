@@ -133,7 +133,7 @@ struct DeviceMetricsLog: View {
 											.foregroundColor(channelUtilization < 25 ? .green : (channelUtilization > 50 ? .red : .orange))
 									} else {
 										Text("Channel Utilization " + Constants.nilValueIndicator)
-											.foregroundColor(.gray)
+											.foregroundColor(Color.onSurfaceVariant)
 									}
 									// Keep "Airtime" separate here as to avoid creating a new localization key
 									Text("Airtime") + Text(" \(dm.airUtilTx?.formatted(.number.precision(.fractionLength(2))) ?? Constants.nilValueIndicator)%")

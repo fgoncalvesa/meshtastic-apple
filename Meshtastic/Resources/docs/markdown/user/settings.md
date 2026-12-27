@@ -27,14 +27,19 @@ Which alerts the app raises is set per type in the iOS Settings app, under **Set
 | New Waypoints | Alerts when a node shares a new waypoint. |
 | New Nodes | Alerts when a node the app has not seen before joins the mesh. |
 | Low Battery | Alerts when the connected device's battery gets low. |
+| Favorites Low Battery | Alerts when a favorite node's battery drops to this level: 10, 20, 30 or 50 percent, or Off. The default is 20%. Needs **Low Battery** on. A node alerts once, then not again until it has charged at least 10 points above the level. Muted nodes don't alert. |
 
 Turning a toggle off suppresses only the alert — messages, reactions, waypoints, and nodes are still received and still appear in the app. Muting a channel or a sender in the app silences that conversation regardless of these settings.
 
+### Messages
+
+**Hidden Words** collapses channel messages that contain words you choose, and stops them from notifying you. See [Hidden Words](messages.md#hidden-words).
+
 ### Data Management
 
-- **Erase All App Data** — clears the local database, translation cache, and all stored settings, then immediately reloads the bundled device hardware catalog. Use this as a last resort.
-- **NodeDB Reset** — resets the node database on your connected radio. When prompted, you can choose to **Preserve Favorites** so your starred nodes are retained after the reset.
-- **Reset App Settings** — restores default app preferences without affecting your node database.
+- **Clear App Data** — erases all nodes, messages, channels, waypoints, routes, logs and saved node backups in the app and disconnects the radio, after you confirm. Radio and app settings stay. It then immediately reloads the bundled device hardware catalog. Use this as a last resort.
+- **NodeDB Reset** — resets the node database on your connected radio. When prompted, you can choose **Reset and Keep Favorites** so your starred nodes are retained after the reset.
+- **Reset App Settings** — restores default app preferences after you confirm. It also clears your quick messages, hidden words, manual connections and preferred radio. Nodes and messages stay.
 
 ## Radio Configuration
 
@@ -67,7 +72,7 @@ Manage up to 8 channels (0–7). Channel 0 is the primary broadcast channel. Add
 
 **Precise Location** is offered only on a channel with a private key. A channel anyone can decrypt shares an approximate location at most: one with no key, a 1 byte key, the default key, or a secondary channel with no key of its own under such a primary. This holds for channels added from a QR code or link too, whatever precision the link carried. Giving the primary such a key, or joining a mesh that uses one, brings secondaries with no key of their own down to approximate first.
 
-When sharing channels, the share screen can also **Print Label** on a Niimbot D110 or B1 label printer: the channel QR, the channel's name, its region and preset, and whether scanning it adds or replaces channels, on a 12 mm die-cut label on the D110 or a 50 × 30 mm one on the B1. A set of several channels with their own keys can make a QR too dense to print at that size; the print sheet says so, and sharing fewer channels fixes it.
+When sharing channels, the share screen can also **Print Label** on a Niimbot D110 or B1, or a Nelko P21, label printer: the channel QR, the channel's name, its region and preset, and whether scanning it adds or replaces channels, on a 12 mm die-cut label on the D110 or P21, or a 50 × 30 or 50 × 70 mm one on the B1. A set of several channels with their own keys can make a QR too dense to print at that size; the print sheet says so, and sharing fewer channels fixes it.
 
 When sharing channels, the share screen shows a QR code and link, and — on iPhones with NFC hardware (iOS 18 or later) — a **Write to NFC Tag** button. Hold a writable NFC tag near the top of your iPhone to save the channel link to it, replacing any content the tag already held; tapping that tag on another phone opens the same add-or-replace channels flow the QR code does.
 

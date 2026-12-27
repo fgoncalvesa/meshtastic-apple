@@ -279,7 +279,7 @@ struct NodeListItemCompact: View {
 								let metersAway = nodeCoord.distance(from: myCoord)
 								DistanceText(meters: metersAway, isCompact: true)
 									.font(.callout)
-									.foregroundColor(.gray)
+									.foregroundColor(Color.onSurfaceVariant)
 								let trueBearing = getBearingBetweenTwoPoints(point1: myCoord, point2: nodeCoord)
 								let headingDegrees = Measurement(value: trueBearing, unit: UnitAngle.degrees)
 								Image(systemName: "location.north")
@@ -291,7 +291,10 @@ struct NodeListItemCompact: View {
 						}
 						if shouldShowHops && summary.hopsAway > 0 {
 							Divider().frame(height: 15)
-							DefaultIconCompact(systemName: "\(summary.hopsAway).square")
+							Text(NodeListItem.hopsText(summary.hopsAway))
+								.font(.callout)
+								.foregroundStyle(Color.onSurfaceVariant)
+								.lineLimit(1)
 						}
 						if shouldShowSignal && summary.hopsAway == 0 && summary.snr != 0 && !summary.viaMqtt {
 							Divider().frame(height: 15)

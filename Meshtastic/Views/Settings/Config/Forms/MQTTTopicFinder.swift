@@ -153,7 +153,7 @@ struct MQTTTopicFinder: View {
 				}
 			case .failed(let message):
 				Label(message, systemImage: "exclamationmark.triangle")
-					.foregroundStyle(.red)
+					.foregroundStyle(Color.errorText)
 				Button("Try Again") { startSampling() }
 			}
 		} footer: {
@@ -235,7 +235,7 @@ struct MQTTTopicFinder: View {
 			if !custom.isEmpty, let problem {
 				Text(problem.message)
 					.font(.caption)
-					.foregroundStyle(.red)
+					.foregroundStyle(Color.errorText)
 			}
 			Button("Use this topic") { pick(sanitized) }
 				.disabled(custom.isEmpty || problem != nil)

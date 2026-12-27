@@ -22,12 +22,14 @@ struct WidgetsSection: View {
 				openSheet()
 			} label: {
 				HStack {
-					Label("Widgets", systemImage: "square.grid.2x2")
-						.foregroundStyle(.primary)
-					Spacer(minLength: 8)
-					Text(status)
-						.foregroundStyle(.secondary)
-						.multilineTextAlignment(.trailing)
+					DetailRow {
+						Label("Widgets", systemImage: "square.grid.2x2")
+							.foregroundStyle(.primary)
+							.labelStyle(.largeText)
+					} value: {
+						Text(status)
+							.foregroundStyle(Color.onSurfaceVariant)
+					}
 					Image(systemName: "chevron.right")
 						.font(.footnote.weight(.semibold))
 						.foregroundStyle(.tertiary)

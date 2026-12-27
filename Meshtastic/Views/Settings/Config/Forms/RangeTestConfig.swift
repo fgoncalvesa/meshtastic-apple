@@ -57,13 +57,13 @@ struct RangeTestConfig: View {
 					Section {
 						Label("Range test requires an encrypted private channel. The primary channel on this node is using a default or empty key.", systemImage: "lock.open.fill")
 							.font(.callout)
-							.foregroundColor(.orange)
+							.foregroundColor(.warningText)
 					}
 				} else if accessoryManager.isConnected, node != nil, node?.rangeTestConfig == nil {
 					Section {
 						Label("Range test configuration has not been received from the radio. Try reconnecting to the device.", systemImage: "exclamationmark.triangle.fill")
 							.font(.callout)
-							.foregroundColor(.orange)
+							.foregroundColor(.warningText)
 					}
 				}
 			})

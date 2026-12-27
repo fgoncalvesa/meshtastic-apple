@@ -151,4 +151,69 @@ struct DeliveryResultTests {
 		#expect(!message.realACK)
 		#expect(message.deliveryStatus(isDirectMessage: true).text == RoutingError.pkiUnknownPubkey.display)
 	}
+
+	private func signal(_ label: String, of message: MessageEntity) -> String? {
+		MessageDetails.signalRows(for: message, context: context).first { $0.label == label }?.value
+	}
+
+	@Test("The result's signal, hops and relay are kept")
+	func signalValues() {
+		let message = makeMessage()
+		var answer = packet(from: Self.friend)
+		answer.rxSnr = 6.25
+		answer.rxRssi = -91
+		answer.hopStart = 3
+		answer.hopLimit = 1
+		answer.relayNode = 0x7c
+		message.recordResult(.none, from: answer, connectedNodeNum: Self.radio)
+		#expect(signal("SNR", of: message) == "6.25 dB")
+		#expect(signal("RSSI", of: message) == "-91 dBm")
+		#expect(signal("Hops", of: message) == "2")
+		#expect(signal("Relay Node", of: message) == "0x7C")
+		#expect(signal("Possible Relays", of: message) == "No known node matches")
+	}
+
+	@Test("A signal value of 0 or a missing one wasn't reported")
+	func missingSignalValues() {
+		let message = makeMessage()
+		var answer = packet(from: Self.radio)
+		answer.rxRssi = 0
+		message.recordResult(.none, from: answer, connectedNodeNum: Self.radio)
+		let rows = MessageDetails.signalRows(for: message, context: context)
+		#expect(rows.count == 5)
+		#expect(rows.allSatisfy { $0.value == "Not reported" })
+	}
+
+	@Test("An answer heard straight from its sender took 0 hops")
+	func directAnswer() {
+		let message = makeMessage()
+		var answer = packet(from: Self.friend)
+		answer.hopStart = 3
+		answer.hopLimit = 3
+		message.recordResult(.none, from: answer, connectedNodeNum: Self.radio)
+		#expect(signal("Hops", of: message) == "0")
+	}
+
+	@Test("Every known node that matches the relay byte is listed")
+	func severalPossibleRelays() {
+		_ = makeUser(0x1111115a, name: "Attic")
+		_ = makeUser(0x2222225a, name: "Barn")
+		_ = makeUser(0x3333335a, name: nil)
+		_ = makeUser(0x4444445b, name: "Cabin")
+		let message = makeMessage()
+		var answer = packet(from: Self.radio)
+		answer.relayNode = 0x5a
+		message.recordResult(.none, from: answer, connectedNodeNum: Self.radio)
+		let relays = signal("Possible Relays", of: message)?.split(separator: "\n").map(String.init) ?? []
+		#expect(Set(relays) == ["Attic (!1111115a)", "Barn (!2222225a)", "!3333335a"])
+	}
+
+	@Test("Relay bytes match the way the firmware makes them")
+	func relayByte() throws {
+		#expect(RelayByte(0) == nil)
+		let relay = try #require(RelayByte(0xff))
+		#expect(relay.matches(0x123456ff))
+		#expect(relay.matches(0x12345600))
+		#expect(!relay.matches(0x123456fe))
+	}
 }

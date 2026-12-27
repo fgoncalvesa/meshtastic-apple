@@ -29,6 +29,7 @@ struct MessageDetailsView: View {
 		let events = MessageSendLog.shared.events(for: message.messageId)
 		let messageRows = MessageDetails.messageRows(for: message)
 		let resultRows = MessageDetails.resultRows(for: message, context: context)
+		let signalRows = MessageDetails.signalRows(for: message, context: context)
 		let radioRows = MessageDetails.radioRows(accessoryManager: accessoryManager, context: context)
 		let explanation = status.canRetry ? MessageSendLog.explanation(for: events) ?? status.detail : status.detail
 		return List {
@@ -51,6 +52,13 @@ struct MessageDetailsView: View {
 				}
 			}
 			Section("Final Status") { rows(resultRows) }
+			Section {
+				rows(signalRows)
+			} header: {
+				Text("Signal and Relay")
+			} footer: {
+				Text("How your radio heard the result. It may have heard it from a relay instead of the recipient. A relay is known only by the last two digits of its ID, so several nodes can match.")
+			}
 			Section("What Happened") {
 				if events.isEmpty {
 					Text("There is no history for this message. The app keeps it for the last \(MessageSendLog.maximumMessages) messages sent from this version.")
@@ -71,7 +79,7 @@ struct MessageDetailsView: View {
 			Section {
 				Button {
 					UIPasteboard.general.string = MessageDetails.report(
-						status: status.text, explanation: explanation, events: events, rows: resultRows + messageRows + radioRows)
+						status: status.text, explanation: explanation, events: events, rows: resultRows + signalRows + messageRows + radioRows)
 					copied = true
 				} label: {
 					Label(copied ? "Copied" : "Copy Details", systemImage: copied ? "checkmark" : "doc.on.doc")
@@ -163,6 +171,25 @@ enum MessageDetails {
 		]
 	}
 
+	/// How the connected radio heard the packet that carried the result.
+	static func signalRows(for message: MessageEntity, context: ModelContext) -> [Row] {
+		let hasResult = message.hasResult
+		let relay = hasResult ? RelayByte(message.relayNode) : nil
+		let relayNames = relay?.possibleNodes(in: context).map { nodeName($0) }
+		let possibleRelays = relayNames?.isEmpty == true
+			? String(localized: "No known node matches", comment: "Message details: no node in the list ends in the relay's last byte")
+			: relayNames?.joined(separator: "\n")
+		return [
+			Row(
+				label: String(localized: "SNR"),
+				value: hasResult && message.ackSNR != 0 ? String(format: "%.2f dB", message.ackSNR) : notReported),
+			Row(label: String(localized: "RSSI"), value: (hasResult ? message.resultRSSI : nil).map { "\($0) dBm" } ?? notReported),
+			Row(label: String(localized: "Hops"), value: (hasResult ? message.resultHops : nil).map { String($0) } ?? notReported),
+			Row(label: String(localized: "Relay Node"), value: relay?.description ?? notReported),
+			Row(label: String(localized: "Possible Relays"), value: possibleRelays ?? notReported)
+		]
+	}
+
 	/// The protobuf's name for a routing error, and what it means in plain words.
 	static func errorCode(_ code: Int) -> (name: String, explanation: String) {
 		guard let error = RoutingError(rawValue: code) else {
@@ -184,8 +211,12 @@ enum MessageDetails {
 	static func nodeName(_ num: Int64, context: ModelContext) -> String {
 		var descriptor = FetchDescriptor<UserEntity>(predicate: #Predicate { $0.num == num })
 		descriptor.fetchLimit = 1
-		guard let name = (try? context.fetch(descriptor))?.first?.localLongName, !name.isEmpty else { return num.toHex() }
-		return "\(name) (\(num.toHex()))"
+		return (try? context.fetch(descriptor))?.first.map { nodeName($0) } ?? num.toHex()
+	}
+
+	private static func nodeName(_ user: UserEntity) -> String {
+		guard let name = user.localLongName, !name.isEmpty else { return user.num.toHex() }
+		return "\(name) (\(user.num.toHex()))"
 	}
 
 	@MainActor

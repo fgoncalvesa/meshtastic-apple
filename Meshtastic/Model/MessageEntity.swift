@@ -49,6 +49,11 @@ final class MessageEntity {
 	var resultReporter: Int64?
 	/// Whether that node was the connected radio when the result arrived.
 	var resultFromConnectedNode: Bool?
+	/// The signal strength of the packet with the result, as the connected radio heard it. Its SNR
+	/// is `ackSNR` and its relay is `relayNode`, where 0 means the radio didn't send one.
+	var resultRSSI: Int32?
+	/// How many hops that packet took to reach the connected radio.
+	var resultHops: Int32?
 
 	var fromUser: UserEntity?
 	var toUser: UserEntity?

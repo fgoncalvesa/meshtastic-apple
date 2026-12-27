@@ -323,6 +323,8 @@ extension NodeBackupManager {
 			dst.resultReceivedAt = src.resultReceivedAt
 			dst.resultReporter = src.resultReporter
 			dst.resultFromConnectedNode = src.resultFromConnectedNode
+			dst.resultRSSI = src.resultRSSI
+			dst.resultHops = src.resultHops
 			if let fromNum = src.fromUser?.num, let liveUser = usersByNum[fromNum] {
 				dst.fromUser = liveUser
 			}

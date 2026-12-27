@@ -242,6 +242,12 @@ Busy public channels can fill up with test messages. In **Settings → App Setti
 
 The list is stored on this device.
 
+## Quick Messages
+
+While the message box is active, a row of quick messages sits above it. Tap one to add its text to your message. A quick message with a paper plane sends as soon as you tap it, and leaves anything you have typed in the box.
+
+Tap the pencil at the end of the row to add, edit, reorder or delete quick messages, and to turn **Send right away** on for each one. Quick messages are stored on this device. They are separate from the radio's own Canned Messages.
+
 ---
 
 ## @Mentions

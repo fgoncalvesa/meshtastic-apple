@@ -71,6 +71,8 @@ extension UserDefaults {
 		case nodeNotificationsAutoDisabledForEvent
 		case nodeNotificationsUserOverrideForEvent
 		case lowBatteryNotifications
+		case favoriteLowBatteryLevel
+		case favoriteBatteryAlertedNodes
 		case channelMessageNotifications
 		case waypointNotifications
 		case modemPreset
@@ -102,6 +104,8 @@ extension UserDefaults {
 		case appUpdateShownVersion
 		case hiddenWords
 		case hiddenWordsExcludedChannels
+		case nodeListSort
+		case quickMessages
 	}
 
 	func reset() {
@@ -184,6 +188,13 @@ extension UserDefaults {
 
 	@UserDefault(.hiddenWordsExcludedChannels, defaultValue: "")
 	static var hiddenWordsExcludedChannels: String
+	/// The battery percentage at which a favorite node alerts. 0 is off.
+	@UserDefault(.favoriteLowBatteryLevel, defaultValue: 20)
+	static var favoriteLowBatteryLevel: Int
+
+	/// Favorites, by node number, that have had their alert for the current discharge.
+	@UserDefault(.favoriteBatteryAlertedNodes, defaultValue: [])
+	static var favoriteBatteryAlertedNodes: [Int]
 
 	@UserDefault(.modemPreset, defaultValue: 0)
 	static var modemPreset: Int

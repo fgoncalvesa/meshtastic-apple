@@ -807,6 +807,14 @@ actor MeshPackets: ModelActor {
 		manager.schedule()
 	}
 
+	/// Hands notifications to the main actor for delivery.
+	func scheduleNotifications(_ notifications: [Notification]) {
+		let scheduler = notificationScheduler
+		Task { @MainActor in
+			scheduler(notifications)
+		}
+	}
+
 	/// Replace the notification scheduler (test seam). Actor-isolated so callers
 	/// can `await` the mutation from outside the actor.
 	func replaceNotificationScheduler(_ scheduler: @escaping @MainActor @Sendable ([Notification]) -> Void) {
@@ -2009,6 +2017,8 @@ actor MeshPackets: ModelActor {
 							manager.schedule()
 						}
 					}
+				} else {
+					notifyIfFavoriteBatteryLow(node: node, batteryLevel: telemetry.batteryLevel)
 				}
 			} else if telemetry.metricsType == 4 {
 				// Hand the connected radio's LocalStats to the widget snapshot as

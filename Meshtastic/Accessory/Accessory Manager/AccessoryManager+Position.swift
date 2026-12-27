@@ -26,7 +26,12 @@ extension AccessoryManager {
 				}
 
 				if UserDefaults.provideLocation {
-					_ = try await sendPosition(channel: 0, destNum: fromNodeNum, wantResponse: false)
+					do {
+						try await sendPosition(channel: 0, destNum: fromNodeNum, wantResponse: false)
+					} catch {
+						// There may be no fix yet. Keep going so the next one is still shared.
+						Logger.services.warning("Could not share the phone's position: \(error.localizedDescription, privacy: .public)")
+					}
 				}
 			} while !Task.isCancelled
 		}

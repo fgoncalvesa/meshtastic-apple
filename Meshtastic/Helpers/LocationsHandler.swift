@@ -296,8 +296,7 @@ import OSLog
 				Logger.services.info("📍 [App] Smart Position - Bad Location: Horizontal Accuracy: \(location.horizontalAccuracy) \(location, privacy: .private(mask: .none))")
 				return false
 			}
-			// Consider adjusting this threshold based on your needs. 5 meters is quite strict.
-			if location.horizontalAccuracy > 5 {
+			if location.horizontalAccuracy > Self.maximumUsableAccuracy {
 				Logger.services.info("📍 [App] Smart Position - Bad Location: Horizontal Accuracy: \(location.horizontalAccuracy) \(location, privacy: .private(mask: .none))")
 				return false
 			}
@@ -318,6 +317,9 @@ import OSLog
 		}
 		return true
 	}
+	/// The least accurate fix worth using, in meters. Outside route recording the location manager
+	/// is only asked for fixes within 100 m, so a stricter limit rejects most of them.
+	nonisolated static let maximumUsableAccuracy: CLLocationAccuracy = 100
 	// Default location (Apple Park) used as a fallback.
 	// nonisolated because it is never mutated
 	nonisolated static let DefaultLocation = CLLocationCoordinate2D(latitude: 37.3346, longitude: -122.0090)
@@ -336,7 +338,7 @@ import OSLog
 		guard let location = shared.manager.location else { return nil }
 		// Reject invalid accuracy
 		guard location.horizontalAccuracy >= 0,
-			  location.horizontalAccuracy <= 100 else { return nil }
+			  location.horizontalAccuracy <= maximumUsableAccuracy else { return nil }
 		// Reject stale locations (older than 10 minutes)
 		guard location.timestamp.timeIntervalSinceNow > -600 else { return nil }
 		return location.coordinate

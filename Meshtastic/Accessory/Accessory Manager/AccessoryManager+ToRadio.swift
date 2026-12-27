@@ -529,8 +529,21 @@ extension AccessoryManager {
 						NotificationCenter.default.post(name: .meshMessagesDidChange, object: nil)
 						Task {
 							let logString = String.localizedStringWithFormat("Sent message %@ from %@ to %@".localized, String(newMessage.messageId), fromUserNum.toHex(), toUserNum.toHex())
-							try await send(toRadio, debugDescription: logString)
-							Logger.mesh.info("💬 \(logString, privacy: .public)")
+							do {
+								try await send(toRadio, debugDescription: logString)
+								Logger.mesh.info("💬 \(logString, privacy: .public)")
+							} catch {
+								Logger.mesh.error("💥 Could not send the message to the radio: \(error.localizedDescription, privacy: .public)")
+								// The message may have been deleted while the send was failing.
+								guard newMessage.modelContext != nil, !newMessage.isDeleted else { return }
+								newMessage.markSendFailed()
+								do {
+									try context.save()
+								} catch {
+									Logger.data.error("💥 Could not save the failed send: \(error.localizedDescription, privacy: .public)")
+								}
+								NotificationCenter.default.post(name: .meshMessagesDidChange, object: nil)
+							}
 						}
 						// Donate outgoing message to SiriKit for CarPlay
 						// (CarPlay is iPhone-only, so skip on Mac Catalyst).

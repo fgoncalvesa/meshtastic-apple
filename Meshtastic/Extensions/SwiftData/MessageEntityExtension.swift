@@ -61,6 +61,15 @@ extension MessageEntity {
 		messageTimestamp = Int32(date.timeIntervalSince1970)
 	}
 
+	/// Marks a new message as failed when its first transmit never reached the radio, so the row
+	/// offers a retry right away instead of showing "Sending…" until `sendAckTimeout`.
+	///
+	/// An acknowledgement or a routing error that arrived first is kept.
+	func markSendFailed() {
+		guard !receivedACK, ackError == 0 else { return }
+		ackError = Int32(RoutingError.noInterface.rawValue)
+	}
+
 	/// Puts a message back the way it was when a resend never made it onto the air.
 	///
 	/// Without this the row keeps the fresh timestamp `markResending` gave it and shows

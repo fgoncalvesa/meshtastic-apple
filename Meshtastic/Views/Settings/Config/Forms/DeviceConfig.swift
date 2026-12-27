@@ -138,7 +138,7 @@ private struct DeviceRolePicker: View {
 			}
 			if meta(role)?.deprecated == true {
 				Label("This role is deprecated. Select a Router-based role to keep this node on a supported configuration.", systemImage: "exclamationmark.triangle")
-					.foregroundColor(.orange)
+					.foregroundColor(.warningText)
 					.font(.callout)
 			}
 		}
@@ -172,6 +172,10 @@ private struct DeviceResetSection: View {
 	@State private var confirmNodeDB = false
 	@State private var confirmFactory = false
 
+	private var radioName: String {
+		node?.user?.displayLongName ?? String(localized: "this radio")
+	}
+
 	private var isConnectedNode: Bool {
 		accessoryManager.isConnected && node?.num == accessoryManager.activeConnection?.device.num
 	}
@@ -181,15 +185,19 @@ private struct DeviceResetSection: View {
 			Section {
 				Button("Reset NodeDB", role: .destructive) { confirmNodeDB = true }
 					.disabled(node?.user == nil)
-					.hostedConfirmation("Are you sure?", isPresented: $confirmNodeDB, titleVisibility: .visible) {
-						Button("Reset node database, preserving favorites?") { reset(preserveFavorites: true) }
-						Button("Reset node database and favorites?", role: .destructive) { reset(preserveFavorites: false) }
+					.hostedConfirmation(Text("Reset the node database on \(radioName)?"), isPresented: $confirmNodeDB, titleVisibility: .visible) {
+						Button("Reset and Keep Favorites") { reset(preserveFavorites: true) }
+						Button("Reset Everything", role: .destructive) { reset(preserveFavorites: false) }
+					} message: {
+						Text("This clears the list of nodes on the radio, and the nodes, messages and logs saved in this app. The radio's settings stay as they are. This can't be undone.")
 					}
 				Button("Factory Reset", role: .destructive) { confirmFactory = true }
 					.disabled(node?.user == nil)
-					.hostedConfirmation("Factory reset will delete device and app data.", isPresented: $confirmFactory, titleVisibility: .visible) {
-						Button("Delete all config? ", role: .destructive) { factoryReset(resetDevice: false) }
-						Button("Delete all config, keys and BLE bonds? ", role: .destructive) { factoryReset(resetDevice: true) }
+					.hostedConfirmation(Text("Factory reset \(radioName)?"), isPresented: $confirmFactory, titleVisibility: .visible) {
+						Button("Erase Settings", role: .destructive) { factoryReset(resetDevice: false) }
+						Button("Erase Settings, Keys and Pairings", role: .destructive) { factoryReset(resetDevice: true) }
+					} message: {
+						Text("This erases the radio's settings and channels, and the nodes, messages and logs saved in this app. Erasing keys and pairings too gives the radio new encryption keys, and you have to pair it with your phone again. This can't be undone.")
 					}
 			}
 		}

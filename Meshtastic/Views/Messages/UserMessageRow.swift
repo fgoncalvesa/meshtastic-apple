@@ -152,19 +152,13 @@ struct UserMessageRow: View {
 						}
 						.accessibilityElement(children: .combine)
 						.accessibilityLabel(messageAccessibilityLabel)
-						
-						if let deliveryStatus, deliveryStatus.canRetry {
-							RetryButton(message: message, destination: .user(user), status: deliveryStatus)
-						}
 					}
 					
 					TapbackResponses(tapbacks: tapbacks)
 					
 					// ACK Error
-					HStack {
-						if let deliveryStatus {
-							MessageDeliveryStatusLabel(status: deliveryStatus)
-						}
+					if let deliveryStatus {
+						MessageDeliveryFooter(message: message, destination: .user(user), status: deliveryStatus)
 					}
 				}
 				.padding(.bottom)

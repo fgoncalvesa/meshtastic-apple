@@ -49,7 +49,7 @@ struct ConfigFormFieldRow<M: ConfigSchemaMessage>: View {
 				if field.field.isDeprecated {
 					Label(String(localized: "Deprecated", comment: "Config field marker"), systemImage: "exclamationmark.triangle")
 						.font(.caption)
-						.foregroundStyle(.orange)
+						.foregroundStyle(Color.warningText)
 				}
 			}
 		}

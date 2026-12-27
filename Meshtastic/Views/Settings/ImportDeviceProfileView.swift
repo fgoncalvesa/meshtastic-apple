@@ -143,12 +143,12 @@ struct ImportDeviceProfileView: View {
 				if !accessoryManager.isConnected {
 					Label("Connect to a radio before importing.", systemImage: "antenna.radiowaves.left.and.right.slash")
 						.font(.caption)
-						.foregroundColor(.orange)
+						.foregroundColor(.warningText)
 				}
 				if isApplying && canForceDismiss {
 					Label("This is taking longer than expected. You can cancel or dismiss.", systemImage: "clock.arrow.circlepath")
 						.font(.caption)
-						.foregroundColor(.orange)
+						.foregroundColor(.warningText)
 				}
 			}
 
@@ -175,7 +175,7 @@ struct ImportDeviceProfileView: View {
 				Section {
 					Label("Applying these settings reboots the radio; it will briefly disconnect.", systemImage: "arrow.clockwise.circle")
 						.font(.caption)
-						.foregroundColor(.orange)
+						.foregroundColor(.warningText)
 				}
 			}
 
@@ -250,7 +250,7 @@ struct ImportDeviceProfileView: View {
 			if section == .security {
 				Text("Changes this node's identity (private/public key) and admin keys — can break existing direct messages and lock local administration.")
 					.font(.caption2)
-					.foregroundColor(.orange)
+					.foregroundColor(.warningText)
 			}
 		}
 		if isApplying {
@@ -292,9 +292,9 @@ struct ImportDeviceProfileView: View {
 		VStack(alignment: .leading, spacing: 2) {
 			switch outcome {
 			case .applied:
-				Label(kind.displayName, systemImage: "checkmark.circle.fill").foregroundColor(.green)
+				Label(kind.displayName, systemImage: "checkmark.circle.fill").foregroundColor(.successText)
 			case .likelyDropped:
-				Label(kind.displayName, systemImage: "xmark.circle.fill").foregroundColor(.orange)
+				Label(kind.displayName, systemImage: "xmark.circle.fill").foregroundColor(.warningText)
 				Text("The radio still reports its previous value. Import this section again.")
 					.font(.caption).foregroundColor(.secondary)
 			case .inconclusive(let detail):
@@ -328,13 +328,13 @@ struct ImportDeviceProfileView: View {
 					// Sends are fire-and-forget (no device ack), so report what was sent and nudge the user
 					// to verify rather than claiming the device confirmed every change.
 					Label("Sent \(result.applied.count) setting\(result.applied.count == 1 ? "" : "s") to the node.", systemImage: "checkmark.circle.fill")
-						.foregroundColor(.green)
+						.foregroundColor(.successText)
 				} else if result.wasCancelled {
 					Label("Import cancelled — sent \(result.applied.count) of \(result.applied.count + result.skipped.count) setting\(result.applied.count + result.skipped.count == 1 ? "" : "s").", systemImage: "xmark.circle.fill")
-						.foregroundColor(.orange)
+						.foregroundColor(.warningText)
 				} else {
 					Label("Import stopped after a failure — sent \(result.applied.count) setting\(result.applied.count == 1 ? "" : "s") first.", systemImage: "exclamationmark.triangle.fill")
-						.foregroundColor(.orange)
+						.foregroundColor(.warningText)
 				}
 				if result.rebooting {
 					Text("Your radio is rebooting to save the imported settings — reconnect to verify.")
@@ -351,14 +351,14 @@ struct ImportDeviceProfileView: View {
 				if result.commitUnconfirmed {
 					Text("The node did not confirm saving these settings. Reconnect and check its configuration; you may need to import again.")
 						.font(.caption)
-						.foregroundColor(.orange)
+						.foregroundColor(.warningText)
 				}
 				// A destructive channel replace can half-complete: the node may already be on a different
 				// primary channel/PSK even though the step is reported as failed.
 				if result.failed?.kind == .channelURL {
 					Text("Channel changes may have partially applied. Re-import Channels & LoRa to bring the node to a consistent state.")
 						.font(.caption)
-						.foregroundColor(.orange)
+						.foregroundColor(.warningText)
 				}
 			}
 			// Applying MQTT or Serial config makes the firmware drop Bluetooth, so those two are sent last,

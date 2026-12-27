@@ -115,6 +115,7 @@ struct NodeDetail: View {
 		}
 		return shareNode
 	}
+	private var confirmationName: String { currentUser?.displayLongName ?? nodeNum.toHex() }
 	private var administrationUserPair: (fromUser: UserEntity, toUser: UserEntity)? {
 		guard let fromUser = connectedUser,
 			  let toUser = currentUser else {
@@ -313,7 +314,7 @@ struct NodeDetail: View {
 						VStack(alignment: .leading) {
 							Text("Public Key Mismatch")
 								.font(.title3)
-								.foregroundStyle(.red)
+								.foregroundStyle(Color.errorText)
 							Text("Verify who you are messaging with by comparing public keys in person or over the phone. The most recent public key for this node does not match the previously recorded key. You can delete the node and let it exchange keys again if the key change was due to a factory reset or other intentional action but this also may indicate a more serious security problem.")
 								.foregroundStyle(.secondary)
 								.font(.callout)
@@ -1157,10 +1158,11 @@ struct NodeDetail: View {
 					} label: {
 						Label("Power Off", systemImage: "power")
 					}.hostedConfirmation(
-						"Are you sure?",
-						isPresented: $showingShutdownConfirm
+						Text("Power off \(confirmationName)?"),
+						isPresented: $showingShutdownConfirm,
+						titleVisibility: .visible
 					) {
-						Button("Shutdown Node?", role: .destructive) {
+						Button("Power Off", role: .destructive) {
 							Task {
 								guard let administrationUserPair else { return }
 								do {
@@ -1173,6 +1175,8 @@ struct NodeDetail: View {
 								}
 							}
 						}
+					} message: {
+						PowerOffWarning()
 					}
 					.disabled(administrationUserPair == nil)
 				}
@@ -1185,10 +1189,11 @@ struct NodeDetail: View {
 							systemImage: "arrow.triangle.2.circlepath"
 						)
 					}.hostedConfirmation(
-						"Are you sure?",
-						isPresented: $showingRebootConfirm
+						Text("Reboot \(confirmationName)?"),
+						isPresented: $showingRebootConfirm,
+						titleVisibility: .visible
 					) {
-						Button("Reboot node?", role: .destructive) {
+						Button("Reboot", role: .destructive) {
 							Task {
 								guard let administrationUserPair else { return }
 								do {
@@ -1201,6 +1206,8 @@ struct NodeDetail: View {
 								}
 							}
 						}
+					} message: {
+						Text("It goes offline for a moment while it restarts.")
 					}
 					.disabled(administrationUserPair == nil)
 				}

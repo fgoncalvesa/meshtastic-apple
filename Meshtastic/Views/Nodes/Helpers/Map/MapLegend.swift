@@ -188,7 +188,7 @@ struct MapLegend: View {
 		Section {
 			MapLegendItem(
 				symbol: AnyView(convexHullSymbol),
-				title: String(localized: "Convex Hull"),
+				title: String(localized: "Mesh Outline"),
 				subtitle: String(localized: "An outline enclosing all LoRa node positions on the mesh.")
 			)
 		} header: {

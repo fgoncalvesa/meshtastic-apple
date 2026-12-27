@@ -121,7 +121,7 @@ struct MapSettingsForm: View {
 
 					}
 					Toggle(isOn: $convexHull) {
-						Label("Convex Hull", systemImage: "button.angledbottom.horizontal.right")
+						Label("Mesh Outline", systemImage: "button.angledbottom.horizontal.right")
 					}
 					.toggleStyle(SwitchToggleStyle(tint: .accentColor))
 					.onTapGesture {

@@ -211,7 +211,7 @@ struct TAKServerConfig: View {
 						.foregroundColor(.orange)
 					Text(error)
 						.font(.caption)
-						.foregroundColor(.orange)
+						.foregroundColor(.warningText)
 				}
 				.accessibilityElement(children: .combine)
 			}
@@ -225,7 +225,7 @@ struct TAKServerConfig: View {
 						.foregroundColor(.orange)
 					Text("Device role is \"\(deviceRole.name)\". Consider setting to TAK or TAK Tracker for optimal operation.")
 						.font(.caption)
-						.foregroundColor(.orange)
+						.foregroundColor(.warningText)
 				}
 				.accessibilityElement(children: .combine)
 			}
@@ -569,7 +569,7 @@ struct TAKIdentitySection: View {
 			if let deviceRole, deviceRole != .tak && deviceRole != .takTracker {
 				Text("These settings only apply when the device role is TAK or TAK Tracker.")
 					.font(.callout)
-					.foregroundColor(.orange)
+					.foregroundColor(.warningText)
 			}
 
 			if accessoryManager.isConnected, node?.takConfig == nil {
@@ -622,7 +622,7 @@ struct TAKIdentitySection: View {
 
 			if let saveError {
 				Text(saveError)
-					.foregroundColor(.red)
+					.foregroundColor(.errorText)
 					.font(.callout)
 			}
 		}

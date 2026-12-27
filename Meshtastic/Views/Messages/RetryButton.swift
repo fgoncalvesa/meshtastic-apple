@@ -1,26 +1,18 @@
 import SwiftUI
 import OSLog
 
-struct RetryButton: View {
+/// The delivery status under a sent message. A message that didn't arrive also gets a visible
+/// Try Again, and tapping its status explains what happened.
+struct MessageDeliveryFooter: View {
 	@EnvironmentObject var accessoryManager: AccessoryManager
 
 	let message: MessageEntity
 	let destination: MessageDestination
 	let status: MessageDeliveryStatus
-	let onMessageSent: (() -> Void)?
+	var onMessageSent: (() -> Void)?
 	@State private var isShowingDetails = false
-
-	init(
-		message: MessageEntity,
-		destination: MessageDestination,
-		status: MessageDeliveryStatus,
-		onMessageSent: (() -> Void)? = nil
-	) {
-		self.message = message
-		self.destination = destination
-		self.status = status
-		self.onMessageSent = onMessageSent
-	}
+	@State private var isShowingRetryFailure = false
+	@State private var retryFailure = ""
 
 	/// The status still shows in an archived conversation, but there is nowhere to send it.
 	private var canRetry: Bool {
@@ -28,23 +20,42 @@ struct RetryButton: View {
 	}
 
 	var body: some View {
-		Button {
-			isShowingDetails = true
-		} label: {
-			Image(systemName: "exclamationmark.circle")
-				.foregroundColor(Color.onSurfaceVariant)
-				.frame(height: 30)
-				.padding(.top, 5)
-		}
-		.accessibilityLabel(String(localized: "Message status", comment: "VoiceOver label for the message delivery status button"))
-		.accessibilityHint(status.detail)
-		.hostedAlert(status.text, isPresented: $isShowingDetails) {
-			if canRetry {
-				Button("Try Again", action: retryMessage)
+		if status.canRetry {
+			WrappingHStack(spacing: 12, lineSpacing: 0) {
+				Button {
+					isShowingDetails = true
+				} label: {
+					MessageDeliveryStatusLabel(status: status)
+						.frame(minHeight: 44)
+						.contentShape(Rectangle())
+				}
+				.accessibilityHint(status.detail)
+				if canRetry {
+					Button(action: retryMessage) {
+						Text("Try Again")
+							.font(.footnote.weight(.semibold))
+							.foregroundStyle(Color.accentColor)
+							.frame(minWidth: 44, minHeight: 44)
+							.contentShape(Rectangle())
+					}
+				}
 			}
-			Button("Cancel", role: .cancel) {}
-		} message: {
-			Text(status.detail)
+			.buttonStyle(.plain)
+			.hostedAlert(status.text, isPresented: $isShowingDetails) {
+				if canRetry {
+					Button("Try Again", action: retryMessage)
+				}
+				Button("Cancel", role: .cancel) {}
+			} message: {
+				Text(status.detail)
+			}
+			.hostedAlert("Message Not Sent", isPresented: $isShowingRetryFailure) {
+				Button("OK", role: .cancel) {}
+			} message: {
+				Text(retryFailure)
+			}
+		} else {
+			MessageDeliveryStatusLabel(status: status)
 		}
 	}
 
@@ -54,7 +65,9 @@ struct RetryButton: View {
 	/// timestamp: the row disappeared from the conversation and a different one appeared at the
 	/// bottom. A send that threw left nothing behind at all, so the text was gone.
 	private func retryMessage() {
-		guard canRetry, accessoryManager.isConnected else {
+		guard canRetry else { return }
+		guard accessoryManager.isConnected else {
+			showRetryFailure(MessageSendFailure.notConnected)
 			return
 		}
 		let messageID = message.messageId
@@ -69,7 +82,25 @@ struct RetryButton: View {
 				// The message keeps its row and its failed status, so there is something to
 				// try again on rather than a hole in the conversation.
 				Logger.services.warning("Failed to resend message \(messageID, privacy: .public): \(error.localizedDescription, privacy: .public)")
+				showRetryFailure(MessageSendFailure.text(isConnected: accessoryManager.isConnected))
 			}
 		}
+	}
+
+	private func showRetryFailure(_ text: String) {
+		retryFailure = text
+		// The details alert may still be closing, and a second alert can't open until it has.
+		DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) { isShowingRetryFailure = true }
+	}
+}
+
+/// What to tell someone when a message can't be handed to the radio.
+enum MessageSendFailure {
+	static var notConnected: String {
+		String(localized: "No radio is connected. Connect to your radio, then try again.")
+	}
+
+	static func text(isConnected: Bool) -> String {
+		isConnected ? String(localized: "The message couldn't be handed to your radio. Try again.") : notConnected
 	}
 }

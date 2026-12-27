@@ -221,6 +221,11 @@ struct ClusterMapDecoration: Identifiable {
 	var zPriority: MKAnnotationViewZPriority?
 }
 
+/// An item that tells VoiceOver what its pin stands for. The pin itself shows a short name or a dot.
+protocol ClusterMapAccessibleItem {
+	var pinAccessibilityLabel: String { get }
+}
+
 // MARK: - One-shot camera command
 
 /// A one-shot programmatic camera move. The wrapper applies each distinct command EXACTLY ONCE
@@ -922,6 +927,9 @@ struct ClusterMapView<Item: Identifiable, Pin: View, Cluster: View>: UIViewRepre
 				let view = mapView.dequeueReusableAnnotationView(
 					withIdentifier: HostingClusterView.reuseID, for: cluster) as? HostingClusterView
 				view?.configure(content: clusterContent(cluster.memberAnnotations.count))
+				view?.isAccessibilityElement = true
+				view?.accessibilityTraits = .button
+				view?.accessibilityLabel = String(localized: "\(cluster.memberAnnotations.count) nodes", comment: "VoiceOver label for a map pin that groups nearby nodes")
 				return view
 			}
 
@@ -953,6 +961,11 @@ struct ClusterMapView<Item: Identifiable, Pin: View, Cluster: View>: UIViewRepre
 				// the VIEW too — MapKit reads it from the annotation view when forming clusters.
 				view?.clusteringIdentifier = item.clusteringIdentifier
 				view?.configure(content: pinContent(item.item))
+				if let accessible = item.item as? ClusterMapAccessibleItem {
+					view?.isAccessibilityElement = true
+					view?.accessibilityTraits = .button
+					view?.accessibilityLabel = accessible.pinAccessibilityLabel
+				}
 				return view
 			}
 

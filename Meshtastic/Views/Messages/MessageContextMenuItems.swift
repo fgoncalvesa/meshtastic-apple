@@ -28,8 +28,8 @@ struct MessageContextMenuItems: View {
 			if message.xeddsaSigned {
 				Label("Signed · verified", systemImage: "checkmark.shield.fill")
 			}
-			if !tapBackDestination.isArchived {
-				Text("Channel") + Text(": \(message.channel)")
+			if case .channel = tapBackDestination, !tapBackDestination.isArchived {
+				Text(tapBackDestination.displayName)
 			}
 		}
 		.onAppear {
@@ -44,7 +44,7 @@ struct MessageContextMenuItems: View {
 
 		// An archived conversation can't be sent to. Copy, details and delete below still apply.
 		if !tapBackDestination.isArchived {
-			Button("Tapback") {
+			Button("React") {
 				// The context menu needs a moment to dismiss before the focus state can be changed.
 				DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
 					onTapback()

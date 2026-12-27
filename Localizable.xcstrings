@@ -2844,6 +2844,12 @@
     "8" : {
       "shouldTranslate" : false
     },
+    "%lld bytes left" : {
+
+    },
+    "%@, connected" : {
+      "comment" : "VoiceOver label for the connected radio in the top bar. The value is its short name."
+    },
     "A few settings get your radio talking on the mesh. You can change them later in Settings." : {
       "comment" : "Radio setup intro",
       "localizations" : {
@@ -5962,6 +5968,9 @@
         }
       }
     },
+    "Check the spelling or try another name." : {
+
+    },
     "Checking the bootloader…" : {
       "comment" : "Bluetooth bootloader upgrade status while reading what the bootloader reports",
       "localizations" : {
@@ -7169,6 +7178,12 @@
           }
         }
       }
+    },
+    "Clear Filters" : {
+
+    },
+    "Clear Search" : {
+
     },
     "Closing…" : {
       "localizations" : {
@@ -10014,6 +10029,12 @@
         }
       }
     },
+    "Delete %@?" : {
+
+    },
+    "Direct Messages (%@)" : {
+
+    },
     "Down arrow" : {
       "localizations" : {
         "da" : {
@@ -11876,6 +11897,15 @@
         }
       }
     },
+    "Erase App Data" : {
+
+    },
+    "Erase Settings" : {
+
+    },
+    "Erase Settings, Keys and Pairings" : {
+
+    },
     "Erase Started" : {
       "comment" : "Factory erase screen title after the erase file is written",
       "localizations" : {
@@ -12587,6 +12617,9 @@
           }
         }
       }
+    },
+    "Factory reset %@?" : {
+
     },
     "File is too large. Maximum size is %@." : {
       "localizations" : {
@@ -13484,6 +13517,9 @@
           }
         }
       }
+    },
+    "Hide keyboard" : {
+      "comment" : "VoiceOver: puts the keyboard away"
     },
     "High" : {
       "comment" : "VOC index above 300",
@@ -14446,6 +14482,9 @@
         }
       }
     },
+    "It goes offline for a moment while it restarts." : {
+
+    },
     "It restarted but didn't wait for the update. This usually means its bootloader needs updating. Update the bootloader over USB, then try again." : {
       "comment" : "Firmware update screen message when the radio restarted but never entered update mode",
       "localizations" : {
@@ -14564,6 +14603,9 @@
           }
         }
       }
+    },
+    "It stops sending and receiving until someone turns it back on at the device." : {
+
     },
     "It takes about ten minutes. Keep the app open and your phone nearby." : {
       "comment" : "Bluetooth bootloader update screen, under Learn More",
@@ -14813,6 +14855,9 @@
           }
         }
       }
+    },
+    "Keep it close to this device." : {
+
     },
     "Keep the app open and your phone near the radio." : {
       "comment" : "Firmware update screen message while firmware is transferred",
@@ -15656,6 +15701,21 @@
         }
       }
     },
+    "Mesh Outline" : {
+
+    },
+    "Message %@" : {
+      "comment" : "Placeholder in the message box. The value is the channel or person the message goes to."
+    },
+    "Message Not Sent" : {
+
+    },
+    "Messages you send here go to everyone on this channel." : {
+
+    },
+    "Messages you send here go to this person." : {
+
+    },
     "Minimum Hops" : {
       "comment" : "Trace Route widget setting",
       "localizations" : {
@@ -16451,6 +16511,15 @@
           }
         }
       }
+    },
+    "No Matching Nodes" : {
+
+    },
+    "No Messages Yet" : {
+
+    },
+    "No radio is connected. Connect to your radio, then try again." : {
+
     },
     "No trace route with %lld or more hops yet" : {
       "comment" : "Trace Route widget, when no route has that many hops. The argument is the minimum.",
@@ -19645,6 +19714,9 @@
         }
       }
     },
+    "Power off %@?" : {
+
+    },
     "Print" : {
       "comment" : "Label printing sheet: print button",
       "localizations" : {
@@ -20626,6 +20698,9 @@
         }
       }
     },
+    "React" : {
+
+    },
     "Reading" : {
       "comment" : "Mesh Status widget setting: one reading",
       "localizations" : {
@@ -21459,6 +21534,9 @@
         }
       }
     },
+    "Reboot %@?" : {
+
+    },
     "Recognized board %@." : {
       "comment" : "Bootloader update screen message once the board is recognized; the board ID",
       "localizations" : {
@@ -21934,6 +22012,18 @@
           }
         }
       }
+    },
+    "Reset and Keep Favorites" : {
+
+    },
+    "Reset app settings?" : {
+
+    },
+    "Reset Everything" : {
+
+    },
+    "Reset the node database on %@?" : {
+
     },
     "Restart Into Update Mode" : {
       "comment" : "Button that restarts the connected radio into its USB update mode",
@@ -22909,6 +22999,9 @@
         }
       }
     },
+    "Searching for radios…" : {
+
+    },
     "Searching the Maps" : {
       "comment" : "Cinema loading card: title while the downloaded maps are searched for summits, coastline or buildings",
       "localizations" : {
@@ -23774,6 +23867,9 @@
         }
       }
     },
+    "Shows packet counts" : {
+      "comment" : "VoiceOver hint: opens the sent and received packet counts"
+    },
     "Something interrupted the update. Move your phone close to the radio and try again." : {
       "comment" : "Firmware update screen message after an update fails",
       "localizations" : {
@@ -24630,6 +24726,9 @@
           }
         }
       }
+    },
+    "Tap it here when it appears." : {
+
     },
     "Tap Save Firmware, pick the radio's drive under %@ and tap Save." : {
       "comment" : "USB firmware update step: how to save the file onto the radio's drive; where the file picker lists the drive",
@@ -25640,6 +25739,9 @@
           }
         }
       }
+    },
+    "The message couldn't be handed to your radio. Try again." : {
+
     },
     "The radio came back with its old bootloader, so the new one didn't install." : {
       "comment" : "Bluetooth bootloader upgrade failure: after the bootloader was sent, the radio still reports the bootloader it had before",
@@ -29330,6 +29432,9 @@
         }
       }
     },
+    "This clears the list of nodes on the radio, and the nodes, messages and logs saved in this app. The radio's settings stay as they are. This can't be undone." : {
+
+    },
     "This device does not have a compass. Heading is unavailable." : {
       "localizations" : {
         "fi" : {
@@ -29339,6 +29444,12 @@
           }
         }
       }
+    },
+    "This erases all nodes, messages, channels, waypoints, routes and logs in this app, plus your saved node backups, and disconnects your radio. Radio and app settings stay. This can't be undone." : {
+
+    },
+    "This erases the radio's settings and channels, and the nodes, messages and logs saved in this app. Erasing keys and pairings too gives the radio new encryption keys, and you have to pair it with your phone again. This can't be undone." : {
+
     },
     "This node has no position." : {
       "localizations" : {
@@ -29468,6 +29579,9 @@
           }
         }
       }
+    },
+    "this radio" : {
+
     },
     "This radio already has bootloader %@. Nothing was written, and the radio is restarting into its firmware." : {
       "comment" : "Bluetooth bootloader update found the bootloader already current; the bootloader version",
@@ -30302,6 +30416,12 @@
         }
       }
     },
+    "This removes the node and its history from this app and from your radio. It comes back if your radio hears it again." : {
+
+    },
+    "Notifications, map options and other preferences go back to their defaults. Your quick messages, hidden words, manual connections and preferred radio are cleared. Nodes and messages stay. This can't be undone." : {
+
+    },
     "Tilt down %lld°" : {
       "localizations" : {
         "fi" : {
@@ -30600,6 +30720,9 @@
           }
         }
       }
+    },
+    "Turn your radio on." : {
+
     },
     "Unplug the radio's USB cable first." : {
       "comment" : "Bluetooth bootloader update screen, before it starts",
@@ -32653,6 +32776,243 @@
         }
       }
     },
+    "Use your phone GPS to send locations to your node instead of using a hardware GPS on your node." : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Brug telefonens GPS til at sende placeringer til noden i stedet for at bruge en hardware-GPS på noden."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verwende das GPS deines Handys anstelle des GPS deines Funkgeräts."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Utilice el GPS de su teléfono para enviar ubicaciones a su nodo en lugar de utilizar un GPS de hardware en su nodo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Utilisez le GPS de votre téléphone pour envoyer des positions à votre nœud au lieu d'utiliser un GPS matériel sur votre nœud."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Utilizza il GPS del tuo telefono per inviare le posizioni al tuo nodo invece di utilizzare un GPS hardware sul tuo nodo."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "ノードのハードウェアGPSの代わりに、スマートフォンのGPSを使用してノードに位置を送信します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "노드의 하드웨어 GPS 대신 휴대폰 GPS를 사용하여 위치 정보를 노드로 전송합니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Gebruik de GPS van je telefoon om locaties naar je node te sturen in plaats van een hardware-GPS op je node."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Używaj GPS telefonu do wysyłania lokalizacji do węzła zamiast sprzętowego GPS w węźle."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Use o GPS do seu telefone para enviar localização para seu nó em vez de usar um GPS de hardware no seu nó."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Utilize o GPS do telemóvel para enviar localizações para o nó, em vez de utilizar um GPS de hardware no nó."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Используйте GPS вашего телефона для отправки местоположения на вашу ноду вместо использования аппаратного GPS на вашей ноде."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Користите GPS свог телефона да шаљете локације свом чвору уместо да користите хардверски GPS на самом чвору."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Düğümünüzdeki donanım GPS’i yerine telefonunuzun GPS’ini kullanarak düğümünüze konum gönderin."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Використовувати GPS телефона для надсилання місцезнаходжень на вузол замість апаратного GPS на вузлі."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "使用你的手机GPS发送位置到你的节点，而不是使用硬件GPS在你的节点上。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "使用您的手機GPS來將位置發送到您的節點，而不是使用節點上的硬件GPS。"
+          }
+        },
+        "zh-Hant-TW" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使用手機 GPS 將位置傳送到您的節點，而不是使用節點上的硬體 GPS。"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Lähetä solmulle sijainteja puhelimen GPS:llä solmun oman GPS-laitteiston sijaan."
+          }
+        }
+      }
+    },
+    "Used to identify unmonitored or infrastructure nodes so that messaging is not available to nodes that will never respond." : {
+      "comment" : "Settings control",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Bruges til at markere uovervågede noder eller infrastrukturnoder, så der ikke kan sendes beskeder til noder, der aldrig svarer."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wird verwendet, um nicht überwachte oder Infrastrukturknoten zu identifizieren, damit Nachrichten nicht an Knoten gesendet werden, die niemals antworten werden."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se utiliza para identificar nodos de infraestructura o no supervisados, de modo que la mensajería no esté disponible para nodos que nunca responderán."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Utilisé pour identifier les nœuds non surveillés ou les nœuds d'infrastructure afin que les messages ne soient pas accessibles aux nœuds qui ne répondront jamais."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Utilizzato per identificare i nodi non monitorati o infrastrutturali in modo che il messaggio non sia disponibile ai nodi che non risponderanno mai."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "監視されていないまたはインフラストラクチャノードを識別するために使用され、応答しないノードにはメッセージング機能が利用できないようにします。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "무인 또는 인프라 노드임을 표시하여 응답하지 않는 노드에는 메시지를 보낼 수 없도록 합니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Markeert onbemande nodes of infrastructuurnodes, zodat je geen berichten kunt sturen naar nodes die nooit zullen antwoorden."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oznacza węzły niemonitorowane lub infrastrukturalne, aby nie można było wysyłać wiadomości do węzłów, które nigdy nie odpowiedzą."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Usado para identificar nós não monitorados ou de infraestrutura para que a mensagem não seja disponível para nós que nunca responderão."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Identifica nós não monitorizados ou de infraestrutura, para que não seja possível enviar mensagens a nós que nunca vão responder."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Используется для идентификации неотслеживаемых или инфраструктурных нод, чтобы обмен сообщениями был недоступен для нод, которые никогда не ответят."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Користи се за идентификацију ненадгледаних или инфраструктурних чворова како би се онемогућила комуникација са чворовима који никада неће одговорити."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "İzlenmeyen veya altyapı düğümlerini belirtmek için kullanılır; böylece hiçbir zaman yanıt vermeyecek düğümlere mesaj gönderilemez."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Використовується для визначення немоніторених або інфраструктурних вузлів, щоб повідомлення не були доступні вузлам, які ніколи не відповідатимуть."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "用于识别未监控或基础设施节点，以便防止与不会响应的节点进行消息传递。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "用於識別未監控或基礎設施節點，以便確保訊息不會傳送給永遠不會回應的節點。"
+          }
+        },
+        "zh-Hant-TW" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "用於標示無人監控或基礎設施節點，讓永遠不會回應的節點無法接收訊息。"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Käytetään valvomattomien solmujen ja infrastruktuurisolmujen tunnistamiseen, jotta viestejä ei voi lähettää solmuille, jotka eivät koskaan vastaa."
+          }
+        }
+      }
+    },
     "Version %@ is on the App Store." : {
       "comment" : "Settings update row; the value is the new app version",
       "localizations" : {
@@ -32707,6 +33067,242 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Meshtasticin versio %@ on saatavilla App Storessa."
+          }
+        }
+      }
+    },
+    "Via LoRa" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Via LoRa"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Via LoRa"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vía LoRa"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Via LoRa"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Via LoRa"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LoRa経由"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LoRa를 통해"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Via LoRa"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Przez LoRa"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Por meio de LoRa"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Via LoRa"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Через LoRa"
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Преко LoRA"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "LoRa Üzerinden"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Через LoRa"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "通过LoRa"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "通過 LoRa"
+          }
+        },
+        "zh-Hant-TW" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "經由 LoRa"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "LoRan kautta"
+          }
+        }
+      }
+    },
+    "Via MQTT" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Via MQTT"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Via MQTT"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vía MQTT"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Via MQTT"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Via MQTT"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MQTT経由"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MQTT를 통해"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Via MQTT"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Przez MQTT"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Por meio de MQTT"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Via MQTT"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Через MQTT"
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Преко MQTT-а"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "MQTT Üzerinden"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Через MQTT"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "通过 MQTT"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "通過MQTT"
+          }
+        },
+        "zh-Hant-TW" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "經由 MQTT"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "MQTT:n kautta"
           }
         }
       }
@@ -44997,6 +45593,12 @@
           }
         }
       }
+    },
+    "Your filters may be hiding nodes." : {
+
+    },
+    "Your message was sent, but your position wasn't." : {
+
     },
     "Your phone stays close to the radio" : {
       "comment" : "Firmware update checklist item",
@@ -472960,124 +473562,6 @@
         }
       }
     },
-    "Use your phone GPS to send locations to your node to instead of using a hardware GPS on your node." : {
-      "localizations" : {
-        "da" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Brug telefonens GPS til at sende placeringer til noden i stedet for at bruge en hardware-GPS på noden."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Verwende das GPS deines Handys anstelle des GPS deines Funkgeräts."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Utilice el GPS de su teléfono para enviar ubicaciones a su nodo en lugar de utilizar un GPS de hardware en su nodo."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Utilisez le GPS de votre téléphone pour envoyer des positions à votre nœud au lieu d'utiliser un GPS matériel sur votre nœud."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Utilizza il GPS del tuo telefono per inviare le posizioni al tuo nodo invece di utilizzare un GPS hardware sul tuo nodo."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "ノードのハードウェアGPSの代わりに、スマートフォンのGPSを使用してノードに位置を送信します。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "노드의 하드웨어 GPS 대신 휴대폰 GPS를 사용하여 위치 정보를 노드로 전송합니다."
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Gebruik de GPS van je telefoon om locaties naar je node te sturen in plaats van een hardware-GPS op je node."
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Używaj GPS telefonu do wysyłania lokalizacji do węzła zamiast sprzętowego GPS w węźle."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Use o GPS do seu telefone para enviar localização para seu nó em vez de usar um GPS de hardware no seu nó."
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Utilize o GPS do telemóvel para enviar localizações para o nó, em vez de utilizar um GPS de hardware no nó."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Используйте GPS вашего телефона для отправки местоположения на вашу ноду вместо использования аппаратного GPS на вашей ноде."
-          }
-        },
-        "sr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Користите GPS свог телефона да шаљете локације свом чвору уместо да користите хардверски GPS на самом чвору."
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Düğümünüzdeki donanım GPS’i yerine telefonunuzun GPS’ini kullanarak düğümünüze konum gönderin."
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Використовувати GPS телефона для надсилання місцезнаходжень на вузол замість апаратного GPS на вузлі."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "使用你的手机GPS发送位置到你的节点，而不是使用硬件GPS在你的节点上。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "使用您的手機GPS來將位置發送到您的節點，而不是使用節點上的硬件GPS。"
-          }
-        },
-        "zh-Hant-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "使用手機 GPS 將位置傳送到您的節點，而不是使用節點上的硬體 GPS。"
-          }
-        },
-        "fi" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Lähetä solmulle sijainteja puhelimen GPS:llä solmun oman GPS-laitteiston sijaan."
-          }
-        }
-      }
-    },
     "Used for rooftop nodes to distribute messages more widely from multiple nearby client mute nodes." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -473311,125 +473795,6 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Käytetään jaetun avaimen luomiseen etälaitteen kanssa."
-          }
-        }
-      }
-    },
-    "Used to identify unmonitored or infrastructure nodes so that messaging is not avaliable to nodes that will never respond." : {
-      "comment" : "Settings control",
-      "localizations" : {
-        "da" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Bruges til at markere uovervågede noder eller infrastrukturnoder, så der ikke kan sendes beskeder til noder, der aldrig svarer."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Wird verwendet, um nicht überwachte oder Infrastrukturknoten zu identifizieren, damit Nachrichten nicht an Knoten gesendet werden, die niemals antworten werden."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Se utiliza para identificar nodos de infraestructura o no supervisados, de modo que la mensajería no esté disponible para nodos que nunca responderán."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Utilisé pour identifier les nœuds non surveillés ou les nœuds d'infrastructure afin que les messages ne soient pas accessibles aux nœuds qui ne répondront jamais."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Utilizzato per identificare i nodi non monitorati o infrastrutturali in modo che il messaggio non sia disponibile ai nodi che non risponderanno mai."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "監視されていないまたはインフラストラクチャノードを識別するために使用され、応答しないノードにはメッセージング機能が利用できないようにします。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "무인 또는 인프라 노드임을 표시하여 응답하지 않는 노드에는 메시지를 보낼 수 없도록 합니다."
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Markeert onbemande nodes of infrastructuurnodes, zodat je geen berichten kunt sturen naar nodes die nooit zullen antwoorden."
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Oznacza węzły niemonitorowane lub infrastrukturalne, aby nie można było wysyłać wiadomości do węzłów, które nigdy nie odpowiedzą."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Usado para identificar nós não monitorados ou de infraestrutura para que a mensagem não seja disponível para nós que nunca responderão."
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Identifica nós não monitorizados ou de infraestrutura, para que não seja possível enviar mensagens a nós que nunca vão responder."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Используется для идентификации неотслеживаемых или инфраструктурных нод, чтобы обмен сообщениями был недоступен для нод, которые никогда не ответят."
-          }
-        },
-        "sr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Користи се за идентификацију ненадгледаних или инфраструктурних чворова како би се онемогућила комуникација са чворовима који никада неће одговорити."
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "İzlenmeyen veya altyapı düğümlerini belirtmek için kullanılır; böylece hiçbir zaman yanıt vermeyecek düğümlere mesaj gönderilemez."
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Використовується для визначення немоніторених або інфраструктурних вузлів, щоб повідомлення не були доступні вузлам, які ніколи не відповідатимуть."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "用于识别未监控或基础设施节点，以便防止与不会响应的节点进行消息传递。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "用於識別未監控或基礎設施節點，以便確保訊息不會傳送給永遠不會回應的節點。"
-          }
-        },
-        "zh-Hant-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "用於標示無人監控或基礎設施節點，讓永遠不會回應的節點無法接收訊息。"
-          }
-        },
-        "fi" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Käytetään valvomattomien solmujen ja infrastruktuurisolmujen tunnistamiseen, jotta viestejä ei voi lähettää solmuille, jotka eivät koskaan vastaa."
           }
         }
       }
@@ -477613,124 +477978,6 @@
         }
       }
     },
-    "Via Lora" : {
-      "localizations" : {
-        "da" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Via Lora"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Via Lora"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vía LoRa"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Via LoRa"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Via Lora"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "LoRa経由"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "LoRa를 통해"
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Via LoRa"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Przez LoRa"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Por meio de LoRa"
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Via LoRa"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Через Lora"
-          }
-        },
-        "sr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Преко LoRA"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "LoRa Üzerinden"
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Через LoRa"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "通过LoRa"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "通過 LoRa"
-          }
-        },
-        "zh-Hant-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "經由 LoRa"
-          }
-        },
-        "fi" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "LoRan kautta"
-          }
-        }
-      }
-    },
     "via MQTT" : {
       "comment" : "Spatial map: node heard over MQTT",
       "localizations" : {
@@ -477965,124 +478212,6 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Näkymä"
-          }
-        }
-      }
-    },
-    "Via Mqtt" : {
-      "localizations" : {
-        "da" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Via Mqtt"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Via Mqtt"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vía MQTT"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Via MQTT"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Via Mqtt"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "MQTT経由"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "MQTT를 통해"
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Via MQTT"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Przez MQTT"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Por meio de MQTT"
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Via MQTT"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Через MQTT"
-          }
-        },
-        "sr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Преко MQTT-а"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "MQTT Üzerinden"
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Через MQTT"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "通过 MQTT"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "通過MQTT"
-          }
-        },
-        "zh-Hant-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "經由 MQTT"
-          }
-        },
-        "fi" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "MQTT:n kautta"
           }
         }
       }

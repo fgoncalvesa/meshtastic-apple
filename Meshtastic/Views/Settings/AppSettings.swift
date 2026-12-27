@@ -12,6 +12,7 @@ struct AppSettings: View {
 	@EnvironmentObject var accessoryManager: AccessoryManager
 	@State var totalDownloadedTileSize = ""
 	@State private var isPresentingCoreDataResetConfirm = false
+	@State private var isPresentingSettingsResetConfirm = false
 	@State private var isPresentingDeleteMapTilesConfirm = false
 	@State private var isPresentingAppIconSheet = false
 	@State private var isPresentingHiddenWords = false
@@ -195,14 +196,14 @@ struct AppSettings: View {
 						isPresentingCoreDataResetConfirm = true
 					} label: {
 						Label("Clear App Data", systemImage: "trash")
-							.foregroundColor(.red)
+							.foregroundColor(.errorText)
 					}
 					.hostedConfirmation(
-						"Are you sure?",
+						"Erase all app data?",
 						isPresented: $isPresentingCoreDataResetConfirm,
 						titleVisibility: .visible
 					) {
-						Button("Erase all app data?", role: .destructive) {
+						Button("Erase App Data", role: .destructive) {
 							Task {
 								try await accessoryManager.disconnect()
 								
@@ -227,12 +228,25 @@ struct AppSettings: View {
 								}
 							}
 						}
+					} message: {
+						Text("This erases all nodes, messages, channels, waypoints, routes and logs in this app, plus your saved node backups, and disconnects your radio. Radio and app settings stay. This can't be undone.")
 					}
 					Button {
-						UserDefaults.standard.reset()
+						isPresentingSettingsResetConfirm = true
 					} label: {
 						Label("Reset App Settings", systemImage: "arrow.counterclockwise.circle")
-							.foregroundColor(.red)
+							.foregroundColor(.errorText)
+					}
+					.hostedConfirmation(
+						"Reset app settings?",
+						isPresented: $isPresentingSettingsResetConfirm,
+						titleVisibility: .visible
+					) {
+						Button("Reset App Settings", role: .destructive) {
+							UserDefaults.standard.reset()
+						}
+					} message: {
+						Text("Notifications, map options and other preferences go back to their defaults. Your quick messages, hidden words, manual connections and preferred radio are cleared. Nodes and messages stay. This can't be undone.")
 					}
 				}
 				Section(header: Text("Documentation Translations")) {

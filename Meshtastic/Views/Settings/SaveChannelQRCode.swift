@@ -115,7 +115,7 @@ struct SaveChannelQRCode: View {
 
 			if !accessoryManager.isConnected {
 				Label("Connect to a radio before saving.", systemImage: "antenna.radiowaves.left.and.right.slash")
-					.foregroundStyle(.orange)
+					.foregroundStyle(Color.warningText)
 			}
 		}
 	}
@@ -192,7 +192,7 @@ struct SaveChannelQRCode: View {
 				ForEach(loraChanges, id: \.self) { change in
 					Text("• \(change)")
 						.font(.callout)
-						.foregroundStyle(.orange)
+						.foregroundStyle(Color.warningText)
 				}
 			}
 			.padding()
@@ -205,7 +205,7 @@ struct SaveChannelQRCode: View {
 		if showError {
 			Text(errorMessage)
 				.font(.callout)
-				.foregroundStyle(.red)
+				.foregroundStyle(Color.errorText)
 				.padding()
 				.frame(maxWidth: .infinity, alignment: .leading)
 				.background(Color.red.opacity(0.12), in: RoundedRectangle(cornerRadius: 14))

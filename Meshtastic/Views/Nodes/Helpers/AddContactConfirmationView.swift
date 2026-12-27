@@ -161,14 +161,14 @@ struct AddContactConfirmationView: View {
 				Text("This contact does not include a public key, so it cannot be added.")
 					.font(.subheadline)
 					.multilineTextAlignment(.center)
-					.foregroundColor(.red)
+					.foregroundColor(.errorText)
 					.fixedSize(horizontal: false, vertical: true)
 			}
 			if let failureMessage {
 				Text(failureMessage)
 					.font(.subheadline)
 					.multilineTextAlignment(.center)
-					.foregroundColor(.red)
+					.foregroundColor(.errorText)
 					.fixedSize(horizontal: false, vertical: true)
 			}
 			if pendingContact.exchangeRequested {

@@ -261,10 +261,10 @@ private struct FirmwareContentView: View {
 			} footer: {
 				if shouldShowRegionUnsetWarning {
 					Label("Set a LoRa region before installing firmware.", systemImage: "exclamationmark.triangle.fill")
-						.foregroundStyle(.orange)
+						.foregroundStyle(Color.warningText)
 				} else if shouldShowLocaleVariantWarning {
 					Label("This region may require a locale-specific firmware file for correct on-device text rendering.", systemImage: "character.book.closed.fill")
-						.foregroundStyle(.orange)
+						.foregroundStyle(Color.warningText)
 				}
 			}
 
@@ -462,7 +462,7 @@ private struct FirmwareContentView: View {
 			if updateDownloadFailed {
 				Text("Couldn't download the firmware. Check your internet connection and try again.")
 					.font(.footnote)
-					.foregroundStyle(.red)
+					.foregroundStyle(Color.errorText)
 					.multilineTextAlignment(.center)
 			}
 			Button {

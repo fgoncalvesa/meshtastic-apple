@@ -205,12 +205,10 @@ struct NodeList: View {
 		} message: {
 			Text("This could take a while, response will appear in the trace route log for the node it was sent to.")
 		}
-		.hostedConfirmation("Are you sure?", isPresented: $isPresentingDeleteNodeAlert, titleVisibility: .visible) {
+		.hostedConfirmation(Text("Delete \(deleteNodeName)?"), isPresented: $isPresentingDeleteNodeAlert, titleVisibility: .visible) {
 			deleteNodeButton
 		} message: {
-			if trackedWidgets.contains(deleteNodeId) {
-				Text(TrackedWidgetNodes.deleteWarning)
-			}
+			DeleteNodeWarning(isOnWidget: trackedWidgets.contains(deleteNodeId))
 		}
 		.task {
 			await TrackedWidgetNodes.shared.refresh()
@@ -246,9 +244,14 @@ struct NodeList: View {
 		}
 	}
 
+	/// Looked up when the dialog shows, so no node object is held while it is open.
+	private var deleteNodeName: String {
+		getNodeInfo(id: deleteNodeId, context: context)?.user?.displayLongName ?? deleteNodeId.toHex()
+	}
+
 	@ViewBuilder
 	private var deleteNodeButton: some View {
-		Button("Remove", role: .destructive) {
+		Button("Delete Node", role: .destructive) {
 			let deleteNode = getNodeInfo(id: deleteNodeId, context: context)
 			if connectedNode != nil {
 				if let node = deleteNode {
@@ -286,6 +289,8 @@ private struct FilteredNodeList: View {
 	/// cadence (see `.task`) instead of in `body`, so the full-node-set scan in `displayNodes`
 	/// doesn't run on every SwiftData write — which pegged the CPU on reconnect with a large DB.
 	@State private var displayedNodes: [NodeListEntry] = []
+	/// False until the first fetch, so an empty list isn't called "no matches" while it loads.
+	@State private var hasLoadedNodes = false
 	/// Kept in view state so a controller swap invalidates this task until SwiftUI remounts the
 	/// list against the new root `.modelContainer` and `databaseResetID`.
 	@State private var boundContainerGeneration = PersistenceController.shared.containerGeneration
@@ -409,7 +414,29 @@ private struct FilteredNodeList: View {
 		return nodes.map { NodeListEntry(id: $0.num, node: $0) }
 	}
 
+	/// Shown when the search or the filters leave nothing in the list.
+	@ViewBuilder
+	private var noMatches: some View {
+		if hasLoadedNodes, displayedNodes.isEmpty, filters.isFiltering || !filters.searchText.isEmpty {
+			ContentUnavailableView {
+				Label("No Matching Nodes", systemImage: "magnifyingglass")
+			} description: {
+				Text(filters.isFiltering ? "Your filters may be hiding nodes." : "Check the spelling or try another name.")
+			} actions: {
+				if filters.isFiltering {
+					Button("Clear Filters") { withAnimation { filters.reset() } }
+						.buttonStyle(.bordered)
+				}
+				if !filters.searchText.isEmpty {
+					Button("Clear Search") { filters.searchText = "" }
+						.buttonStyle(.bordered)
+				}
+			}
+		}
+	}
+
 	private func replaceDisplayedNodesIfNeeded(with newNodes: [NodeListEntry]) {
+		hasLoadedNodes = true
 		guard displayedNodeIDsDiffer(from: newNodes) else { return }
 		displayedNodes = newNodes
 	}
@@ -463,6 +490,7 @@ private struct FilteredNodeList: View {
 					.accessibilityHidden(true)
 			}
 		}
+		.overlay { noMatches }
 		.navigationTitle(String.localizedStringWithFormat("Nodes (%@)".localized, String(displayedNodes.count)))
 		.task(id: RefreshTrigger(tab: router.selectedTab, sort: sort)) {
 			// Recompute the displayed list on a gentle cadence instead of inside `body`.
@@ -571,7 +599,7 @@ private struct FilteredNodeList: View {
 					deleteNodeId = node.num
 					isPresentingDeleteNodeAlert = true
 				} label: {
-					Label("Remove", systemImage: "trash")
+					Label("Delete Node", systemImage: "trash")
 				}
 			}
 		}

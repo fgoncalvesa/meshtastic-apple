@@ -29,7 +29,7 @@ struct TapbackInputView: View {
 						}
 					}
 			}
-			.navigationTitle("Tapback")
+			.navigationTitle("React")
 			.navigationBarTitleDisplayMode(.inline)
 			.toolbar {
 				ToolbarItem(placement: .navigationBarTrailing) {

@@ -231,7 +231,7 @@ struct Connect: View {
 										switch accessoryManager.state {
 										case .subscribed:
 											Text("Subscribed").font(.callout)
-												.foregroundColor(.green)
+												.foregroundColor(.successText)
 										case .retrievingDatabase(let nodeCount):
 											HStack {
 												Image(systemName: "square.stack.3d.down.forward")
@@ -266,7 +266,7 @@ struct Connect: View {
 													.symbolEffect(.variableColor.reversing.cumulative, options: .repeat(20).speed(3))
 													.foregroundColor(.orange)
 												Text("Communicating").font(.callout)
-													.foregroundColor(.orange)
+													.foregroundColor(.warningText)
 											}
 											.accessibilityElement(children: .combine)
 										case .retrying(let attempt):
@@ -276,7 +276,7 @@ struct Connect: View {
 													.symbolEffect(.variableColor.reversing.cumulative, options: .repeat(20).speed(3))
 													.foregroundColor(.orange)
 												Text("Retrying (attempt \(attempt))").font(.callout)
-													.foregroundColor(.orange)
+													.foregroundColor(.warningText)
 											}
 											.accessibilityElement(children: .combine)
 										default:
@@ -348,7 +348,7 @@ struct Connect: View {
 											Text("Region not set")
 												.font(.caption)
 										}
-										.foregroundColor(.red)
+										.foregroundColor(.errorText)
 									} else {
 										Label("Edit Radio Settings", systemImage: "slider.horizontal.3")
 											.font(.callout)
@@ -373,15 +373,15 @@ struct Connect: View {
 											.font(.title2)
 											.lineLimit(1)
 											.minimumScaleFactor(0.7)
-											.foregroundColor(.orange)
+											.foregroundColor(.warningText)
 									case .retrievingDatabase:
 										Text("Retrieving nodes")
 											.font(.callout)
-											.foregroundColor(.orange)
+											.foregroundColor(.warningText)
 									case .retrying(let attempt, let maxAttempts):
 										Text("Connection Attempt \(attempt) of \(maxAttempts)")
 											.font(.callout)
-											.foregroundColor(.orange)
+											.foregroundColor(.warningText)
 									default:
 										EmptyView()
 									}
@@ -390,7 +390,7 @@ struct Connect: View {
 							} else {
 								
 								if let lastError = accessoryManager.lastConnectionError as? Error {
-									Text(lastError.localizedDescription).font(.callout).foregroundColor(.red)
+									Text(lastError.localizedDescription).font(.callout).foregroundColor(.errorText)
 										.padding(.top, 8)
 									Divider()
 								}
@@ -421,7 +421,7 @@ struct Connect: View {
 									Image(systemName: "antenna.radiowaves.left.and.right.slash")
 										.foregroundStyle(Color.red)
 								}
-								.foregroundStyle(Color.red)
+								.foregroundStyle(Color.errorText)
 								.frame(maxWidth: .infinity)
 							}
 							// Bordered, so only the button takes the tap and not the whole row.
@@ -478,6 +478,9 @@ struct Connect: View {
 									// found over other transports (TCP/manual).
 									if accessoryManager.isBluetoothPoweredOff {
 										BluetoothPoweredOffRow()
+									}
+									if sortedAvailableDevices.isEmpty {
+										FindRadioRow(isSearching: accessoryManager.state == .discovering && !accessoryManager.isBluetoothPoweredOff)
 									}
 									ForEach(sortedAvailableDevices) { device in
 										DeviceConnectRow(device: device, isSwitchingRadio: $isSwitchingRadio)
@@ -592,11 +595,11 @@ struct Connect: View {
 			// on disconnect) so the confirmation survives a connection state change between
 			// the long-press and the user tapping "Shutdown Node?".
 			.hostedConfirmation(
-				"Are you sure?",
+				Text("Power off \(accessoryManager.activeConnection?.device.longName ?? String(localized: "this radio"))?"),
 				isPresented: $showingShutdownConfirm,
 				titleVisibility: .visible
 			) {
-				Button("Shutdown Node?", role: .destructive) {
+				Button("Power Off", role: .destructive) {
 					Task {
 						// Resolve the target at confirm time rather than capturing it ahead of the
 						// dialog: a cached @Model can fault if the context is recreated (disconnect/
@@ -615,6 +618,8 @@ struct Connect: View {
 						}
 					}
 				}
+			} message: {
+				PowerOffWarning()
 			}
 			// Attached here for the same reason as the dialog above: the connected-device
 			// row unmounts on disconnect, which would tear the sheet down with it.
@@ -911,7 +916,7 @@ private struct FirmwareUpdateConnectNotice: View {
 				if downloadFailed {
 					Text("Couldn't download the firmware. Check your internet connection and try again.")
 						.font(.footnote)
-						.foregroundColor(.red)
+						.foregroundColor(.errorText)
 						.fixedSize(horizontal: false, vertical: true)
 				}
 				HStack(spacing: 10) {

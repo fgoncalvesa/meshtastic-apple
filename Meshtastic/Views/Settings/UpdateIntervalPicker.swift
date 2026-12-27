@@ -43,7 +43,7 @@ struct UpdateIntervalPicker: View {
 				if let formattedString = formatter.string(from: interval) {
 					Text("⚠️ The configured value: (\(formattedString)) is not one of the optimized options.")
 						.font(.caption)
-						.foregroundColor(.orange)
+						.foregroundColor(.warningText)
 				}
 			}
 		}

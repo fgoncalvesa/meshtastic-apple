@@ -31,7 +31,7 @@ struct DirectMessagesHelp: View {
 						subtitle: String(localized: "Long press to favorite or mute the contact or delete a conversation.")
 					)
 				} header: {
-					Text("Contacts")
+					Text("Direct Messages")
 				}
 				LockLegend()
 				AckErrors()

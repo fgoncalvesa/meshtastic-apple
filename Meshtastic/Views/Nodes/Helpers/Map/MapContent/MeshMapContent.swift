@@ -110,6 +110,15 @@ enum MeshMapItem: Identifiable {
 	}
 }
 
+extension MeshMapItem: ClusterMapAccessibleItem {
+	var pinAccessibilityLabel: String {
+		switch self {
+		case let .node(snapshot): return snapshot.longName
+		case let .waypoint(waypoint): return waypoint.name
+		}
+	}
+}
+
 extension MeshMapItem {
 	/// The items in `items` that sit within `spreadMeters` (ground distance) of `origin`, including
 	/// `origin` itself.

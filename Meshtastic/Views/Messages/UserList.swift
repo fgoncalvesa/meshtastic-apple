@@ -178,7 +178,7 @@ private struct FilteredUserList: View {
 				Text("Delete")
 			}
 		}
-		.navigationTitle(String.localizedStringWithFormat("Contacts (%@)".localized, String(visibleUsers.count)))
+		.navigationTitle(String.localizedStringWithFormat("Direct Messages (%@)".localized, String(visibleUsers.count)))
 		.task(id: summaryRefreshID) {
 			await refreshDirectMessageSummaries(
 				for: summaryUserNums,

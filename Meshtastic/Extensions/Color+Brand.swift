@@ -51,6 +51,13 @@ extension Color {
 	/// Error #E05252 both modes
 	static let red = Color("Colors/MeshtasticError")
 
+	/// Status colors for text. The brand warning, success and error colors are for icons and
+	/// fills: as text on a light background they are 2.2:1, 2.5:1 and 3.8:1. These are at least
+	/// 4.5:1 on every list and sheet background in both modes.
+	static let warningText = Color("Colors/MeshtasticWarningText")
+	static let successText = Color("Colors/MeshtasticSuccessText")
+	static let errorText = Color("Colors/MeshtasticErrorText")
+
 	/// Branded blue — shadows SwiftUI `Color.blue`
 	/// Info #5C6BC0 both modes
 	static let blue = Color("Colors/MeshtasticInfo")

@@ -113,11 +113,11 @@ enum RoutingError: Int, CaseIterable, Identifiable {
 	}
 	var color: Color {
 		if self == .none {
-			return Color(uiColor: .secondaryLabel)
+			return Color.onSurfaceVariant
 		} else if self.canRetry {
-			return Color(uiColor: .systemOrange)
+			return Color.warningText
 		} else {
-			return Color(uiColor: .systemRed)
+			return Color.errorText
 		}
 	}
 	var canRetry: Bool {

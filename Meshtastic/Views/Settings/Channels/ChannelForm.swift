@@ -62,7 +62,7 @@ struct ChannelForm: View {
 						} icon: {
 							Image(systemName: "exclamationmark.triangle.fill")
 						}
-						.foregroundColor(.orange)
+						.foregroundColor(.warningText)
 					}
 					HStack {
 						Picker("Key Size", selection: $channelKeySize) {

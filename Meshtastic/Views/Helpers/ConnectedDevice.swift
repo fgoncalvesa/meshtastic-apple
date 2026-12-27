@@ -47,10 +47,19 @@ struct ConnectedDevice: View {
 		.if(.os26) { $0.padding(.leading, 5.0) }
 	}
 
+	/// The radio's name and whether it is connected.
+	private var accessibilityStatus: String {
+		deviceConnected
+			? String(localized: "\(name.formatNodeNameForVoiceOver()), connected", comment: "VoiceOver label for the connected radio in the top bar. The value is its short name.")
+			: String(localized: "No radio connected", comment: "VoiceOver label for the top bar when no radio is connected")
+	}
+
 	private func indicator(showName: Bool, showLights: Bool) -> some View {
 		HStack {
 			if showLights {
 				RXTXIndicatorWidget()
+					.accessibilityLabel(accessibilityStatus)
+					.accessibilityHint(String(localized: "Shows packet counts", comment: "VoiceOver hint: opens the sent and received packet counts"))
 			}
 			if (phoneOnly && UIDevice.current.userInterfaceIdiom == .phone) || !phoneOnly {
 				if deviceConnected {
@@ -75,7 +84,9 @@ struct ConnectedDevice: View {
 						}
 					}
 					.accessibilityElement(children: .ignore)
-					.accessibilityLabel(String(localized: "Connected to Bluetooth device", comment: "VoiceOver label for a connected Bluetooth device") + ", " + name.formatNodeNameForVoiceOver())
+					.accessibilityLabel(accessibilityStatus)
+					// The activity lights already say it.
+					.accessibilityHidden(showLights)
 				} else {
 					// Create a container for disconnected state
 					HStack {
@@ -86,7 +97,8 @@ struct ConnectedDevice: View {
 							.accessibilityHidden(true)
 					}
 					.accessibilityElement(children: .ignore)
-					.accessibilityLabel(String(localized: "No Bluetooth device connected", comment: "VoiceOver label when no Bluetooth device is connected"))
+					.accessibilityLabel(accessibilityStatus)
+					.accessibilityHidden(showLights)
 				}
 			}
 		}

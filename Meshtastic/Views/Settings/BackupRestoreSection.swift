@@ -58,7 +58,7 @@ struct BackupRestoreSection: View {
 			if isManaged {
 				Label("This radio is managed and can only be changed by a remote admin.", systemImage: "lock.shield")
 					.font(.callout)
-					.foregroundStyle(.orange)
+					.foregroundStyle(Color.warningText)
 			}
 
 			Button {

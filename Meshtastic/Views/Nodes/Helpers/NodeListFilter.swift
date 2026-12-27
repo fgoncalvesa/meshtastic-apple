@@ -21,13 +21,13 @@ struct NodeListFilter: View {
 			Form {
 				Section {
 					Toggle(isOn: $filters.viaLora) {
-						Label("Via Lora", systemImage: "dot.radiowaves.left.and.right")
+						Label("Via LoRa", systemImage: "dot.radiowaves.left.and.right")
 					}
 					.labelStyle(.titleAndIcon)
 					.toggleStyle(SwitchToggleStyle(tint: .accentColor))
 
 					Toggle(isOn: $filters.viaMqtt) {
-						Label("Via Mqtt", systemImage: "dot.radiowaves.up.forward")
+						Label("Via MQTT", systemImage: "dot.radiowaves.up.forward")
 					}
 					.toggleStyle(SwitchToggleStyle(tint: .accentColor))
 					.listRowSeparator(.visible)

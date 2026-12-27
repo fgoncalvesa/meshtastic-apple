@@ -22,6 +22,13 @@ struct TextMessageField: View {
 	@State private var mentionQuery: String? = nil
 	@AppStorage(QuickMessages.storageKey) private var storedQuickMessages = Data()
 	@State private var isEditingQuickMessages = false
+	@State private var isShowingSendFailure = false
+	@State private var sendFailure = ""
+
+	/// Names the conversation, such as "Message Seattle Mesh".
+	private var prompt: String {
+		String(localized: "Message \(destination.displayName)", comment: "Placeholder in the message box. The value is the channel or person the message goes to.")
+	}
 
 	var body: some View {
 		VStack(spacing: 0) {
@@ -37,6 +44,11 @@ struct TextMessageField: View {
 		// Attached here rather than to the bar, which goes away when the sheet takes focus.
 		.hostedSheet(isPresented: $isEditingQuickMessages) {
 			QuickMessagesEditor(maxBytes: Self.maxbytes)
+		}
+		.hostedAlert("Message Not Sent", isPresented: $isShowingSendFailure) {
+			Button("OK", role: .cancel) {}
+		} message: {
+			Text(sendFailure)
 		}
 		// Sending empties the field, so this also stops the next message sharing a position.
 		.onChange(of: typingMessage) { _, value in
@@ -55,6 +67,7 @@ struct TextMessageField: View {
 				replyMessageId: $replyMessageId,
 				isFocused: $isFocused,
 				maxbytes: Self.maxbytes,
+				prompt: prompt,
 				onSend: sendMessage,
 				onAlert: { typingMessage += "🔔 Alert Bell Character! \u{7}" },
 				onRequestPosition: requestPosition
@@ -70,23 +83,20 @@ struct TextMessageField: View {
 					}
 				}
 				HStack(alignment: .top) {
-					if replyMessageId != 0 || isFocused {
+					if replyMessageId != 0 {
 						Button {
 							withAnimation(.easeInOut(duration: 0.2)) {
 								replyMessageId = 0
 							}
-							isFocused = false
 						} label: {
 							Image(systemName: "x.circle.fill")
 								.font(.largeTitle)
 							}
 							.accessibilityLabel(String(localized: "Cancel reply", comment: "VoiceOver: cancel replying to a message"))
-							if replyMessageId != 0 {
-								Text("Reply")
-									.padding(.top, 10)
-							}
+							Text("Reply")
+								.padding(.top, 10)
 						}
-						TextField("Message", text: $typingMessage, axis: .vertical)
+						TextField(prompt, text: $typingMessage, axis: .vertical)
 							.autocorrectionDisabled(false)
 							.frame(minHeight: 36)
 							.padding(.horizontal, 16)
@@ -166,6 +176,7 @@ struct TextMessageField: View {
 			RequestPositionButton(action: requestPosition)
 			Spacer()
 			TextMessageSize(maxbytes: Self.maxbytes, totalBytes: totalBytes)
+			HideKeyboardButton(isFocused: $isFocused)
 		}
 	}
 
@@ -198,6 +209,7 @@ struct TextMessageField: View {
 				onMessageSent?()
 			} catch {
 				Logger.mesh.error("Error sending quick message: \(error.localizedDescription, privacy: .public)")
+				showSendFailure(MessageSendFailure.text(isConnected: accessoryManager.isConnected))
 			}
 		}
 	}
@@ -212,25 +224,54 @@ struct TextMessageField: View {
 					channel: destination.channelNum,
 					isEmoji: false,
 					replyID: replyMessageId)
-
-				typingMessage = ""
-				isFocused = false
-				replyMessageId = 0
-				await MainActor.run { onMessageSent?() }
-
-				if sharesPosition {
-					try await accessoryManager.sendPosition(
-						channel: destination.channelNum,
-						destNum: destination.positionDestNum,
-						wantResponse: destination.wantPositionResponse
-					)
-					Logger.mesh.info("Location Sent")
-				}
-
 			} catch {
-				Logger.mesh.info("Error sending message")
+				// Nothing was stored or sent, so the text stays in the box to try again.
+				Logger.mesh.error("Error sending message: \(error.localizedDescription, privacy: .public)")
+				showSendFailure(MessageSendFailure.text(isConnected: accessoryManager.isConnected))
+				return
+			}
+
+			typingMessage = ""
+			isFocused = false
+			replyMessageId = 0
+			await MainActor.run { onMessageSent?() }
+
+			guard sharesPosition else { return }
+			do {
+				try await accessoryManager.sendPosition(
+					channel: destination.channelNum,
+					destNum: destination.positionDestNum,
+					wantResponse: destination.wantPositionResponse
+				)
+				Logger.mesh.info("Location Sent")
+			} catch {
+				Logger.mesh.error("Error sending position: \(error.localizedDescription, privacy: .public)")
+				showSendFailure(String(localized: "Your message was sent, but your position wasn't."))
 			}
 		}
+	}
+
+	private func showSendFailure(_ text: String) {
+		sendFailure = text
+		isShowingSendFailure = true
+	}
+}
+
+/// Puts the keyboard away. Scrolling the conversation does too, but nothing on screen says so.
+private struct HideKeyboardButton: View {
+	@FocusState.Binding var isFocused: Bool
+
+	var body: some View {
+		#if !targetEnvironment(macCatalyst)
+		Button {
+			isFocused = false
+		} label: {
+			Image(systemName: "keyboard.chevron.compact.down")
+				.frame(minWidth: 44, minHeight: 44)
+				.contentShape(Rectangle())
+		}
+		.accessibilityLabel(String(localized: "Hide keyboard", comment: "VoiceOver: puts the keyboard away"))
+		#endif
 	}
 }
 
@@ -243,6 +284,7 @@ private struct FormattingComposeArea: View {
 	@Binding var replyMessageId: Int64
 	@FocusState.Binding var isFocused: Bool
 	let maxbytes: Int
+	let prompt: String
 	let onSend: () -> Void
 	let onAlert: () -> Void
 	let onRequestPosition: () -> Void
@@ -265,21 +307,18 @@ private struct FormattingComposeArea: View {
 				}
 			}
 			HStack(alignment: .top) {
-				if replyMessageId != 0 || isFocused {
+				if replyMessageId != 0 {
 					Button {
 						withAnimation(.easeInOut(duration: 0.2)) {
 							replyMessageId = 0
 						}
-						isFocused = false
 					} label: {
 						Image(systemName: "x.circle.fill")
 							.font(.largeTitle)
 					}
 					.accessibilityLabel(String(localized: "Cancel reply", comment: "VoiceOver: cancel replying to a message"))
-					if replyMessageId != 0 {
-						Text("Reply")
-							.padding(.top, 10)
-					}
+					Text("Reply")
+						.padding(.top, 10)
 				}
 				TextEditor(text: $typingMessage, selection: $textSelection)
 					// The conversation disables autocorrect for its search field, and this box inherits that.
@@ -316,6 +355,21 @@ private struct FormattingComposeArea: View {
 					.focused($isFocused)
 					.multilineTextAlignment(.leading)
 					.foregroundColor(.primary)
+					.accessibilityLabel(prompt)
+					// A text editor has no placeholder of its own. Hidden from VoiceOver, which
+					// reads the label above.
+					.overlay(alignment: .topLeading) {
+						if typingMessage.isEmpty {
+							Text(prompt)
+								.foregroundStyle(Color.onSurfaceVariant)
+								.lineLimit(1)
+								.padding(.leading, 21)
+								.padding(.trailing, 16)
+								.padding(.top, 12)
+								.allowsHitTesting(false)
+								.accessibilityHidden(true)
+						}
+					}
 				if !typingMessage.isEmpty {
 					Button(action: send) {
 						Image(systemName: "arrow.up.circle.fill")
@@ -413,6 +467,7 @@ private struct FormattingComposeArea: View {
 			}
 			Spacer()
 			TextMessageSize(maxbytes: maxbytes, totalBytes: totalBytes, compact: true)
+			HideKeyboardButton(isFocused: $isFocused)
 		}
 	}
 }

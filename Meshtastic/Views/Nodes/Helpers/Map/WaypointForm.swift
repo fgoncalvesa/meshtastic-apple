@@ -303,7 +303,7 @@ struct WaypointForm: View {
 						}
 					} label: {
 						Label("Delete", systemImage: "trash")
-							.foregroundColor(.red)
+							.foregroundColor(.errorText)
 					}
 					.buttonStyle(.bordered)
 					.buttonBorderShape(.capsule)

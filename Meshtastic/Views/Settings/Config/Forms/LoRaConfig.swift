@@ -248,7 +248,7 @@ struct UnsupportedRegionNotice: View {
 	var body: some View {
 		Label("This radio uses a newer region that this app does not support. Choose a supported region before saving.",
 			  systemImage: "exclamationmark.triangle.fill")
-			.foregroundStyle(.orange)
+			.foregroundStyle(Color.warningText)
 			.font(.callout)
 	}
 }
@@ -458,7 +458,7 @@ private struct CustomBandwidthPicker: View {
 				} icon: {
 					Image(systemName: "exclamationmark.triangle.fill")
 				}
-				.foregroundStyle(.orange)
+				.foregroundStyle(Color.warningText)
 				.font(.callout)
 			}
 		}

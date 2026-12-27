@@ -196,24 +196,18 @@ struct ChannelMessageRow: View {
 							}
 							.accessibilityElement(children: .combine)
 							.accessibilityLabel(messageAccessibilityLabel)
-
-							if let deliveryStatus, deliveryStatus.canRetry {
-								RetryButton(
-									message: message,
-									destination: .channel(channel),
-									status: deliveryStatus,
-									onMessageSent: onMessageRetried
-								)
-							}
 						}
 					
 						TapbackResponses(tapbacks: tapbacks)
 					
 						// ACK Status / Error
-						HStack {
-							if let deliveryStatus, !isDetectionSensorMessage {
-								MessageDeliveryStatusLabel(status: deliveryStatus)
-							}
+						if let deliveryStatus, !isDetectionSensorMessage || deliveryStatus.canRetry {
+							MessageDeliveryFooter(
+								message: message,
+								destination: .channel(channel),
+								status: deliveryStatus,
+								onMessageSent: onMessageRetried
+							)
 						}
 					}
 				}

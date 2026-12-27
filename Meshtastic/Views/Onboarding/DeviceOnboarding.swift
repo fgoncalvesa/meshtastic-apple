@@ -144,7 +144,7 @@ struct DeviceOnboarding: View {
 			OnboardingFeatureRow(
 				symbol: "location",
 				title: String(localized: "Share Location"),
-				text: String(localized: "Use your phone GPS to send locations to your node to instead of using a hardware GPS on your node."),
+				text: String(localized: "Use your phone GPS to send locations to your node instead of using a hardware GPS on your node."),
 				isOn: $provideLocation
 			)
 			.onChange(of: provideLocation) {

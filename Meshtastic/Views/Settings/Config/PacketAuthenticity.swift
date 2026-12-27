@@ -88,7 +88,7 @@ struct PacketAuthenticitySection: View {
 					systemImage: "exclamationmark.triangle.fill"
 				)
 				.font(.caption)
-				.foregroundStyle(.orange)
+				.foregroundStyle(Color.warningText)
 			}
 		}
 	}

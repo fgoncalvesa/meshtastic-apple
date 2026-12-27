@@ -67,7 +67,7 @@ struct UserConfig: View {
 							.font(.callout)
 						if callSign.isEmpty {
 							Label("Call Sign must not be empty", systemImage: "exclamationmark.square")
-								.foregroundColor(.red)
+								.foregroundColor(.errorText)
 						}
 						HStack {
 							Label("Long Name", systemImage: "text.alignleft")
@@ -140,7 +140,7 @@ struct UserConfig: View {
 					let supportedVersion = accessoryManager.checkIsVersionSupported(forVersion: minimumVersion)
 					Toggle(isOn: $isUnmessagable) {
 						Label("Unmessagable", systemImage: "iphone.slash")
-						Text("Used to identify unmonitored or infrastructure nodes so that messaging is not avaliable to nodes that will never respond.")
+						Text("Used to identify unmonitored or infrastructure nodes so that messaging is not available to nodes that will never respond.")
 							.font(.caption2)
 					}
 					.toggleStyle(SwitchToggleStyle(tint: .accentColor))

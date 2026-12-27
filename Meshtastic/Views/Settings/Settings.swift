@@ -306,7 +306,7 @@ struct Settings: View {
 						.foregroundColor(.red)
 				}
 				Text("Your region has a \(rc.dutyCycle)% hourly duty cycle, your radio will stop sending packets when it reaches the hourly limit.")
-					.foregroundColor(.orange)
+					.foregroundColor(.warningText)
 					.font(.caption)
 				Text("Limit all periodic broadcast intervals especially telemetry and position. If you need to increase hops, do it on nodes at the edges, not the ones in the middle. MQTT is not advised when you are duty cycle restricted because the gateway node is then doing all the work.")
 					.font(.caption2)
@@ -789,7 +789,7 @@ struct Settings: View {
 					Section("Configure") {
 						Label("This radio is managed and can only be changed by a remote admin.", systemImage: "lock.shield")
 							.font(.callout)
-							.foregroundStyle(.orange)
+							.foregroundStyle(Color.warningText)
 					}
 					// The configuration sections are hidden on a managed radio, but backup and
 					// restore still belong on screen: Android shows them disabled with the

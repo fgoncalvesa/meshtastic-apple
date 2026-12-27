@@ -502,7 +502,7 @@ private struct ManagedDeviceRow: View {
 				Label("An admin key must be set before enabling managed mode.",
 					  systemImage: "exclamationmark.triangle.fill")
 					.font(.caption)
-					.foregroundStyle(.orange)
+					.foregroundStyle(Color.warningText)
 			}
 		}
 	}

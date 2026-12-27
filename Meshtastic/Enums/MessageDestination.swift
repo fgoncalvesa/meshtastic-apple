@@ -3,6 +3,14 @@ enum MessageDestination {
 	case user(UserEntity)
 	case channel(ChannelEntity)
 
+	/// The channel or person, as the conversation's title shows it.
+	var displayName: String {
+		switch self {
+		case let .user(user): return user.displayLongName
+		case let .channel(channel): return channel.conversationTitle
+		}
+	}
+
 	var userNum: Int64 {
 		switch self {
 		case let .user(user): return user.num

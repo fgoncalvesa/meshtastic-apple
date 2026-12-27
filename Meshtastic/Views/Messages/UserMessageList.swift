@@ -35,6 +35,8 @@ struct UserMessageList: View {
 	@State private var repliesByID: [Int64: MessageEntity] = [:]
 	@State private var tapbacksByReplyID: [Int64: [MessageEntity]] = [:]
 	@State private var hasEarlierMessages = false
+	/// False until the first fetch, so the empty state doesn't flash while messages load.
+	@State private var hasLoadedMessages = false
 	@State private var tapbackTargetMessage: MessageEntity?
 	@State private var tapbackText = ""
 	@FocusState var tapbackFocused: Bool
@@ -99,6 +101,7 @@ struct UserMessageList: View {
 			let previousMessage = hasEarlierMessages ? fetchedMessages[messageLimit] : nil
 
 			messages = visibleMessages
+			hasLoadedMessages = true
 			if MessageScrollTracker.shouldFollowReload(
 				nearBottomBeforeFetch: followNewMessage,
 				previousLastID: previousLastID,
@@ -340,6 +343,11 @@ struct UserMessageList: View {
 				.defaultScrollAnchor(.bottom)
 				.defaultScrollAnchorBottomSizeChanges()
 				.dismissesKeyboardOnScroll()
+				.overlay {
+					if hasLoadedMessages, messages.isEmpty {
+						EmptyConversation(destination: .user(user))
+					}
+				}
 				.onAppear {
 					DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) {
 						if #available(iOS 18.0, macOS 15.0, *) {

@@ -100,7 +100,7 @@ private struct BluetoothPINField: View {
 		if !isComplete {
 			Text("BLE Pin must be 6 digits long.")
 				.font(.callout)
-				.foregroundColor(.red)
+				.foregroundColor(.errorText)
 		}
 	}
 }

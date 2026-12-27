@@ -156,7 +156,7 @@ struct CoverageEstimateForm: View {
 					// Estimate is disabled for a frequency the model can't take; say why.
 					if frequencyOutOfRange {
 						Text(LocalCoverageError.frequencyOutOfRange.localizedDescription)
-							.foregroundStyle(.red)
+							.foregroundStyle(Color.errorText)
 					}
 					if groundElevation != nil {
 						Text("Ground elevation is read from downloaded offline map terrain.")

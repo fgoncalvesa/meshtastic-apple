@@ -53,7 +53,7 @@ struct TraceRouteCard: View {
 				if let originLabel = model.state.originLabel {
 					Text(originLabel)
 						.font(.caption2)
-						.foregroundStyle(Color.orange)
+						.foregroundStyle(Color.warningText)
 				} else if showsOrigin {
 					Text("Requested")
 						.font(.caption2)

@@ -149,7 +149,7 @@ struct MQTTConfig: View {
 				if let dutyCycle, dutyCycle > 0, dutyCycle < 100 {
 					Text("Your region has a \(dutyCycle)% duty cycle. MQTT is not advised when you are duty cycle restricted, the extra traffic will quickly overwhelm your LoRa mesh.")
 						.font(.callout)
-						.foregroundColor(.red)
+						.foregroundColor(.errorText)
 				}
 			},
 			trailing: { _ in
@@ -187,7 +187,7 @@ private struct MQTTProxyRows: View {
 				if !accessoryManager.mqttError.isEmpty {
 					Text(accessoryManager.mqttError)
 						.fixedSize(horizontal: false, vertical: true)
-						.foregroundColor(.red)
+						.foregroundColor(.errorText)
 				}
 			}
 			.onAppear { connected = accessoryManager.mqttProxyConnected }
@@ -305,12 +305,12 @@ private struct RootTopicField: View {
 		if !config.root.isEmpty, let problem = MqttRootTopic.problem(in: config.root) {
 			Label(problem.message, systemImage: "exclamationmark.triangle")
 				.font(.caption)
-				.foregroundStyle(.red)
+				.foregroundStyle(Color.errorText)
 		}
 		if olderFirmwareReplacesRoot {
 			Label("Radio firmware 2.7.12–2.8.0 resets this root topic to the new region's default when the LoRa region is changed (\(regionTopic) for the current region). After changing the region, return here, restore your custom root topic, and tap Save. Fixed in radio firmware 2.8.1 and later.", systemImage: "exclamationmark.triangle")
 				.font(.caption)
-				.foregroundStyle(.orange)
+				.foregroundStyle(Color.warningText)
 		}
 		Button {
 			showFinder = true

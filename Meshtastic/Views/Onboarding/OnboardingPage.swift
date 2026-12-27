@@ -109,7 +109,7 @@ struct OnboardingPage<Rows: View>: View {
 					} icon: {
 						Image(systemName: "exclamationmark.triangle.fill")
 					}
-					.foregroundStyle(.orange)
+					.foregroundStyle(Color.warningText)
 					.font(.callout)
 					.multilineTextAlignment(.leading)
 					.fixedSize(horizontal: false, vertical: true)

@@ -60,7 +60,7 @@ struct TAKModuleConfig: View {
 							Image(systemName: "exclamationmark.triangle")
 						}
 						.font(.callout)
-						.foregroundColor(.orange)
+						.foregroundColor(.warningText)
 					}
 				}
 			})

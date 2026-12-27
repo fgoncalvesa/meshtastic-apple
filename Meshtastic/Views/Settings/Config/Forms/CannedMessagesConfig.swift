@@ -124,7 +124,7 @@ struct CannedMessagesConfig: View {
 					HStack {
 						Label("Messages", systemImage: "message.fill")
 						TextField("Messages separate with |", text: $messages, axis: .vertical)
-							.foregroundColor(.gray)
+							.foregroundColor(Color.onSurfaceVariant)
 							.autocorrectionDisabled()
 							.textInputAutocapitalization(.never)
 							.onChange(of: messages) { _, new in

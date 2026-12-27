@@ -135,13 +135,13 @@ struct Routes: View {
 							Text("\(route.date?.formatted(date: .numeric, time: .shortened) ?? "Unknown Time")")
 								.padding(.bottom)
 								.font(.callout)
-								.foregroundColor(.gray)
+								.foregroundColor(Color.onSurfaceVariant)
 
 							if route.notes?.count ?? 0 > 0 {
 								Text("\(route.notes ?? "")")
 									.padding(.bottom)
 									.font(.callout)
-									.foregroundColor(.gray)
+									.foregroundColor(Color.onSurfaceVariant)
 							}
 						}
 					} icon: {
@@ -187,7 +187,7 @@ struct Routes: View {
 								text: $name,
 								axis: .vertical
 							)
-							.foregroundColor(Color.gray)
+							.foregroundColor(Color.onSurfaceVariant)
 							.onChange(of: name) {
 								var totalBytes = name.utf8.count
 								// Only mess with the value if it is too big
@@ -211,7 +211,7 @@ struct Routes: View {
 								axis: .vertical
 							)
 							.lineLimit(3...5)
-							.foregroundColor(Color.gray)
+							.foregroundColor(Color.onSurfaceVariant)
 						}
 						.onAppear {
 							name = selectedRoute?.name ?? "Unknown".localized

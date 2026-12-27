@@ -383,7 +383,7 @@ struct MeshBeaconConfig: View {
 			), format: .number)
 				.multilineTextAlignment(.trailing)
 				.keyboardType(.numbersAndPunctuation)
-				.foregroundColor(.gray)
+				.foregroundColor(Color.onSurfaceVariant)
 		}
 		if !MeshBeaconSlots.isValid(selection.wrappedValue, count: count) {
 			Text("Use a slot from 1 to \(count), or leave it empty.")

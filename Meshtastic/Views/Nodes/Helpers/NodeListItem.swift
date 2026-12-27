@@ -631,7 +631,7 @@ struct IconAndText: View {
 	var imageColor: Color?
 	var renderingMode: SymbolRenderingMode = .hierarchical
 	let text: String
-	var textColor: Color = .gray
+	var textColor: Color = .onSurfaceVariant
 
 	/// System symbol when the name resolves, custom symbol from the asset catalog otherwise
 	/// (custom.link.slash, radio.badge.shield.checkmark, ...). Custom symbols follow the same

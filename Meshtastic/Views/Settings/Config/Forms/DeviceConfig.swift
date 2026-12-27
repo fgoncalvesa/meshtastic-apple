@@ -134,7 +134,7 @@ private struct DeviceRolePicker: View {
 				}
 			}
 			if let description = meta(role)?.description {
-				Text(description).foregroundColor(.gray).font(.callout)
+				Text(description).foregroundColor(Color.onSurfaceVariant).font(.callout)
 			}
 			if meta(role)?.deprecated == true {
 				Label("This role is deprecated. Select a Router-based role to keep this node on a supported configuration.", systemImage: "exclamationmark.triangle")

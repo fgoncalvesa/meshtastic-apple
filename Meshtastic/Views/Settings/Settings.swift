@@ -310,7 +310,7 @@ struct Settings: View {
 					.font(.caption)
 				Text("Limit all periodic broadcast intervals especially telemetry and position. If you need to increase hops, do it on nodes at the edges, not the ones in the middle. MQTT is not advised when you are duty cycle restricted because the gateway node is then doing all the work.")
 					.font(.caption2)
-					.foregroundColor(.gray)
+					.foregroundColor(Color.onSurfaceVariant)
 			}
 
 			NavigationLink(value: SettingsNavigationState.lora) {

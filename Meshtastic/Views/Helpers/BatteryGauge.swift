@@ -59,7 +59,7 @@ struct BatteryGauge: View {
 			if mostRecent?.voltage ?? 0 > 0 {
 				Text(String(format: "%.2f", mostRecent?.voltage ?? 0) + " V")
 					.font(.callout)
-					.foregroundColor(.gray)
+					.foregroundColor(Color.onSurfaceVariant)
 					.fixedSize()
 			}
 		}

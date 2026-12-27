@@ -167,7 +167,7 @@ private struct ADCOverrideField: View {
 				TextField("Multiplier", value: $typed, format: .number)
 					.multilineTextAlignment(.trailing)
 					.keyboardType(.decimalPad)
-					.foregroundColor(.gray)
+					.foregroundColor(Color.onSurfaceVariant)
 					.onChange(of: typed) { _, new in
 						// Only a positive multiplier makes sense; anything else reverts.
 						if new > 0 { multiplier = new } else { typed = multiplier }

@@ -279,7 +279,7 @@ struct NodeListItemCompact: View {
 								let metersAway = nodeCoord.distance(from: myCoord)
 								DistanceText(meters: metersAway, isCompact: true)
 									.font(.callout)
-									.foregroundColor(.gray)
+									.foregroundColor(Color.onSurfaceVariant)
 								let trueBearing = getBearingBetweenTwoPoints(point1: myCoord, point2: nodeCoord)
 								let headingDegrees = Measurement(value: trueBearing, unit: UnitAngle.degrees)
 								Image(systemName: "location.north")

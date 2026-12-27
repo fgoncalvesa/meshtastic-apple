@@ -67,7 +67,7 @@ struct IndoorAirQuality: View {
 							.foregroundColor(iaqEnum.color)
 					} currentValueLabel: {
 						Text("IAQ ")+Text("\(Int(iaq))")
-							.foregroundColor(.gray)
+							.foregroundColor(Color.onSurfaceVariant)
 					}
 					.tint(gradient)
 					.gaugeStyle(.accessoryLinear)

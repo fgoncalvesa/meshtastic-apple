@@ -63,7 +63,7 @@ struct UserConfig: View {
 								}
 						}
 						Text("Call Sign can be up to 7 bytes long.")
-							.foregroundColor(.gray)
+							.foregroundColor(Color.onSurfaceVariant)
 							.font(.callout)
 						if callSign.isEmpty {
 							Label("Call Sign must not be empty", systemImage: "exclamationmark.square")
@@ -78,7 +78,7 @@ struct UserConfig: View {
 								}
 						}
 						Text("Optional descriptive name, up to 14 bytes long.")
-							.foregroundColor(.gray)
+							.foregroundColor(Color.onSurfaceVariant)
 							.font(.callout)
 					}
 					.keyboardType(.default)
@@ -106,7 +106,7 @@ struct UserConfig: View {
 							}
 						}
 						Text("Long Name can be up to \(longNameLimit) bytes long.")
-							.foregroundColor(.gray)
+							.foregroundColor(Color.onSurfaceVariant)
 							.font(.callout)
 					}
 					.keyboardType(.default)
@@ -116,7 +116,7 @@ struct UserConfig: View {
 					HStack {
 						Label("Short Name", systemImage: "circlebadge.fill")
 						TextField("Short Name", text: $shortName)
-							.foregroundColor(.gray)
+							.foregroundColor(Color.onSurfaceVariant)
 							.onChange(of: shortName) {
 								let newValue = shortName.withoutVariationSelectors
 								let totalBytes = newValue.utf8.count
@@ -130,12 +130,12 @@ struct UserConfig: View {
 									shortName = newValue
 								}
 							}
-							.foregroundColor(.gray)
+							.foregroundColor(Color.onSurfaceVariant)
 					}
 					.keyboardType(.default)
 					.disableAutocorrection(true)
 					Text("The last 4 of the device MAC address will be appended to the short name to set the device's BLE Name.  Short name can be up to 4 bytes long.")
-						.foregroundColor(.gray)
+						.foregroundColor(Color.onSurfaceVariant)
 						.font(.callout)
 					let supportedVersion = accessoryManager.checkIsVersionSupported(forVersion: minimumVersion)
 					Toggle(isOn: $isUnmessagable) {

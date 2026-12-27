@@ -150,7 +150,7 @@ struct AIDocAssistantView: View {
 
 	private var sourceLinkFont: Font {
 		#if targetEnvironment(macCatalyst)
-		.system(size: 18)
+		.body
 		#else
 		.caption
 		#endif
@@ -158,7 +158,7 @@ struct AIDocAssistantView: View {
 
 	private var sourceLinkIconFont: Font {
 		#if targetEnvironment(macCatalyst)
-		.system(size: 16, weight: .semibold)
+		.callout.weight(.semibold)
 		#else
 		.caption
 		#endif

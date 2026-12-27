@@ -588,7 +588,7 @@ struct TAKIdentitySection: View {
 				}
 				.pickerStyle(DefaultPickerStyle())
 				Text(Self.teamHelpText(selectedTeam))
-					.foregroundColor(.gray)
+					.foregroundColor(Color.onSurfaceVariant)
 					.font(.callout)
 			}
 
@@ -600,7 +600,7 @@ struct TAKIdentitySection: View {
 				}
 				.pickerStyle(DefaultPickerStyle())
 				Text(Self.roleHelpText(selectedRole))
-					.foregroundColor(.gray)
+					.foregroundColor(Color.onSurfaceVariant)
 					.font(.callout)
 			}
 

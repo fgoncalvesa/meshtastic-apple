@@ -73,7 +73,7 @@ struct WaypointForm: View {
 						HStack {
 							if waypoint.mapCoordinate.latitude != 0 && waypoint.mapCoordinate.longitude != 0 {
 								DistanceText(meters: distance)
-									.foregroundColor(Color.gray)
+									.foregroundColor(Color.onSurfaceVariant)
 							}
 						}
 					}
@@ -87,7 +87,7 @@ struct WaypointForm: View {
 							text: $name,
 							axis: .vertical
 						)
-						.foregroundColor(Color.gray)
+						.foregroundColor(Color.onSurfaceVariant)
 						.onChange(of: name) {
 							var totalBytes = name.utf8.count
 							// Only mess with the value if it is too big
@@ -106,7 +106,7 @@ struct WaypointForm: View {
 							text: $description,
 							axis: .vertical
 						)
-						.foregroundColor(Color.gray)
+						.foregroundColor(Color.onSurfaceVariant)
 						.onChange(of: description) {
 							var totalBytes = description.utf8.count
 							// Only mess with the value if it is too big
@@ -121,7 +121,7 @@ struct WaypointForm: View {
 						Spacer()
 						TextField("Select an emoji", text: $icon)
 							.keyboardType(.emoji)
-							.font(.system(size: 34))
+							.font(.largeTitle)
 							.focused($iconIsFocused)
 							.onChange(of: icon) { _, value in
 								// If a second emoji is entered delete the first one

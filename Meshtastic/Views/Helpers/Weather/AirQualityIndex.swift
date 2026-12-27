@@ -67,7 +67,7 @@ struct AirQualityIndex: View {
 								.foregroundColor(aqiEnum.color)
 							} currentValueLabel: {
 								Text("AQI ")+Text("\(Int(aqi))")
-									.foregroundColor(.gray)
+									.foregroundColor(Color.onSurfaceVariant)
 							}
 							.tint(gradient)
 							.gaugeStyle(.accessoryLinear)

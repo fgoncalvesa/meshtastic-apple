@@ -77,7 +77,7 @@ private struct BluetoothPINField: View {
 		HStack {
 			Label(label, systemImage: "wallet.pass")
 			TextField(label, text: $text)
-				.foregroundColor(.gray)
+				.foregroundColor(Color.onSurfaceVariant)
 				.multilineTextAlignment(.trailing)
 				.keyboardType(.numberPad)
 		}

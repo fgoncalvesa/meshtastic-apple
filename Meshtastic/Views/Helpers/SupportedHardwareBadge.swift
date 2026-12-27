@@ -43,7 +43,7 @@ struct SupportedHardwareBadge: View {
 					.font(.largeTitle)
 					.foregroundStyle(activelySupported ? .green : .red)
 				Text( activelySupported ? "Supported" : "Unsupported")
-					.foregroundStyle(.gray)
+					.foregroundStyle(Color.onSurfaceVariant)
 					.font(.caption2)
 					.fixedSize()
 			}
@@ -52,7 +52,7 @@ struct SupportedHardwareBadge: View {
 			VStack {
 				ProgressView()
 				Text("Loading")
-					.foregroundStyle(.gray)
+					.foregroundStyle(Color.onSurfaceVariant)
 					.font(.caption2)
 					.fixedSize()
 			}
@@ -61,9 +61,9 @@ struct SupportedHardwareBadge: View {
 			VStack {
 				Image(systemName: "questionmark.circle.fill")
 					.font(.largeTitle)
-					.foregroundStyle(.gray)
+					.foregroundStyle(Color.onSurfaceVariant)
 				Text("Unknown")
-					.foregroundStyle(.gray)
+					.foregroundStyle(Color.onSurfaceVariant)
 					.font(.caption2)
 					.fixedSize()
 			}

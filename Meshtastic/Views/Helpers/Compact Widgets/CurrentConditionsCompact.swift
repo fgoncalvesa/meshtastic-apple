@@ -13,7 +13,7 @@ struct CurrentConditionsCompact: View {
 	var body: some View {
 		Label("\(String(temp.formattedTemperature()))", systemImage: condition.symbolName)
 			.font(.caption)
-			.foregroundColor(.gray)
+			.foregroundColor(Color.onSurfaceVariant)
 			.symbolRenderingMode(.multicolor)
 	}
 }

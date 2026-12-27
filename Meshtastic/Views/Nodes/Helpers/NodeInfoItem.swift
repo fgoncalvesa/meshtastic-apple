@@ -258,11 +258,11 @@ private struct NodeInfoHardwareSection: View {
 				HStack(spacing: 16) {
 					if hardwarePresentation?.activelySupported == nil {
 						Image(systemName: "questionmark.circle.fill")
-							.font(.system(size: 40))
+							.font(.largeTitle)
 							.foregroundStyle(.secondary)
 					} else {
 						supportRosette
-							.font(.system(size: 40))
+							.font(.largeTitle)
 					}
 					VStack(alignment: .leading, spacing: 4) {
 						Text(modelName)

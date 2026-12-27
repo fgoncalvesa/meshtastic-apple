@@ -100,6 +100,8 @@ extension UserDefaults {
 		case appUpdateLastCheck
 		case appUpdateLatestRelease
 		case appUpdateShownVersion
+		case hiddenWords
+		case hiddenWordsExcludedChannels
 	}
 
 	func reset() {
@@ -175,6 +177,13 @@ extension UserDefaults {
 
 	@UserDefault(.lowBatteryNotifications, defaultValue: true)
 	static var lowBatteryNotifications: Bool
+
+	/// See `HiddenWords` for the format of both lists.
+	@UserDefault(.hiddenWords, defaultValue: "")
+	static var hiddenWords: String
+
+	@UserDefault(.hiddenWordsExcludedChannels, defaultValue: "")
+	static var hiddenWordsExcludedChannels: String
 
 	@UserDefault(.modemPreset, defaultValue: 0)
 	static var modemPreset: Int

@@ -2439,8 +2439,17 @@ actor MeshPackets: ModelActor {
 										&& MentionParser.containsMention(of: connectedNode, in: messageText ?? "")
 									let senderName = newMessage.fromUser?.displayLongName ?? "Unknown".localized
 									let channelUserNum = Int64(newMessage.fromUser?.userId ?? "0")
+									// A message hidden by its words doesn't notify. Reactions are left alone.
+									let channelName = myInfo.channels.first(where: { $0.index == newMessage.channel })?.name
+									let isHiddenByWords = !newMessage.isEmoji && HiddenWords.hides(
+										messageText,
+										channelKey: HiddenWords.channelKey(name: channelName, index: newMessage.channel),
+										localNodeNum: connectedNode,
+										storedWords: UserDefaults.hiddenWords,
+										storedExcludedChannels: UserDefaults.hiddenWordsExcludedChannels
+									)
 									var channelNotification: Notification?
-									if channelNotificationsEnabled || isSelfMentioned {
+									if (channelNotificationsEnabled || isSelfMentioned) && !isHiddenByWords {
 										if newMessage.isEmoji == false {
 											channelNotification = makeMessageNotification(
 												message: newMessage,

@@ -125,6 +125,13 @@ enum SettingsSearchCatalogue {
 		.init(
 			destination: .appSettings,
 			screenTitle: String(localized: "App Settings", comment: "Settings screen"),
+			sectionTitle: String(localized: "Messages", comment: "Settings section"),
+			listSection: .general,
+			label: String(localized: "Hidden Words", comment: "Settings control"),
+			requiresConnection: false),
+		.init(
+			destination: .appSettings,
+			screenTitle: String(localized: "App Settings", comment: "Settings screen"),
 			sectionTitle: String(localized: "Node Layout", comment: "Settings section"),
 			listSection: .general,
 			label: String(localized: "Node List Density", comment: "Settings control"),

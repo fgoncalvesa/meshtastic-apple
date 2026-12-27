@@ -22,6 +22,26 @@ struct ChannelMessageRow: View {
 	let onTapback: (MessageEntity) -> Void
 	let onMessageRetried: () -> Void
 
+	@AppStorage(HiddenWords.wordsKey) private var hiddenWords = ""
+	@AppStorage(HiddenWords.excludedChannelsKey) private var hiddenWordsExcludedChannels = ""
+	@State private var isRevealed = false
+
+	/// Whether the message is collapsed for containing a hidden word. A message a search or a
+	/// reply jumped to opens on its own.
+	private var isCollapsed: Bool {
+		!isRevealed
+			&& !hiddenWords.isEmpty
+			&& !isCurrentUser
+			&& messageToHighlight != message.messageId
+			&& HiddenWords.hides(
+				message.messagePayload,
+				channelKey: HiddenWords.channelKey(name: channel.name, index: channel.index),
+				localNodeNum: Int64(preferredPeripheralNum),
+				storedWords: hiddenWords,
+				storedExcludedChannels: hiddenWordsExcludedChannels
+			)
+	}
+
 	private var isCurrentUser: Bool {
 		Int64(preferredPeripheralNum) == message.fromUser?.num
 	}
@@ -84,10 +104,30 @@ struct ChannelMessageRow: View {
 		// the message is no longer live; the List drops it on its next rebuild. Mirrors the NodeListItem
 		// guard.
 		if message.modelContext != nil && !message.isDeleted {
-			rowContent
+			if isCollapsed {
+				collapsedContent
+			} else {
+				rowContent
+			}
 		} else {
 			EmptyView()
 		}
+	}
+
+	private var collapsedContent: some View {
+		Button {
+			isRevealed = true
+		} label: {
+			Label("Message hidden by your word list", systemImage: "eye.slash")
+				.font(.footnote)
+				.foregroundColor(.onSurfaceVariant)
+				.frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+				.contentShape(Rectangle())
+		}
+		.buttonStyle(.plain)
+		.padding(.horizontal)
+		.accessibilityHint(String(localized: "Shows the message", comment: "VoiceOver hint: reveals a message hidden by the word list"))
+		.id(message.messageId)
 	}
 
 	@ViewBuilder private var rowContent: some View {

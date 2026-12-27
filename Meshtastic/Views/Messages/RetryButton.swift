@@ -112,7 +112,7 @@ extension View {
 	@ViewBuilder func opensMessageDetails(_ enabled: Bool, isPresented: Binding<Bool>) -> some View {
 		if enabled {
 			onTapGesture { isPresented.wrappedValue = true }
-				.accessibilityAction(named: Text("Message Details")) { isPresented.wrappedValue = true }
+				.accessibilityAction(named: Text("Delivery Details")) { isPresented.wrappedValue = true }
 		} else {
 			self
 		}

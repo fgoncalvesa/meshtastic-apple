@@ -75,7 +75,7 @@ struct MessageDetailsView: View {
 				Text("The copy includes node IDs, but not the text of the message.")
 			}
 		}
-		.navigationTitle("Message Details")
+		.navigationTitle("Delivery Details")
 		.navigationBarTitleDisplayMode(.inline)
 		.toolbar {
 			ToolbarItem(placement: .confirmationAction) {

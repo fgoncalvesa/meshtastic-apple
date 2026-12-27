@@ -26,6 +26,9 @@ struct MessageSendEvent: Codable, Equatable {
 
 	var date: Date
 	var kind: Kind
+	/// The packet it happened to, which tells attempts apart. Nil for a lost connection, and for
+	/// events saved before resends had packet IDs of their own.
+	var packetId: Int64?
 
 	/// - Parameter ownNode: The radio the message was sent from. A confirmation from it only means
 	///   that it heard another node repeat the message.
@@ -74,6 +77,10 @@ final class MessageSendLog {
 	private struct Entry: Codable {
 		var messageId: Int64
 		var events: [MessageSendEvent]
+
+		func isAbout(packet packetId: Int64) -> Bool {
+			messageId == packetId || events.contains { $0.packetId == packetId }
+		}
 	}
 
 	private static let storageKey = "messageSendLog"
@@ -92,23 +99,25 @@ final class MessageSendLog {
 	}
 
 	/// Starts following a message, or a new attempt at one.
-	func begin(_ messageId: Int64, transport: TransportType?, at date: Date = Date()) {
+	///
+	/// - Parameter packetId: The ID of the packet, when it isn't the message's own.
+	func begin(_ messageId: Int64, packetId: Int64? = nil, transport: TransportType?, at date: Date = Date()) {
 		var entry = Entry(messageId: messageId, events: [])
 		if let index = entries.firstIndex(where: { $0.messageId == messageId }) {
 			entry = entries.remove(at: index)
 		}
-		entry.events.append(MessageSendEvent(date: date, kind: .sending(transport: transport?.rawValue ?? "?")))
+		entry.events.append(MessageSendEvent(date: date, kind: .sending(transport: transport?.rawValue ?? "?"), packetId: packetId ?? messageId))
 		entries.append(entry)
 		entries.removeFirst(max(0, entries.count - Self.maximumMessages))
 		save()
 	}
 
-	/// Adds an event to a message being followed. Anything else, such as an answer to an admin
-	/// message, is ignored.
-	func add(_ kind: MessageSendEvent.Kind, to messageId: Int64, at date: Date = Date()) {
-		guard let index = entries.firstIndex(where: { $0.messageId == messageId }),
+	/// Adds an event about a packet to the message it carried. Anything else, such as an answer to
+	/// an admin message, is ignored.
+	func add(_ kind: MessageSendEvent.Kind, to packetId: Int64, at date: Date = Date()) {
+		guard let index = entries.firstIndex(where: { $0.isAbout(packet: packetId) }),
 			  entries[index].events.count < Self.maximumEventsPerMessage else { return }
-		entries[index].events.append(MessageSendEvent(date: date, kind: kind))
+		entries[index].events.append(MessageSendEvent(date: date, kind: kind, packetId: packetId))
 		save()
 	}
 
@@ -120,13 +129,13 @@ final class MessageSendLog {
 	}
 
 	func recordRouting(_ packet: MeshPacket) {
-		let messageId = Int64(packet.decoded.requestID)
-		guard entries.contains(where: { $0.messageId == messageId }),
+		let packetId = Int64(packet.decoded.requestID)
+		guard entries.contains(where: { $0.isAbout(packet: packetId) }),
 			  let routing = try? Routing(serializedBytes: packet.decoded.payload) else { return }
 		add(routing.errorReason == .none
 			? .confirmed(from: packet.from)
 			: .rejected(code: routing.errorReason.rawValue, from: packet.from),
-			to: messageId)
+			to: packetId)
 	}
 
 	/// Notes the lost connection on every message still waiting for an answer.
@@ -153,10 +162,11 @@ final class MessageSendLog {
 
 	// MARK: - Reading an attempt
 
-	/// The events from the latest time the message was sent.
+	/// The events from the latest time the message was sent, without late answers to earlier ones.
 	nonisolated static func lastAttempt(in events: [MessageSendEvent]) -> [MessageSendEvent] {
 		guard let start = events.lastIndex(where: { if case .sending = $0.kind { true } else { false } }) else { return events }
-		return Array(events[start...])
+		let packetId = events[start].packetId
+		return events[start...].filter { $0.packetId == nil || packetId == nil || $0.packetId == packetId }
 	}
 
 	/// Why a message has no confirmation, as far as the app can tell. Nil when the radio or the

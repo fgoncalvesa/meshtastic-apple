@@ -1709,11 +1709,8 @@ actor MeshPackets: ModelActor {
 			let logString = String.localizedStringWithFormat("Routing received for RequestID: %@ Ack Status: %@".localized, String(packet.decoded.requestID), routingErrorString)
 			Logger.mesh.info("🕸️ \(logString, privacy: .public)")
 
-			let requestID = Int64(packet.decoded.requestID)
-			let fetchDescriptor = FetchDescriptor<MessageEntity>(predicate: #Predicate { $0.messageId == requestID })
-
 			do {
-				guard let message = try modelContext.fetch(fetchDescriptor).first else { return }
+				guard let message = try MessageEntity.carried(byPacket: Int64(packet.decoded.requestID), in: modelContext) else { return }
 				message.recordResult(routingMessage.errorReason, from: packet, connectedNodeNum: connectedNodeNum)
 				noteMessageChange()
 				scheduleDebouncedSave()
@@ -2162,10 +2159,10 @@ actor MeshPackets: ModelActor {
 					// findPacketsWithId(dataPacket.id) guard in rememberDataPacket.
 					// A replay stores under the message it replays, so a second replay — and a
 					// replay of something already received live — lands on this row instead of
-					// inserting another one.
+					// inserting another one. A resend has a packet ID of its own, so its echo is
+					// matched through the attempt it belongs to.
 					let packetId = Int64(storeForwardOriginalId != 0 ? storeForwardOriginalId : packet.id)
-					let existingDescriptor = FetchDescriptor<MessageEntity>(predicate: #Predicate { $0.messageId == packetId })
-					if let existing = try? modelContext.fetch(existingDescriptor), !existing.isEmpty {
+					if (try? MessageEntity.carried(byPacket: packetId, in: modelContext)) != nil {
 						Logger.data.debug("Skipping duplicate text message, messageId \(packetId, privacy: .public) already stored")
 						return
 					}
@@ -2212,7 +2209,9 @@ actor MeshPackets: ModelActor {
 						}
 					}
 					if packet.decoded.replyID > 0 {
-						newMessage.replyID = Int64(packet.decoded.replyID)
+						// A reply can name the packet of a resend. The rows look it up by message.
+						let replyID = Int64(packet.decoded.replyID)
+						newMessage.replyID = (try? MessageEntity.carried(byPacket: replyID, in: modelContext))?.messageId ?? replyID
 					}
 					// Updated logic for handling toUser
 					if fetchedUsers.first(where: { $0.num == packet.to }) != nil && packet.to != Constants.maximumNodeNum {

@@ -142,7 +142,7 @@ Tap a message you sent, or its status, to open **Delivery Details**. It says why
 It also shows:
 
 - **Final Status** — the error code in plain words, when the result came in, how long it took, and which node reported it. **This radio** means the radio you are connected to. If it confirms a channel message, it heard another node repeat it, but not which one.
-- **Attempts** — each time the message was sent, with its packet ID, start time, result and how long that took. **Try Again** starts another attempt with the same packet ID. A radio can ignore a packet it has already seen, so an attempt can end with no result.
+- **Attempts** — each time the message was sent, with its packet ID, start time, result and how long that took. **Try Again** sends the message in a new packet and lists it here as another attempt. Someone who already got an earlier attempt can see the message twice.
 - **Signal and Relay** — how your radio heard the result, and every node that may have relayed it. A relay is known only by the last two digits of its ID, so the app never says for certain which node it was. For channel messages your radio needs firmware 2.8 or later to send these.
 - **When It Was Sent** — the connected node, preset, hop limit, channel utilization, airtime and battery level at the time, and how old those readings were.
 

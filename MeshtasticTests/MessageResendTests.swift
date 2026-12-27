@@ -45,9 +45,8 @@ struct MessageResendTests {
 	}
 
 	@Test func aResendKeepsTheMessageId() {
-		// The id is what makes this one message rather than two: the radio matches its ack on
-		// it, replies point at it, and the echo coming back off the mesh is recognised as this
-		// message rather than inserted again.
+		// The id is what makes this one message rather than two: replies and the resend's own
+		// packet ID point back at it.
 		let message = failedMessage(id: 987_654)
 		message.markResending()
 		#expect(message.messageId == 987_654)

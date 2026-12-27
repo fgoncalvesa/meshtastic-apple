@@ -5,6 +5,7 @@ import SwiftData
 struct DeliveryAttempt {
 	/// Nil for a message sent before attempts were stored.
 	var number: Int32?
+	var packetId: Int64
 	var startedAt: Date
 	var outcome: AttemptOutcome
 	/// The radio that was connected when it was sent.
@@ -28,6 +29,7 @@ struct DeliveryAttempt {
 
 	init(_ attempt: MessageAttemptEntity, of message: MessageEntity, now: Date) {
 		number = attempt.number
+		packetId = attempt.packetId ?? message.messageId
 		startedAt = attempt.startedAt ?? message.timestamp
 		outcome = attempt.outcome(isDirect: message.toUser != nil, now: now)
 		node = attempt.connectedNode
@@ -52,6 +54,7 @@ struct DeliveryAttempt {
 	/// The last attempt at a message sent before attempts were stored. Only its result was kept.
 	init(lastOf message: MessageEntity, now: Date) {
 		let hasResult = message.receivedACK || message.ackError != 0
+		packetId = message.messageId
 		startedAt = message.timestamp
 		outcome = message.deliveryOutcome(now: now)
 		// A message is always sent as the connected radio.
@@ -192,7 +195,7 @@ struct DeliveryStats: Equatable {
 	/// the text of the message is left out.
 	static func csv(_ records: [DeliveryRecord]) -> String {
 		let header = [
-			"Message ID", "Attempt", "Started (UTC)", "Result At (UTC)", "Seconds to Result", "Type", "Channel", "To",
+			"Message ID", "Attempt", "Packet ID", "Started (UTC)", "Result At (UTC)", "Seconds to Result", "Type", "Channel", "To",
 			"Connected Node", "Message Status", "Attempt Status", "Error Code", "Error Name", "Reported By",
 			"SNR", "RSSI", "Hops", "Relay Byte", "Modem Preset", "Hop Limit",
 			"Channel Utilization", "Airtime", "Battery", "Readings Taken (UTC)", "Test Label"
@@ -205,6 +208,7 @@ struct DeliveryStats: Equatable {
 				return [
 					String(record.messageId),
 					text(attempt.number),
+					String(attempt.packetId),
 					attempt.startedAt.formatted(.iso8601),
 					attempt.resultAt?.formatted(.iso8601) ?? "",
 					attempt.duration.map { String(format: "%.1f", $0) } ?? "",

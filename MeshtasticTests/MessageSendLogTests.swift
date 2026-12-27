@@ -122,4 +122,28 @@ struct MessageSendLogTests {
 			== "Your radio heard another node repeat this message. Relay not identified.")
 		#expect(event.text(ownNode: 7) == "Confirmed by !ba0dd5d4")
 	}
+
+	@Test("A resend's packet is followed with its message, and late answers to earlier tries stay apart")
+	func resendPacket() throws {
+		let log = MessageSendLog(defaults: try makeDefaults())
+		log.begin(42, transport: .ble)
+		log.begin(42, packetId: 77, transport: .ble)
+		log.add(.handedOver, to: 77)
+		log.recordRouting(try routingPacket(answering: 42, error: .maxRetransmit))
+
+		let events = log.events(for: 42)
+		#expect(events.count == 4)
+		#expect(MessageSendLog.lastAttempt(in: events).map(\.kind) == [.sending(transport: "BLE"), .handedOver])
+
+		log.recordRouting(try routingPacket(answering: 77, error: .none))
+		#expect(MessageSendLog.lastAttempt(in: log.events(for: 42)).last?.kind == .confirmed(from: 0xba0dd5d4))
+	}
+
+	@Test("History saved before resends had packet IDs can still be read")
+	func readsOldHistory() throws {
+		let old = Data(#"[{"date":0,"kind":{"handedOver":{}}}]"#.utf8)
+		let events = try JSONDecoder().decode([MessageSendEvent].self, from: old)
+		#expect(events.map(\.kind) == [.handedOver])
+		#expect(events.first?.packetId == nil)
+	}
 }

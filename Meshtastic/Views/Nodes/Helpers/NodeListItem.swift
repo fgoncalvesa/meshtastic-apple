@@ -325,161 +325,50 @@ struct NodeListItem: View {
 		}
 	}
 
+	@Environment(\.dynamicTypeSize) private var dynamicTypeSize
+	@ScaledMetric(relativeTo: .body) private var scaledAvatarSize: CGFloat = 52
+
 	@ViewBuilder private func rowContent(_ summary: NodeListRowSummary) -> some View {
-		let cachedBatteryLevel = summary.batteryLevel
 		let cachedLocationData = connectedNode == summary.num ? nil : locationData(for: summary.latestNodeCoordinate)
-		let cachedHasPositions = summary.hasPosition
-		let cachedHasDeviceMetrics = summary.hasDeviceMetrics
-		let cachedHasEnvironmentMetrics = summary.hasEnvironmentMetrics
-		let cachedHasDetectionSensorMetrics = summary.hasDetectionSensorMetrics
-		let cachedHasTraceRoutes = summary.hasTraceRoutes
-		let cachedHasLogs = cachedHasPositions || cachedHasEnvironmentMetrics || cachedHasDetectionSensorMetrics || cachedHasTraceRoutes
-		let statusMessage = summary.statusMessage
-		// A plain VStack — NOT LazyVStack. A LazyVStack reports inconsistent self-sized
-		// heights when measured inside a List cell (it sizes lazily from a scroll viewport),
-		// which sends UICollectionViewCompositionalLayout into a recursive layout loop and
-		// traps on iOS 18+/26 (_UICollectionViewFeedbackLoopDebugger). The laziness was also
-		// pointless here — it wrapped a single HStack.
-		VStack(alignment: .leading) {
-			HStack {
-				VStack(alignment: .center) {
-					CircleText(text: summary.shortName ?? "?", color: Color(UIColor(hex: UInt32(summary.num))), circleSize: 70)
-						.padding(.trailing, 5)
-					if let batteryLevel = cachedBatteryLevel {
-						BatteryCompact(batteryLevel: batteryLevel, font: .caption, iconFont: .callout, color: .accentColor)
-							.padding(.trailing, 5)
-					}
-					if let aqi = summary.airQualityAQI {
-						NodeRowAirQuality(aqi: aqi, font: .caption)
-							.padding(.trailing, 5)
+		// Plain stacks, not LazyVStack. A LazyVStack reports inconsistent self-sized heights when
+		// measured inside a List cell (it sizes lazily from a scroll viewport), which sends
+		// UICollectionViewCompositionalLayout into a recursive layout loop and traps on
+		// iOS 18+/26 (_UICollectionViewFeedbackLoopDebugger).
+		HStack(alignment: .top, spacing: 12) {
+			CircleText(
+				text: summary.shortName ?? "?",
+				color: Color(UIColor(hex: UInt32(summary.num))),
+				circleSize: min(scaledAvatarSize, 76)
+			)
+			VStack(alignment: .leading, spacing: 4) {
+				if dynamicTypeSize.isAccessibilitySize {
+					nameLine(summary)
+					lastHeardText(summary)
+				} else {
+					HStack(alignment: .firstTextBaseline, spacing: 8) {
+						nameLine(summary)
+						Spacer(minLength: 0)
+						lastHeardText(summary)
+							.layoutPriority(1)
 					}
 				}
-				VStack(alignment: .leading) {
-					HStack {
-						let (image, color) = summary.keyStatus(isConnectedNode: isDirectlyConnected)
-						IconAndText(systemName: image,
-									imageColor: color,
-									text: summary.displayLongName.addingVariationSelectors,
-									textColor: .primary)
-						if summary.favorite {
-							Spacer()
-							Image(systemName: "star.fill")
-								.symbolRenderingMode(.multicolor)
-						}
-					}
-					// User-authored status broadcast by the node — shown directly beneath the
-					// name, clamped to 2 lines so it can never grow the card unbounded. Omitted
-					// entirely when empty (no placeholder). Untrusted free text: plain only.
-					if let statusMessage {
-						NodeCardStatusRow(
-							status: statusMessage,
-							iconWidth: 30,
-							textFont: UIDevice.current.userInterfaceIdiom == .phone ? .callout : .caption,
-							lineLimit: 2
-						)
-					}
-					if isDirectlyConnected {
-						IconAndText(systemName: "antenna.radiowaves.left.and.right.circle.fill",
-									imageColor: .green,
-									text: "Connected".localized)
-					}
-					if summary.lastHeard?.timeIntervalSince1970 ?? 0 > 0 && summary.lastHeard! < Calendar.current.date(byAdding: .year, value: 1, to: Date())! {
-						IconAndText(systemName: summary.isOnline ? "checkmark.circle.fill" : "moon.circle.fill",
-									imageColor: summary.isOnline ? .green : .orange,
-							text: summary.lastHeard?.formatted(date: .numeric, time: .shortened) ?? "Unknown Age".localized)
-					}
-					if summary.isUnheardOnCurrentLora {
-						IconAndText(systemName: UnheardOnCurrentLora.systemImage,
-									imageColor: .secondary,
-									text: UnheardOnCurrentLora.shortLabel)
-					}
-					IconAndText(systemName: summary.role?.systemName ?? "figure",
-								text: String(localized: "Role: \(summary.role?.name ?? "Unknown".localized)"))
-					if summary.unmessagable {
-						IconAndText(systemName: "iphone.slash",
-									renderingMode: .multicolor,
-									text: "Unmonitored".localized)
-					}
-					if summary.isStoreForwardRouter {
-						IconAndText(systemName: "envelope.arrow.triangle.branch",
-									renderingMode: .multicolor,
-									text: "Store & Forward".localized)
-					}
-
-					if connectedNode != summary.num {
-						HStack {
-							if let (nodeCoord, myCoord) = cachedLocationData {
-								let metersAway = nodeCoord.distance(from: myCoord)
-								Image(systemName: "lines.measurement.horizontal")
-									.font(.callout)
-									.symbolRenderingMode(.multicolor)
-									.frame(width: 30)
-								DistanceText(meters: metersAway)
-									.font(UIDevice.current.userInterfaceIdiom == .phone ? .callout : .caption)
-									.foregroundColor(.gray)
-								let trueBearing = getBearingBetweenTwoPoints(point1: myCoord, point2: nodeCoord)
-								let headingDegrees = Measurement(value: trueBearing, unit: UnitAngle.degrees)
-								Image(systemName: "location.north")
-									.font(.callout)
-									.symbolRenderingMode(.multicolor)
-									.clipShape(Circle())
-									.rotationEffect(Angle(degrees: headingDegrees.value))
-								let heading = Measurement(value: trueBearing, unit: UnitAngle.degrees)
-								Text("\(heading.formatted(.measurement(width: .narrow, numberFormatStyle: .number.precision(.fractionLength(0)))))")
-									.font(UIDevice.current.userInterfaceIdiom == .phone ? .callout : .caption)
-									.foregroundColor(.gray)
-							}
-						}
-					}
-					HStack {
-						if summary.channel > 0 {
-							IconAndText(systemName: "\(summary.channel).circle.fill", text: "Channel".localized)
-						}
-
-						if summary.viaMqtt && connectedNode != summary.num {
-							IconAndText(systemName: "dot.radiowaves.up.forward",
-										renderingMode: .multicolor,
-										text: "MQTT")
-						}
-					}
-					if cachedHasLogs {
-						HStack {
-							IconAndText(systemName: "scroll", text: "Logs:".localized)
-							if cachedHasDeviceMetrics {
-								DefaultIcon(systemName: "flipphone")
-							}
-							if cachedHasPositions {
-								DefaultIcon(systemName: "mappin.and.ellipse")
-							}
-							if cachedHasEnvironmentMetrics {
-								DefaultIcon(systemName: "cloud.sun.rain")
-							}
-							if cachedHasDetectionSensorMetrics {
-								DefaultIcon(systemName: "sensor")
-							}
-							if cachedHasTraceRoutes {
-								DefaultIcon(systemName: "signpost.right.and.left")
-							}
-						}
-					}
-					if summary.hopsAway > 0 {
-						HStack {
-							IconAndText(systemName: "hare", text: "Hops Away:".localized)
-							Image(systemName: "\(summary.hopsAway).square")
-								.font(.title2)
-						}
-					} else {
-						if summary.snr != 0 && !summary.viaMqtt {
-							LoRaSignalStrengthMeter(snr: summary.snr, rssi: summary.rssi, preset: modemPreset, compact: true)
-								.padding(.top, cachedHasLogs ? 0 : 15)
-						}
-					}
+				// User-authored status broadcast by the node — shown directly beneath the
+				// name, clamped to 2 lines so it can never grow the card unbounded. Omitted
+				// entirely when empty (no placeholder). Untrusted free text: plain only.
+				if let statusMessage = summary.statusMessage {
+					NodeCardStatusRow(
+						status: statusMessage,
+						iconFont: .footnote,
+						textFont: .subheadline,
+						lineLimit: 2
+					)
 				}
-				.frame(maxWidth: .infinity, alignment: .leading)
+				linkFacts(summary, cachedLocationData: cachedLocationData)
+				nodeFacts(summary)
 			}
+			.frame(maxWidth: .infinity, alignment: .leading)
 		}
-		.padding(.top, 3)
-		.padding(.bottom, 3)
+		.padding(.vertical, 6)
 		// Gate the identity on liveness too: `.task(id:)` reads the node during body construction,
 		// which would fault on an invalidated model before the body's guard runs.
 		.task(id: (node.modelContext != nil && !node.isDeleted) ? NodeRowRefreshKey(node) : nil) {
@@ -497,6 +386,173 @@ struct NodeListItem: View {
 		}
 		.accessibilityElement(children: .ignore)
 		.accessibilityLabel(accessibilityDescription(summary, cachedLocationData: cachedLocationData))
+	}
+
+	@ViewBuilder private func nameLine(_ summary: NodeListRowSummary) -> some View {
+		let (image, color) = summary.keyStatus(isConnectedNode: isDirectlyConnected)
+		HStack(alignment: .firstTextBaseline, spacing: 6) {
+			Text(summary.displayLongName.addingVariationSelectors)
+				.font(.headline)
+				.foregroundStyle(Color.primary)
+				.lineLimit(dynamicTypeSize.isAccessibilitySize ? 2 : 1)
+			NodeRowSymbol(systemName: image)
+				.foregroundStyle(color)
+				.font(.caption)
+			if summary.favorite {
+				Image(systemName: "star.fill")
+					.symbolRenderingMode(.multicolor)
+					.font(.caption)
+			}
+		}
+	}
+
+	/// A short age such as "5m", "3h" or "2d", so it leaves room for the name. The row updates once
+	/// a minute, so anything newer than a minute shows as one minute.
+	static func shortAge(since date: Date, now: Date = Date()) -> String {
+		Duration.seconds(max(60, now.timeIntervalSince(date).rounded(.down))).formatted(
+			.units(
+				allowed: [.weeks, .days, .hours, .minutes],
+				width: .narrow,
+				maximumUnitCount: 1,
+				fractionalPart: .hide(rounded: .down)
+			)
+		)
+	}
+
+	/// How long ago the node was heard, with the online or offline glyph.
+	@ViewBuilder private func lastHeardText(_ summary: NodeListRowSummary) -> some View {
+		if let lastHeard = summary.lastHeard, lastHeard.timeIntervalSince1970 > 0,
+		   lastHeard < Calendar.current.date(byAdding: .year, value: 1, to: Date())! {
+			// Nothing else rebuilds the row as time passes.
+			TimelineView(.everyMinute) { _ in
+				HStack(alignment: .firstTextBaseline, spacing: 4) {
+					Image(systemName: summary.isOnline ? "checkmark.circle.fill" : "moon.circle.fill")
+						.foregroundStyle(summary.isOnline ? Color.green : Color.orange)
+					Text(Self.shortAge(since: lastHeard))
+						.foregroundStyle(Color.secondary)
+				}
+				.font(.footnote)
+				.lineLimit(1)
+			}
+		}
+	}
+
+	/// How the node is reached: connected, signal or hops, distance and battery.
+	private func linkFacts(
+		_ summary: NodeListRowSummary,
+		cachedLocationData: (nodeLocation: CLLocation, myLocation: CLLocation)?
+	) -> some View {
+		WrappingHStack {
+			if isDirectlyConnected {
+				NodeRowFact(systemName: "antenna.radiowaves.left.and.right.circle.fill", color: .green, text: "Connected".localized)
+			}
+			if summary.hopsAway > 0 {
+				NodeRowFact(
+					systemName: "hare",
+					text: String.localizedStringWithFormat("%d Hops".localized, Int(summary.hopsAway))
+				)
+			} else if summary.snr != 0 && !summary.viaMqtt {
+				let signal = getLoRaSignalStrength(snr: summary.snr, rssi: summary.rssi, preset: modemPreset)
+				NodeRowFact(
+					systemName: signal == .none ? "antenna.radiowaves.left.and.right.slash" : "antenna.radiowaves.left.and.right",
+					color: signal.color,
+					variableValue: signal == .none ? nil : Double(signal.rawValue) / Double(LoRaSignalStrength.good.rawValue),
+					text: signal.description
+				)
+			}
+			if summary.viaMqtt && connectedNode != summary.num {
+				NodeRowFact(systemName: "dot.radiowaves.up.forward", text: "MQTT")
+			}
+			if let (nodeCoord, myCoord) = cachedLocationData {
+				HStack(spacing: 4) {
+					Image(systemName: "location.north")
+						.rotationEffect(Angle(degrees: getBearingBetweenTwoPoints(point1: myCoord, point2: nodeCoord)))
+					DistanceText(meters: nodeCoord.distance(from: myCoord), isCompact: true)
+				}
+				.font(.footnote)
+				.foregroundStyle(Color.secondary)
+			}
+			if let batteryLevel = summary.batteryLevel {
+				BatteryCompact(batteryLevel: batteryLevel, font: .footnote, iconFont: .footnote, color: .secondary)
+			}
+			if let aqi = summary.airQualityAQI {
+				NodeRowAirQuality(aqi: aqi, font: .footnote)
+			}
+			if summary.isUnheardOnCurrentLora {
+				NodeRowFact(systemName: UnheardOnCurrentLora.systemImage, text: UnheardOnCurrentLora.shortLabel)
+			}
+		}
+	}
+
+	/// What the node is: role, channel, special behavior, and which logs it has.
+	private func nodeFacts(_ summary: NodeListRowSummary) -> some View {
+		WrappingHStack {
+			NodeRowFact(systemName: summary.role?.systemName ?? "figure", text: summary.role?.name ?? "Unknown".localized)
+			if summary.channel > 0 {
+				NodeRowFact(systemName: "\(summary.channel).circle.fill", text: "Channel".localized)
+			}
+			if summary.unmessagable {
+				NodeRowFact(systemName: "iphone.slash", text: "Unmonitored".localized)
+			}
+			if summary.isStoreForwardRouter {
+				NodeRowFact(systemName: "envelope.arrow.triangle.branch", text: "Store & Forward".localized)
+			}
+			let logSymbols = Self.logSymbols(summary)
+			if !logSymbols.isEmpty {
+				HStack(spacing: 8) {
+					ForEach(logSymbols, id: \.self) { NodeRowSymbol(systemName: $0) }
+				}
+				.font(.footnote)
+				.foregroundStyle(Color.secondary)
+			}
+		}
+	}
+
+	/// One glyph per kind of log. Device metrics alone don't count as having logs.
+	static func logSymbols(_ summary: NodeListRowSummary) -> [String] {
+		var symbols: [String] = []
+		if summary.hasPosition { symbols.append("mappin.and.ellipse") }
+		if summary.hasEnvironmentMetrics { symbols.append("cloud.sun.rain") }
+		if summary.hasDetectionSensorMetrics { symbols.append("sensor") }
+		if summary.hasTraceRoutes { symbols.append("signpost.right.and.left") }
+		if !symbols.isEmpty && summary.hasDeviceMetrics { symbols.insert("flipphone", at: 0) }
+		return symbols
+	}
+}
+
+/// A symbol from SF Symbols, or from the asset catalog when the system has none by that name.
+struct NodeRowSymbol: View {
+	let systemName: String
+	var variableValue: Double?
+
+	var body: some View {
+		Group {
+			if UIImage(systemName: systemName) != nil {
+				Image(systemName: systemName, variableValue: variableValue)
+			} else {
+				Image(systemName)
+			}
+		}
+		.symbolRenderingMode(.hierarchical)
+	}
+}
+
+/// One short fact in a node row: a small glyph and quiet text.
+struct NodeRowFact: View {
+	let systemName: String
+	var color: Color = .secondary
+	var variableValue: Double?
+	let text: String
+
+	var body: some View {
+		HStack(spacing: 4) {
+			NodeRowSymbol(systemName: systemName, variableValue: variableValue)
+				.foregroundStyle(color)
+			Text(text)
+				.foregroundStyle(Color.secondary)
+				.lineLimit(1)
+		}
+		.font(.footnote)
 	}
 }
 
@@ -553,7 +609,7 @@ struct NodeRowAirQuality: View {
 				.frame(width: 8, height: 8)
 			Text("AQI \(aqi)")
 				.font(font)
-				.foregroundColor(.gray)
+				.foregroundStyle(Color.secondary)
 				.lineLimit(1)
 				.fixedSize()
 		}

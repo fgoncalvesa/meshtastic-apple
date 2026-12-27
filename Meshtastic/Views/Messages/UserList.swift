@@ -242,59 +242,37 @@ private struct DirectMessageUserRow: View {
 
 	private var hasMessages: Bool { summary != nil }
 	private var unreadCount: Int { summary?.unreadCount ?? 0 }
-	private var hasUnreadMessages: Bool { unreadCount > 0 }
 
 	var body: some View {
 		NavigationLink(value: user) {
-			ZStack {
-				Image(systemName: "circle.fill")
-					.opacity(hasUnreadMessages ? 1 : 0)
-					.font(.system(size: 10))
-					.foregroundColor(.accentColor)
-					.brightness(0.2)
-			}
-			.accessibilityHidden(!hasUnreadMessages)
-			.accessibilityLabel(String(localized: "\(unreadCount) unread", comment: "VoiceOver: number of unread direct messages from this contact"))
-
-			CircleText(text: user.shortName ?? "?", color: Color(UIColor(hex: UInt32(user.num))))
-
-			VStack(alignment: .leading) {
-				HStack {
-					if user.pkiEncrypted {
-						if !user.keyMatch {
-							Image(systemName: "key.slash")
-								.foregroundColor(.red)
-								.accessibilityLabel(String(localized: "Encryption key mismatch", comment: "VoiceOver label for a contact whose public key no longer matches"))
-						} else {
-							Image(systemName: "lock.fill")
-								.foregroundColor(.green)
-								.accessibilityLabel(String(localized: "Encrypted", comment: "VoiceOver label for an encrypted contact"))
-						}
+			ConversationRow(
+				title: user.displayLongName,
+				date: summary.map { Date(timeIntervalSince1970: TimeInterval($0.timestamp)) },
+				preview: summary?.payload,
+				unreadCount: unreadCount,
+				unreadLabel: String(localized: "\(unreadCount) unread", comment: "VoiceOver: number of unread direct messages from this contact")
+			) {
+				CircleText(text: user.shortName ?? "?", color: Color(UIColor(hex: UInt32(user.num))))
+			} accessories: {
+				if user.pkiEncrypted {
+					if !user.keyMatch {
+						Image(systemName: "key.slash")
+							.foregroundColor(.red)
+							.accessibilityLabel(String(localized: "Encryption key mismatch", comment: "VoiceOver label for a contact whose public key no longer matches"))
 					} else {
-						Image(systemName: "lock.open.fill")
-							.foregroundColor(.yellow)
-							.accessibilityLabel(String(localized: "Not encrypted", comment: "VoiceOver label for an unencrypted contact"))
+						Image(systemName: "lock.fill")
+							.foregroundColor(.green)
+							.accessibilityLabel(String(localized: "Encrypted", comment: "VoiceOver label for an encrypted contact"))
 					}
-					Text(user.displayLongName)
-						.font(.headline)
-						.allowsTightening(true)
-					Spacer()
-					if user.userNode?.favorite ?? false {
-						Image(systemName: "star.fill")
-							.foregroundColor(.yellow)
-							.accessibilityLabel(String(localized: "Favorite", comment: "VoiceOver label for a favorited contact"))
-					}
-					if let summary {
-						ConversationTimeText(date: Date(timeIntervalSince1970: TimeInterval(summary.timestamp)))
-					}
+				} else {
+					Image(systemName: "lock.open.fill")
+						.foregroundColor(.yellow)
+						.accessibilityLabel(String(localized: "Not encrypted", comment: "VoiceOver label for an unencrypted contact"))
 				}
-
-				if let summary {
-					HStack(alignment: .top) {
-						MessagePreviewText(summary.payload)
-							.font(.footnote)
-							.foregroundColor(.onSurfaceVariant)
-					}
+				if user.userNode?.favorite ?? false {
+					Image(systemName: "star.fill")
+						.foregroundColor(.yellow)
+						.accessibilityLabel(String(localized: "Favorite", comment: "VoiceOver label for a favorited contact"))
 				}
 			}
 		}

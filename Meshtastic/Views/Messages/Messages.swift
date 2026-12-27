@@ -66,19 +66,16 @@ struct Messages: View {
 		NavigationSplitView(columnVisibility: $columnVisibility) {
 			List(selection: sidebarSelection) {
 				NavigationLink(value: MessagesNavigationState.channels()) {
-					Spacer()
 					Label {
 						Text("Channels")
 							.badge(unreadChannelMessages)
-							.font(.title2)
-							.padding()
+							.font(.headline)
 					} icon: {
 						Image(systemName: "person.2")
 							.symbolRenderingMode(.hierarchical)
 							.foregroundColor(.accentColor)
-							.font(.title2)
-							.padding()
 					}
+					.padding(.vertical, 10)
 				}
 				.alignmentGuide(.listRowSeparatorLeading) {
 					$0[.leading]
@@ -88,19 +85,16 @@ struct Messages: View {
 					? String(localized: "Channels, \(unreadChannelMessages) unread", comment: "VoiceOver: Channels section with unread message count")
 					: String(localized: "Channels", comment: "VoiceOver: Channels section"))
 				NavigationLink(value: MessagesNavigationState.directMessages()) {
-					Spacer()
 					Label {
 						Text("Direct Messages")
 							.badge(unreadDirectMessages)
-							.font(.title2)
-							.padding()
+							.font(.headline)
 					} icon: {
 						Image(systemName: "person")
 							.symbolRenderingMode(.hierarchical)
 							.foregroundColor(.accentColor)
-							.font(.title2)
-							.padding()
 					}
+					.padding(.vertical, 10)
 				}
 				.alignmentGuide(.listRowSeparatorLeading) {
 					$0[.leading]

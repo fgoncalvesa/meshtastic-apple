@@ -435,6 +435,7 @@ struct UserMessageList: View {
 			.fixedSize(horizontal: false, vertical: true)
 		}
 		.navigationBarTitleDisplayMode(.inline)
+		.toolbarBackground(Color(.systemBackground), for: .navigationBar)
 		.searchable(text: $searchQuery, placement: .navigationBarDrawer(displayMode: .always), prompt: "Find in conversation")
 		.autocorrectionDisabled()
 		.task(id: searchQuery) { await debouncedSearch() }

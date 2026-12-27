@@ -158,7 +158,9 @@ struct Connect: View {
 									VStack(alignment: .leading) {
 										if safeNode != nil {
 											HStack {
-												Text((connectedDevice.num.flatMap(NodeDisplayNameStore.displayName(for:)) ?? connectedDevice.longName)?.addingVariationSelectors ?? "Unknown".localized).font(.title2)
+												Text((connectedDevice.num.flatMap(NodeDisplayNameStore.displayName(for:)) ?? connectedDevice.longName)?.addingVariationSelectors ?? "Unknown".localized)
+													.font(.title2.weight(.semibold))
+													.foregroundColor(.primary)
 												if connectedDevice.wasRestored {
 													Circle()
 														.fill(Color.gray)
@@ -167,7 +169,7 @@ struct Connect: View {
 											}
 										}
 										Text("Connection Name").font(.callout)+Text(": \(connectedDevice.name.addingVariationSelectors)")
-											.font(.callout).foregroundColor(Color.gray)
+											.font(.callout).foregroundColor(Color.onSurfaceVariant)
 										HStack(alignment: .firstTextBaseline) {
 											TransportIcon(transportType: connectedDevice.transportType)
 											if connectedDevice.transportType == .ble {
@@ -178,14 +180,14 @@ struct Connect: View {
 										.padding(0)
 										if safeNode != nil {
 											Text("Firmware Version").font(.callout)+Text(": \(safeNode?.metadata?.firmwareVersion ?? "Unknown".localized)")
-												.font(.callout).foregroundColor(Color.gray)
+												.font(.callout).foregroundColor(Color.onSurfaceVariant)
 										}
 										if let presetName {
 											// The preset names are a known, short set — the longest `ModemPresets`
 											// renders is "Long Range - Moderate" — so they get one line and shrink
 											// to fit rather than wrapping the row in this narrow column.
 											(Text("Preset").font(.callout)+Text(": \(presetName)")
-												.font(.callout).foregroundColor(Color.gray))
+												.font(.callout).foregroundColor(Color.onSurfaceVariant))
 												.lineLimit(1)
 												.minimumScaleFactor(0.6)
 										}
@@ -203,7 +205,7 @@ struct Connect: View {
 																.font(.headline)
 															Image(systemName: "chevron.right")
 																.font(.caption2)
-																.foregroundColor(.gray)
+																.foregroundColor(Color.onSurfaceVariant)
 														}
 														EventFirmwareIcon(
 															edition: eventPresentation.edition,
@@ -223,7 +225,7 @@ struct Connect: View {
 												Text("Firmware Edition").font(.callout)
 													+ Text(": \(eventFirmware?.displayName ?? accessoryManager.firmwareEdition.name)")
 													.font(.callout)
-													.foregroundColor(Color.gray)
+													.foregroundColor(Color.onSurfaceVariant)
 											}
 										}
 										switch accessoryManager.state {
@@ -284,7 +286,7 @@ struct Connect: View {
 								}
 							}
 							.font(.caption)
-							.foregroundColor(Color.gray)
+							.foregroundColor(Color.onSurfaceVariant)
 							.padding([.top])
 							.contextMenu {
 								
@@ -367,11 +369,13 @@ struct Connect: View {
 										.padding(.trailing)
 									switch accessoryManager.state {
 									case .connecting, .communicating:
-										Text("Connecting . .")
+										Text("Connecting…")
 											.font(.title2)
+											.lineLimit(1)
+											.minimumScaleFactor(0.7)
 											.foregroundColor(.orange)
 									case .retrievingDatabase:
-										Text("Retreiving nodes . .")
+										Text("Retrieving nodes")
 											.font(.callout)
 											.foregroundColor(.orange)
 									case .retrying(let attempt, let maxAttempts):
@@ -402,6 +406,30 @@ struct Connect: View {
 								.padding()
 							}
 						}
+						#if !targetEnvironment(macCatalyst)
+						// The Mac has this button under the list.
+						if (accessoryManager.isConnected || accessoryManager.isConnecting) && accessoryManager.allowDisconnect {
+							Button(role: .destructive) {
+								Task {
+									try await accessoryManager.disconnect()
+								}
+							} label: {
+								// Colored part by part: a list gives label symbols the app tint.
+								Label {
+									Text("Disconnect")
+								} icon: {
+									Image(systemName: "antenna.radiowaves.left.and.right.slash")
+										.foregroundStyle(Color.red)
+								}
+								.foregroundStyle(Color.red)
+								.frame(maxWidth: .infinity)
+							}
+							// Bordered, so only the button takes the tap and not the whole row.
+							.buttonStyle(.bordered)
+							.controlSize(.large)
+							.padding(.bottom, 8)
+						}
+						#endif
 						}
 						.swipeActions {
 							if (accessoryManager.isConnected || accessoryManager.isConnecting) && accessoryManager.allowDisconnect {
@@ -1033,7 +1061,7 @@ struct DeviceConnectRow: View {
 					.padding(.trailing)
 			} else {
 				Image(systemName: "circle.fill")
-					.imageScale(.large).foregroundColor(.gray)
+					.imageScale(.large).foregroundColor(Color.onSurfaceVariant)
 					.padding(.trailing)
 			}
 			VStack(alignment: .leading) {
@@ -1388,7 +1416,7 @@ struct NymeaDeviceConnectRow: View {
 	var body: some View {
 		HStack {
 			Image(systemName: "circle.fill")
-				.foregroundColor(.gray)
+				.foregroundColor(Color.onSurfaceVariant)
 			VStack(alignment: .leading) {
 				Text(device.name).font(.callout)
 				HStack(alignment: .center) {

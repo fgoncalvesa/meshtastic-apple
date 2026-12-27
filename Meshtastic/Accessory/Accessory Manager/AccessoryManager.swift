@@ -132,7 +132,7 @@ enum AccessoryManagerState: Equatable {
 		case .subscribed:
 			return "Subscribed"
 		case .retrievingDatabase(let nodeCount):
-			return "Retreiving nodes \(nodeCount)"
+			return "Retrieving nodes \(nodeCount)"
 		}
 	}
 }

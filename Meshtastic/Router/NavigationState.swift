@@ -77,6 +77,7 @@ enum SettingsNavigationState: String, CaseIterable {
 	case telemetry
 	case debugLogs
 	case traceRoutes
+	case deliveryStats
 	case appFiles
 	case firmwareUpdates
 	case deviceLinks
@@ -123,6 +124,7 @@ enum SettingsNavigationState: String, CaseIterable {
 		case .telemetry: return .telemetry
 		case .debugLogs: return .debugLogs
 		case .traceRoutes: return .traceRoutes
+		case .deliveryStats: return .deliveryStats
 		case .appFiles: return .appFiles
 		case .firmwareUpdates: return .firmwareUpdates
 		case .deviceLinks: return .deviceLinks

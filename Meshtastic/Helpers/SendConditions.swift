@@ -13,10 +13,14 @@ struct SendConditions: Equatable {
 	var channelUtilization: Float?
 	var airUtilTx: Float?
 	var batteryLevel: Int32?
+	var testLabel: String?
+
+	/// Where the label typed in Delivery Stats is kept until it is cleared.
+	static let testLabelKey = "deliveryTestLabel"
 
 	/// - Parameter packetHopLimit: The hop limit the app put on the packet. 0 leaves it to the radio,
 	///   which uses its own setting.
-	init(node num: Int64, packetHopLimit: UInt32, context: ModelContext, at date: Date = Date()) {
+	init(node num: Int64, packetHopLimit: UInt32, context: ModelContext, defaults: UserDefaults = .standard, at date: Date = Date()) {
 		sentAt = date
 		node = num
 		var descriptor = FetchDescriptor<NodeInfoEntity>(predicate: #Predicate { $0.num == num })
@@ -34,6 +38,8 @@ struct SendConditions: Equatable {
 			airUtilTx = metrics.airUtilTx
 			batteryLevel = metrics.batteryLevel
 		}
+		let label = defaults.string(forKey: Self.testLabelKey)?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+		testLabel = label.isEmpty ? nil : label
 	}
 
 	/// The conditions already stored on a message.
@@ -47,6 +53,7 @@ struct SendConditions: Equatable {
 		channelUtilization = message.sentChannelUtilization
 		airUtilTx = message.sentAirUtilTx
 		batteryLevel = message.sentBatteryLevel
+		testLabel = message.testLabel
 	}
 
 	func store(on message: MessageEntity) {
@@ -59,5 +66,6 @@ struct SendConditions: Equatable {
 		message.sentChannelUtilization = channelUtilization
 		message.sentAirUtilTx = airUtilTx
 		message.sentBatteryLevel = batteryLevel
+		message.testLabel = testLabel
 	}
 }

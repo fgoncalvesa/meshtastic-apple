@@ -72,7 +72,7 @@ struct RUMScreenNameTests {
 			.bluetooth, .device, .display, .network, .position, .power, .ambientLighting, .audio,
 			.cannedMessages, .detectionSensor, .meshBeacon, .externalNotification, .mqtt,
 			.neighborInfo, .rangeTest, .paxCounter, .ringtone, .serial, .security, .storeAndForward,
-			.telemetry, .debugLogs, .traceRoutes, .appFiles, .firmwareUpdates,
+			.telemetry, .debugLogs, .traceRoutes, .deliveryStats, .appFiles, .firmwareUpdates,
 			.deviceLinks, .tak, .takConfig, .tools, .coreDataBrowser, .localMeshDiscovery,
 			.helpDocs, .backupManagement
 		]

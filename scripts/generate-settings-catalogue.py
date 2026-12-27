@@ -72,6 +72,7 @@ SCREENS: dict[str, tuple[str, str, str, bool, bool]] = {
 
     "Settings/AppLog.swift": ("debugLogs", "Logs", "logging", False, False),
     "Settings/AllTraceRoutesLog.swift": ("traceRoutes", "Trace Routes", "logging", False, False),
+    "Settings/DeliveryStatsView.swift": ("deliveryStats", "Delivery Stats", "logging", False, False),
 
     "Settings/BackupManagement/BackupManagement.swift": (
         "backupManagement", "Backup Management", "developers", False, True),
@@ -99,6 +100,7 @@ EXTRA_KEYWORDS: dict[tuple[str, str], list[str]] = {
     ("firmwareUpdates", "Firmware Updates"): ["update", "flash", "ota", "version"],
     ("helpDocs", "Help & Documentation"): ["help", "docs", "manual", "guide"],
     ("traceRoutes", "Trace Routes"): ["hops", "path", "route"],
+    ("deliveryStats", "Delivery Stats"): ["messages", "success", "failed", "csv", "test"],
     ("debugLogs", "Logs"): ["debug", "console", "diagnostics"],
     ("shareQRCode", "Share QR Code"): ["qr", "share", "invite"],
     ("appSettings", "Usage and Crash Data"): ["analytics", "telemetry", "privacy"],

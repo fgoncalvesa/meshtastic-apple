@@ -205,7 +205,7 @@ enum MessageDetails {
 			age = Duration.seconds(max(0, sentAt.timeIntervalSince(metricsTime)))
 				.formatted(.units(allowed: [.days, .hours, .minutes, .seconds], width: .wide, maximumUnitCount: 2))
 		}
-		return [
+		var rows = [
 			Row(label: String(localized: "Connected Node"), value: conditions.node.map { nodeName($0, context: context) } ?? notReported),
 			Row(label: String(localized: "Modem Preset"), value: preset ?? notReported),
 			Row(label: String(localized: "Hop Limit When Sent"), value: conditions.hopLimit.map { String($0) } ?? notReported),
@@ -214,6 +214,10 @@ enum MessageDetails {
 			Row(label: String(localized: "Battery"), value: battery ?? notReported),
 			Row(label: String(localized: "Age of Readings"), value: age ?? notReported)
 		]
+		if let testLabel = conditions.testLabel {
+			rows.append(Row(label: String(localized: "Test Label"), value: testLabel))
+		}
+		return rows
 	}
 
 	private static func percent(_ value: Float?) -> String {

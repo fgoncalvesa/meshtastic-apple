@@ -285,7 +285,7 @@ struct SettingsSearchCatalogueTests {
 		let offlineScreens: Set<SettingsNavigationState> = [
 			.appSettings, .about, .routes, .routeRecorder, .appFiles,
 			.localMeshDiscovery, .firmwareUpdates, .helpDocs,
-			.debugLogs, .traceRoutes, .backupManagement, .coreDataBrowser,
+			.debugLogs, .traceRoutes, .deliveryStats, .backupManagement, .coreDataBrowser,
 			.deviceLinks, .tools
 		]
 		// A control that only shows while a radio is connected, on an otherwise offline screen.
@@ -306,7 +306,7 @@ struct SettingsSearchCatalogueTests {
 		let expected: Set<SettingsNavigationState> = [
 			.about, .helpDocs, .appSettings, .localMeshDiscovery, .routes,
 			.routeRecorder, .firmwareUpdates, .channels, .shareQRCode, .user,
-			.tak, .ringtone, .debugLogs, .traceRoutes, .backupManagement,
+			.tak, .ringtone, .debugLogs, .traceRoutes, .deliveryStats, .backupManagement,
 			.coreDataBrowser, .deviceLinks, .appFiles, .tools
 		]
 		let indexed = Set(SettingsSearchCatalogue.entries.map(\.destination))

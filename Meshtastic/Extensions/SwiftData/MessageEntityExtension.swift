@@ -139,6 +139,17 @@ extension MessageEntity {
 		!realACK && ackError != 0 && resultFromConnectedNode == false
 	}
 
+	/// How a sent message counts in Delivery Stats. It follows `deliveryStatus`, except that a
+	/// direct message only a relay confirmed is pending: nobody reported that it arrived or failed.
+	func deliveryOutcome(now: Date = Date()) -> DeliveryOutcome {
+		let isDirectMessage = toUser != nil
+		if receivedACK, !(isDirectMessage && wasRejectedByRecipient) {
+			return !isDirectMessage || realACK ? .delivered : .pending
+		}
+		if ackError != 0 { return .failed }
+		return now.timeIntervalSince(timestamp) > Self.sendAckTimeout ? .failed : .pending
+	}
+
 	func deliveryStatus(isDirectMessage: Bool) -> MessageDeliveryStatus {
 		if receivedACK, !(isDirectMessage && wasRejectedByRecipient) {
 			if isDirectMessage {

@@ -270,10 +270,11 @@ struct DeliveryResultTests {
 	}
 
 	@Test("Readings without a time and radios without settings aren't reported")
-	func missingConditions() {
+	func missingConditions() throws {
 		addMetrics(at: nil, channelUtilization: 0, airUtilTx: 0, batteryLevel: 0)
 		let message = makeMessage()
-		SendConditions(node: Self.radio, packetHopLimit: 0, context: context).store(on: message)
+		let defaults = try #require(UserDefaults(suiteName: "DeliveryResultTests.\(UUID().uuidString)"))
+		SendConditions(node: Self.radio, packetHopLimit: 0, context: context, defaults: defaults).store(on: message)
 		let unreported = MessageDetails.conditionRows(for: message, context: context).filter { $0.value == "Not reported" }
 		#expect(unreported.count == 6)
 		#expect(condition("Connected Node", of: message) == Self.radio.toHex())

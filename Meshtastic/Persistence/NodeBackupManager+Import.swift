@@ -333,6 +333,7 @@ extension NodeBackupManager {
 			dst.sentChannelUtilization = src.sentChannelUtilization
 			dst.sentAirUtilTx = src.sentAirUtilTx
 			dst.sentBatteryLevel = src.sentBatteryLevel
+			dst.testLabel = src.testLabel
 			if let fromNum = src.fromUser?.num, let liveUser = usersByNum[fromNum] {
 				dst.fromUser = liveUser
 			}

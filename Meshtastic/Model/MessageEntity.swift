@@ -66,6 +66,8 @@ final class MessageEntity {
 	var sentChannelUtilization: Float?
 	var sentAirUtilTx: Float?
 	var sentBatteryLevel: Int32?
+	/// What the user called the test they were running, such as "Attic".
+	var testLabel: String?
 
 	var fromUser: UserEntity?
 	var toUser: UserEntity?

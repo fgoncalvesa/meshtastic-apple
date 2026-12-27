@@ -100,6 +100,8 @@ private struct PublicKeyRow: View {
 				.accessibilityLabel(copied ? "Copied" : copyLabel)
 			}
 		}
+		// Otherwise the divider starts at the button's text instead of the row's edge.
+		.alignmentGuide(.listRowSeparatorLeading) { $0[.leading] }
 		.onChange(of: key) { copied = false }
 	}
 }

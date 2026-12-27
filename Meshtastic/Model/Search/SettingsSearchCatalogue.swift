@@ -216,6 +216,21 @@ enum SettingsSearchCatalogue {
 		.init(
 			destination: .appSettings,
 			screenTitle: String(localized: "App Settings", comment: "Settings screen"),
+			sectionTitle: String(localized: "App Data", comment: "Settings section"),
+			listSection: .general,
+			label: String(localized: "Clear App Data", comment: "Settings control"),
+			keywords: [String(localized: "erase", comment: "Search keyword"), String(localized: "delete", comment: "Search keyword"), String(localized: "reset", comment: "Search keyword")],
+			requiresConnection: false),
+		.init(
+			destination: .appSettings,
+			screenTitle: String(localized: "App Settings", comment: "Settings screen"),
+			sectionTitle: String(localized: "App Data", comment: "Settings section"),
+			listSection: .general,
+			label: String(localized: "Reset App Settings", comment: "Settings control"),
+			requiresConnection: false),
+		.init(
+			destination: .appSettings,
+			screenTitle: String(localized: "App Settings", comment: "Settings screen"),
 			sectionTitle: String(localized: "Documentation Translations", comment: "Settings section"),
 			listSection: .general,
 			label: String(localized: "Participate in Distributed Translations", comment: "Settings control"),

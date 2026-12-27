@@ -183,6 +183,13 @@ def controls(source: str) -> list[dict]:
         row = LABEL_RE.search(line)
         if row and re.search(r"Button|NavigationLink", "\n".join(lines[max(0, i - 3):i + 1])):
             add(row.group(1))
+            continue
+
+        # The same with the text in a closure: Button { … } label: { Label { Text("X") } icon: … }
+        if re.search(r"label:\s*\{\s*Label\s*\{\s*$", " ".join(lines[max(0, i - 1):i + 1])) and i + 1 < len(lines):
+            text = TEXT_RE.match(lines[i + 1].strip())
+            if text:
+                add(text.group(1))
 
     return found
 

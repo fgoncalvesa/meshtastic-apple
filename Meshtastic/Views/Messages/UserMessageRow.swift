@@ -26,6 +26,8 @@ struct UserMessageRow: View {
 	let onTapback: (MessageEntity) -> Void
 	let onDelete: (MessageEntity) -> Void
 	
+	@State private var isShowingDetails = false
+
 	private var isCurrentUser: Bool {
 		Int64(preferredPeripheralNum) == message.fromUser?.num
 	}
@@ -152,13 +154,14 @@ struct UserMessageRow: View {
 						}
 						.accessibilityElement(children: .combine)
 						.accessibilityLabel(messageAccessibilityLabel)
+						.opensMessageDetails(deliveryStatus != nil, isPresented: $isShowingDetails)
 					}
 					
 					TapbackResponses(tapbacks: tapbacks)
 					
 					// ACK Error
 					if let deliveryStatus {
-						MessageDeliveryFooter(message: message, destination: .user(user), status: deliveryStatus)
+						MessageDeliveryFooter(message: message, destination: .user(user), status: deliveryStatus, isShowingDetails: $isShowingDetails)
 					}
 				}
 				.padding(.bottom)

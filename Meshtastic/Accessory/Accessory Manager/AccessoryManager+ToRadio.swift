@@ -529,10 +529,14 @@ extension AccessoryManager {
 						NotificationCenter.default.post(name: .meshMessagesDidChange, object: nil)
 						Task {
 							let logString = String.localizedStringWithFormat("Sent message %@ from %@ to %@".localized, String(newMessage.messageId), fromUserNum.toHex(), toUserNum.toHex())
+							let messageId = Int64(meshPacket.id)
+							MessageSendLog.shared.begin(messageId, transport: self.activeConnection?.device.transportType)
 							do {
 								try await send(toRadio, debugDescription: logString)
+								MessageSendLog.shared.add(.handedOver, to: messageId)
 								Logger.mesh.info("💬 \(logString, privacy: .public)")
 							} catch {
+								MessageSendLog.shared.add(.sendFailed(error: error.localizedDescription), to: messageId)
 								Logger.mesh.error("💥 Could not send the message to the radio: \(error.localizedDescription, privacy: .public)")
 								// The message may have been deleted while the send was failing.
 								guard newMessage.modelContext != nil, !newMessage.isDeleted else { return }
@@ -653,9 +657,12 @@ extension AccessoryManager {
 		toRadio.packet = meshPacket
 		let logString = String.localizedStringWithFormat(
 			"Resent message %@ from %@ to %@".localized, String(messageId), fromUserNum.toHex(), toUserNum.toHex())
+		MessageSendLog.shared.begin(messageId, transport: self.activeConnection?.device.transportType)
 		do {
 			try await send(toRadio, debugDescription: logString)
+			MessageSendLog.shared.add(.handedOver, to: messageId)
 		} catch {
+			MessageSendLog.shared.add(.sendFailed(error: error.localizedDescription), to: messageId)
 			message.markResendFailed(ackError: previousAckError, timestamp: previousTimestamp)
 			try? context.save()
 			Logger.mesh.error("💥 Could not resend \(messageId, privacy: .public): \(error.localizedDescription, privacy: .public)")

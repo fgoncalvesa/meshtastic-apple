@@ -321,34 +321,34 @@
             "channel",
             "messages",
             "key",
+            "text",
             "node",
             "channels",
-            "text",
             "fill",
             "circle",
             "direct",
             "conversation",
             "tap",
+            "radio",
             "name",
             "formatting",
             "available",
-            "radio",
             "public",
             "orange",
             "markdown",
             "list",
             "delimiters",
+            "sent",
             "retry",
             "from",
             "exclamationmark",
+            "app",
             "after",
-            "sent",
             "recipient",
             "meshtastic",
-            "mention",
-            "links"
+            "mention"
         ],
-        "charCount": 16178
+        "charCount": 16459
     },
     {
         "id": "mqtt",
@@ -805,8 +805,8 @@
             "screen",
             "bluetooth",
             "new",
-            "now",
             "dec",
+            "now",
             "updates",
             "one",
             "mesh",
@@ -819,7 +819,7 @@
             "jun",
             "connect"
         ],
-        "charCount": 21928
+        "charCount": 22045
     },
     {
         "id": "adding-features",

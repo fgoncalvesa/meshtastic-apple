@@ -686,6 +686,7 @@ class AccessoryManager: ObservableObject, MqttClientProxyManagerDelegate {
 		let closingNodeNum = activeConnection?.device.num ?? activeDeviceNum
 
 		if let activeConnection {
+			MessageSendLog.shared.recordDisconnect()
 			updateDevice(deviceId: activeConnection.device.id, key: \.connectionState, value: .disconnected)
 			self.activeConnection = nil
 		}
@@ -1114,6 +1115,7 @@ class AccessoryManager: ObservableObject, MqttClientProxyManagerDelegate {
 					}
 					RemoteShellSession.deliverRouting(packet)
 					TelemetryRequestTracker.shared.deliverRouting(packet)
+					MessageSendLog.shared.recordRouting(packet)
 					await MeshPackets.shared.routingPacket(packet: packet, connectedNodeNum: deviceNum)
 				case .adminApp:
 					await MeshPackets.shared.adminAppPacket(packet: packet, connectedNodeNum: self.activeDeviceNum)
@@ -1264,7 +1266,8 @@ class AccessoryManager: ObservableObject, MqttClientProxyManagerDelegate {
 #if DEBUG
 			Logger.admin.info("🕸️ MESH PACKET received for fileInfo UNHANDLED \((try? decodedInfo.packet.jsonString()) ?? "JSON Decode Failure", privacy: .public)")
 #endif
-		case .queueStatus:
+		case .queueStatus(let queueStatus):
+			MessageSendLog.shared.recordQueueStatus(queueStatus)
 #if DEBUG
 			Logger.transport.info("🕸️ MESH PACKET received for queueStatus \((try? decodedInfo.packet.jsonString()) ?? "JSON Decode Failure", privacy: .public)")
 #else

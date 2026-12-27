@@ -118,6 +118,17 @@ struct UserMessageList: View {
 		}
 	}
 
+	/// Forgets a message about to be deleted, so nothing here reads it afterwards.
+	private func removeFromList(_ message: MessageEntity) {
+		let id = message.messageId
+		let beforeFirst = messages.first.flatMap { previousByID[$0.messageId] }
+		messages.removeAll { $0.messageId == id }
+		previousByID = buildPreviousByID(for: messages, previousMessage: beforeFirst)
+		repliesByID[id] = nil
+		tapbacksByReplyID[id] = nil
+		if replyMessageId == id { replyMessageId = 0 }
+	}
+
 	private func fetchMessages(limit: Int) throws -> [MessageEntity] {
 		let incoming = try fetchIncomingMessages(limit: limit, unreadOnly: false)
 		let outgoing = try fetchOutgoingMessages(limit: limit, unreadOnly: false)
@@ -312,7 +323,8 @@ struct UserMessageList: View {
 										}
 										#endif
 									}
-								}
+								},
+								onDelete: removeFromList
 							)
 
 						}

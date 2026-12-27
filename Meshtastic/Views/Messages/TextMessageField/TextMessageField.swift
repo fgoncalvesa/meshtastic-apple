@@ -3,6 +3,8 @@ import OSLog
 
 struct TextMessageField: View {
 	static let maxbytes = 200
+	/// Starts the text of a position share. The position goes out only while this is in the message.
+	private static let positionMarker = "📍"
 	@EnvironmentObject var accessoryManager: AccessoryManager
 	@Environment(\.horizontalSizeClass) var horizontalSizeClass
 	@Environment(\.dismiss) var dismiss
@@ -35,6 +37,12 @@ struct TextMessageField: View {
 		// Attached here rather than to the bar, which goes away when the sheet takes focus.
 		.hostedSheet(isPresented: $isEditingQuickMessages) {
 			QuickMessagesEditor(maxBytes: Self.maxbytes)
+		}
+		// Sending empties the field, so this also stops the next message sharing a position.
+		.onChange(of: typingMessage) { _, value in
+			if !value.contains(Self.positionMarker) {
+				sendPositionWithMessage = false
+			}
 		}
 	}
 
@@ -164,7 +172,7 @@ struct TextMessageField: View {
 	private func requestPosition() {
 		let userLongName = accessoryManager.activeConnection?.device.longName ?? "Unknown"
 		sendPositionWithMessage = true
-		typingMessage = "📍 " + userLongName + " \(destination.positionShareMessage)."
+		typingMessage = Self.positionMarker + " " + userLongName + " \(destination.positionShareMessage)."
 	}
 
 	private func selectQuickMessage(_ message: QuickMessage) {
@@ -195,6 +203,7 @@ struct TextMessageField: View {
 	}
 
 	private func sendMessage() {
+		let sharesPosition = sendPositionWithMessage
 		Task {
 			do {
 				try await accessoryManager.sendMessage(
@@ -209,7 +218,7 @@ struct TextMessageField: View {
 				replyMessageId = 0
 				await MainActor.run { onMessageSent?() }
 
-				if sendPositionWithMessage {
+				if sharesPosition {
 					try await accessoryManager.sendPosition(
 						channel: destination.channelNum,
 						destNum: destination.positionDestNum,

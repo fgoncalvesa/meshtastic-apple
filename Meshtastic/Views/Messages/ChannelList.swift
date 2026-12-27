@@ -74,9 +74,6 @@ struct ChannelList: View {
 		myInfo: MyInfoEntity,
 		channel: ChannelEntity
 	) -> some View {
-		let localeDateFormat = DateFormatter.dateFormat(fromTemplate: "yyMMdd", options: 0, locale: Locale.current)
-		let dateFormatString = (localeDateFormat ?? "MM/dd/YY")
-
 		let isArchived = channel.index < 0
 		NavigationLink(value: channel) {
 			let mostRecent = channel.mostRecentPrivateMessage
@@ -86,8 +83,6 @@ struct ChannelList: View {
 			let unreadCount = channel.unreadMessages
 			let hasUnreadMessages = hasMessages && (unreadCount > 0)
 			let lastMessageTime = Date(timeIntervalSince1970: TimeInterval(Int64((mostRecent?.messageTimestamp ?? 0 ))))
-			let lastMessageDay = Calendar.current.dateComponents([.day], from: lastMessageTime).day ?? 0
-			let currentDay = Calendar.current.dateComponents([.day], from: Date()).day ?? 0
 
 			ZStack {
 				Image(systemName: "circle.fill")
@@ -114,40 +109,13 @@ struct ChannelList: View {
 					if !isArchived {
 						ChannelLock(channel: channel)
 					}
-					if channel.name?.isEmpty ?? false {
-						if channel.role == 1 {
-							Text(String(localized: "Primary Channel"))
-								.font(.headline)
-						} else {
-							Text(String(localized: "Channel \(channel.index)"))
-								.font(.headline)
-						}
-					} else {
-						Text(String(channel.name ?? String(localized: "Channel \(channel.index)")))
-							.font(.headline)
-					}
+					Text(channel.conversationTitle)
+						.font(.headline)
 
 					Spacer()
 
 					if hasMessages {
-
-						if lastMessageDay == currentDay {
-							Text(lastMessageTime, style: .time )
-								.font(.footnote)
-								.foregroundColor(.onSurfaceVariant)
-						} else if  lastMessageDay == (currentDay - 1) {
-							Text("Yesterday")
-								.font(.footnote)
-								.foregroundColor(.onSurfaceVariant)
-						} else if  lastMessageDay < (currentDay - 1) && lastMessageDay > (currentDay - 5) {
-							Text(lastMessageTime.formattedDate(format: dateFormatString))
-								.font(.footnote)
-								.foregroundColor(.onSurfaceVariant)
-						} else if lastMessageDay < (currentDay - 1800) {
-							Text(lastMessageTime.formattedDate(format: dateFormatString))
-								.font(.footnote)
-								.foregroundColor(.onSurfaceVariant)
-						}
+						ConversationTimeText(date: lastMessageTime)
 					}
 					if channel.mute {
 						Image(systemName: "bell.slash")

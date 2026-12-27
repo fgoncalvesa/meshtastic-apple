@@ -20,6 +20,7 @@ struct ChannelMessageRow: View {
 	@Binding var messageToHighlight: Int64
 	let scrollView: ScrollViewProxy
 	let onTapback: (MessageEntity) -> Void
+	let onDelete: (MessageEntity) -> Void
 	let onMessageRetried: () -> Void
 
 	@AppStorage(HiddenWords.wordsKey) private var hiddenWords = ""
@@ -80,6 +81,7 @@ struct ChannelMessageRow: View {
 	     messageToHighlight: Binding<Int64>,
 	     scrollView: ScrollViewProxy,
 	     onTapback: @escaping (MessageEntity) -> Void,
+	     onDelete: @escaping (MessageEntity) -> Void = { _ in },
 	     onMessageRetried: @escaping () -> Void = {}) {
 		// Initialize ObservedObject with the concrete instance
 		self.message = message
@@ -93,6 +95,7 @@ struct ChannelMessageRow: View {
 		self._messageToHighlight = messageToHighlight
 		self.scrollView = scrollView
 		self.onTapback = onTapback
+		self.onDelete = onDelete
 		self.onMessageRetried = onMessageRetried
 	}
 
@@ -210,6 +213,8 @@ struct ChannelMessageRow: View {
 							self.messageFieldFocused = true
 						} onTapback: {
 							onTapback(message)
+						} onDelete: {
+							onDelete(message)
 						}
 						.accessibilityElement(children: .combine)
 						.accessibilityLabel(messageAccessibilityLabel)

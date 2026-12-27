@@ -24,6 +24,7 @@ struct UserMessageRow: View {
 	@Binding var messageToHighlight: Int64
 	let scrollView: ScrollViewProxy
 	let onTapback: (MessageEntity) -> Void
+	let onDelete: (MessageEntity) -> Void
 	
 	private var isCurrentUser: Bool {
 		Int64(preferredPeripheralNum) == message.fromUser?.num
@@ -63,7 +64,8 @@ struct UserMessageRow: View {
 		messageFieldFocused: FocusState<Bool>.Binding,
 		messageToHighlight: Binding<Int64>,
 		scrollView: ScrollViewProxy,
-		onTapback: @escaping (MessageEntity) -> Void
+		onTapback: @escaping (MessageEntity) -> Void,
+		onDelete: @escaping (MessageEntity) -> Void = { _ in }
 	) {
 		// Initialize ObservedObject with the concrete instance
 		self.message = message
@@ -77,6 +79,7 @@ struct UserMessageRow: View {
 		self._messageToHighlight = messageToHighlight
 		self.scrollView = scrollView
 		self.onTapback = onTapback
+		self.onDelete = onDelete
 	}
 	
 	var body: some View {
@@ -176,6 +179,8 @@ struct UserMessageRow: View {
 							self.messageFieldFocused = true
 						} onTapback: {
 							onTapback(message)
+						} onDelete: {
+							onDelete(message)
 						}
 						.accessibilityElement(children: .combine)
 						.accessibilityLabel(messageAccessibilityLabel)

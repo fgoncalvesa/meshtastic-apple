@@ -29,6 +29,15 @@ extension String {
 	}
 
 	var localized: String { NSLocalizedString(self, comment: self) }
+
+	/// Straight quotes in place of the curly ones the keyboard types. A curly quote is three bytes
+	/// of a 200 byte message, and some radio screens can't draw it.
+	var replacingSmartQuotes: String {
+		self
+			.replacingOccurrences(of: "[‘’]", with: "'", options: .regularExpression)
+			.replacingOccurrences(of: "[“”]", with: "\"", options: .regularExpression)
+	}
+
 	func isEmoji() -> Bool {
 		// Emoji are no more than 4 bytes
 		if self.count > 4 {

@@ -807,6 +807,14 @@ actor MeshPackets: ModelActor {
 		manager.schedule()
 	}
 
+	/// Hands notifications to the main actor for delivery.
+	func scheduleNotifications(_ notifications: [Notification]) {
+		let scheduler = notificationScheduler
+		Task { @MainActor in
+			scheduler(notifications)
+		}
+	}
+
 	/// Replace the notification scheduler (test seam). Actor-isolated so callers
 	/// can `await` the mutation from outside the actor.
 	func replaceNotificationScheduler(_ scheduler: @escaping @MainActor @Sendable ([Notification]) -> Void) {
@@ -2009,6 +2017,8 @@ actor MeshPackets: ModelActor {
 							manager.schedule()
 						}
 					}
+				} else {
+					notifyIfFavoriteBatteryLow(node: node, batteryLevel: telemetry.batteryLevel)
 				}
 			} else if telemetry.metricsType == 4 {
 				// Hand the connected radio's LocalStats to the widget snapshot as
@@ -2439,8 +2449,17 @@ actor MeshPackets: ModelActor {
 										&& MentionParser.containsMention(of: connectedNode, in: messageText ?? "")
 									let senderName = newMessage.fromUser?.displayLongName ?? "Unknown".localized
 									let channelUserNum = Int64(newMessage.fromUser?.userId ?? "0")
+									// A message hidden by its words doesn't notify. Reactions are left alone.
+									let channelName = myInfo.channels.first(where: { $0.index == newMessage.channel })?.name
+									let isHiddenByWords = !newMessage.isEmoji && HiddenWords.hides(
+										messageText,
+										channelKey: HiddenWords.channelKey(name: channelName, index: newMessage.channel),
+										localNodeNum: connectedNode,
+										storedWords: UserDefaults.hiddenWords,
+										storedExcludedChannels: UserDefaults.hiddenWordsExcludedChannels
+									)
 									var channelNotification: Notification?
-									if channelNotificationsEnabled || isSelfMentioned {
+									if (channelNotificationsEnabled || isSelfMentioned) && !isHiddenByWords {
 										if newMessage.isEmoji == false {
 											channelNotification = makeMessageNotification(
 												message: newMessage,

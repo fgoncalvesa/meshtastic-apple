@@ -124,6 +124,32 @@
 			<string>PSToggleSwitchSpecifier</string>
 		</dict>
 		<dict>
+			<key>DefaultValue</key>
+			<integer>20</integer>
+			<key>Key</key>
+			<string>favoriteLowBatteryLevel</string>
+			<key>Title</key>
+			<string>Favorites Low Battery</string>
+			<key>Titles</key>
+			<array>
+				<string>Off</string>
+				<string>10%</string>
+				<string>20%</string>
+				<string>30%</string>
+				<string>50%</string>
+			</array>
+			<key>Type</key>
+			<string>PSMultiValueSpecifier</string>
+			<key>Values</key>
+			<array>
+				<integer>0</integer>
+				<integer>10</integer>
+				<integer>20</integer>
+				<integer>30</integer>
+				<integer>50</integer>
+			</array>
+		</dict>
+		<dict>
 			<key>Title</key>
 			<string>Acknowledgments</string>
 			<key>Type</key>

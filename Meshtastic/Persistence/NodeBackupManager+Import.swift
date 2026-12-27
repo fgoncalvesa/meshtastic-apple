@@ -76,10 +76,12 @@ extension NodeBackupManager {
 			dst.longName = src.longName
 			dst.mute = src.mute
 			dst.newPublicKey = src.newPublicKey
+			dst.newPublicKeyReceivedAt = src.newPublicKeyReceivedAt
 			dst.num = src.num
 			dst.numString = src.numString
 			dst.pkiEncrypted = src.pkiEncrypted
 			dst.publicKey = src.publicKey
+			dst.publicKeyReceivedAt = src.publicKeyReceivedAt
 			dst.role = src.role
 			dst.shortName = src.shortName
 			dst.unmessagable = src.unmessagable

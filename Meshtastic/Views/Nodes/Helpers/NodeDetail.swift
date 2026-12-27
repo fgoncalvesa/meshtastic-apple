@@ -352,6 +352,14 @@ struct NodeDetail: View {
 							.symbolRenderingMode(.multicolor)
 							.foregroundStyle(.red)
 					}
+					KeyMismatchRows(
+						nodeNum: nodeNum,
+						comparison: PublicKeyComparison(user: user),
+						restart: NodeRestartEstimate(
+							uptimeSeconds: latestDeviceMetrics?.uptimeSeconds,
+							reportedAt: latestDeviceMetrics?.time
+						)
+					)
 				}
 			}
 			if node.isUnheardOnCurrentLora {

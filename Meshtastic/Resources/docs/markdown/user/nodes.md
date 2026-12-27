@@ -216,6 +216,14 @@ Tap any node to open its details. The name, last-heard time, signal or hops and 
 
 For messageable nodes, use **Actions > Share Contact QR** to show a Meshtastic contact link and QR code that another device can scan.
 
+### Public Key Mismatch
+
+When a node sends a different public key than the one saved for it, node details show a warning with both keys: **Saved key**, which your messages still use, and **New key**, which was refused. Each shows a short fingerprint, its length and when the app first received it. Read the fingerprints to the node's owner, or tap **Copy** to compare the full public key. The fingerprint is the first 16 hex characters of the key's SHA-256.
+
+**Not stored** means the app doesn't have that key. **Invalid length** means it isn't the 32 bytes a public key must be. **Keys match: warning may be stale** means both keys are the same. The warning stays until you delete the node or import its contact again.
+
+The node's uptime and estimated last restart are shown below the keys, because a node that was recently reset can have a new key for a good reason.
+
 ### Print a Contact as a Name Tag
 
 With a Niimbot D110 or B1, or a Nelko P21, label printer, the contact share sheet also offers **Print Name Tag**. On a D110 or P21 it prints the contact's QR code, names and node ID on a 12 mm (D110) or 14 mm (P21) die-cut label, laid out like a HELLO MY NODE IS name tag, so anyone can scan it to add the contact. The layout is the one meshtastic/labeltastic prints.

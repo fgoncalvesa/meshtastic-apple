@@ -20,10 +20,14 @@ final class UserEntity {
 	var longName: String?
 	var mute: Bool = false
 	var newPublicKey: Data?
+	/// When this app first received `newPublicKey`. Nil when unknown, as for keys stored before this was kept.
+	var newPublicKeyReceivedAt: Date?
 	@Attribute(.unique) var num: Int64 = 0
 	var numString: String?
 	var pkiEncrypted: Bool = false
 	var publicKey: Data?
+	/// When this app first received `publicKey`. Nil when unknown, as for keys stored before this was kept.
+	var publicKeyReceivedAt: Date?
 	var role: Int32 = 0
 	var shortName: String?
 	var unmessagable: Bool = false
@@ -94,15 +98,31 @@ extension UserEntity {
 
 		if let storedKey = publicKey, !storedKey.isEmpty {
 			guard storedKey != inboundKey else { return .matched }
-			keyMatch = false
-			newPublicKey = inboundKey
+			recordRejectedPublicKey(inboundKey)
 			Logger.data.error("🔐 [Security] Ignoring inbound public key change for node \(nodeNum, privacy: .public); a different key is already stored (possible key-substitution attempt).")
 			return .mismatch
 		}
 
 		pkiEncrypted = true
-		publicKey = inboundKey
+		storePublicKey(inboundKey)
 		return .stored
+	}
+
+	/// Saves `key` as this user's public key, with the time it arrived. The same key again keeps
+	/// its first time.
+	func storePublicKey(_ key: Data, receivedAt: Date = Date()) {
+		guard publicKey != key else { return }
+		publicKey = key
+		publicKeyReceivedAt = receivedAt
+	}
+
+	/// Flags a mismatch and keeps the key that was refused, with the time it arrived. The same key
+	/// again keeps its first time. The stored key is left alone.
+	func recordRejectedPublicKey(_ key: Data, receivedAt: Date = Date()) {
+		keyMatch = false
+		guard newPublicKey != key else { return }
+		newPublicKey = key
+		newPublicKeyReceivedAt = receivedAt
 	}
 
 	/// Accepts a public key the person deliberately imported, replacing the stored one.
@@ -119,10 +139,11 @@ extension UserEntity {
 	func acceptImportedPublicKey(_ importedKey: Data) {
 		// Same well-formedness bar as the radio's own key: 32 bytes or nothing changes.
 		guard importedKey.count == 32 else { return }
-		publicKey = importedKey
+		storePublicKey(importedKey)
 		pkiEncrypted = true
 		keyMatch = true
 		newPublicKey = nil
+		newPublicKeyReceivedAt = nil
 	}
 
 	/// Accepts the connected radio's own public key as ground truth.
@@ -137,9 +158,10 @@ extension UserEntity {
 		// clear a recorded mismatch. Empty is what firmware sends when it has no key; any other
 		// length is malformed and changes nothing.
 		guard inboundKey.count == 32 else { return }
-		publicKey = inboundKey
+		storePublicKey(inboundKey)
 		pkiEncrypted = true
 		keyMatch = true
 		newPublicKey = nil
+		newPublicKeyReceivedAt = nil
 	}
 }

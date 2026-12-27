@@ -1318,7 +1318,7 @@ actor MeshPackets: ModelActor {
 						newUser.role = Int32(nodeInfo.user.role.rawValue)
 						if !nodeInfo.user.publicKey.isEmpty {
 							newUser.pkiEncrypted = true
-							newUser.publicKey = nodeInfo.user.publicKey
+							newUser.storePublicKey(nodeInfo.user.publicKey)
 						}
 						/// For nodes that have the optional isUnmessagable boolean use that, otherwise excluded roles that are unmessagable by default
 						if nodeInfo.user.hasIsUnmessagable {
@@ -2266,11 +2266,13 @@ actor MeshPackets: ModelActor {
 						/// Check for key mismatch
 						if let nodeKey = newMessage.fromUser?.publicKey {
 							if newMessage.toUser != nil && packet.pkiEncrypted && !packet.publicKey.isEmpty {
-								if nodeKey != newMessage.publicKey {
-									newMessage.fromUser?.keyMatch = false
-									newMessage.fromUser?.newPublicKey = newMessage.publicKey
+								// The packet's key, not newMessage.publicKey: that one is only set when the
+								// sender is already marked as using public keys, and comparing against nil
+								// raised the warning without saving the new key.
+								if nodeKey != packet.publicKey {
+									newMessage.fromUser?.recordRejectedPublicKey(packet.publicKey)
 									let nodeKey = String(nodeKey.base64EncodedString()).prefix(8)
-									let messageKey = String(newMessage.publicKey?.base64EncodedString() ?? "No Key").prefix(8)
+									let messageKey = String(packet.publicKey.base64EncodedString()).prefix(8)
 									Logger.data.error("🔑 Key mismatch original key: \(nodeKey, privacy: .public) . . . new key: \(messageKey, privacy: .public) . . .")
 								}
 							}
@@ -2278,7 +2280,7 @@ actor MeshPackets: ModelActor {
 							/// We have no key, set it if it is not empty
 							if !packet.publicKey.isEmpty {
 								newMessage.fromUser?.pkiEncrypted = true
-								newMessage.fromUser?.publicKey = packet.publicKey
+								newMessage.fromUser?.storePublicKey(packet.publicKey)
 							}
 						}
 					} else {

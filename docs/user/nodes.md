@@ -154,6 +154,19 @@ Filters are **remembered between launches** — the app reopens with the same fi
 
 The map has one additional filter of its own — **Precise Locations Only**, which hides nodes reporting an approximate (reduced-precision) location. See [Map & Waypoints](map.md) for details.
 
+## Sorting
+
+Tap the arrows icon next to the filter icon to choose the order of the node list. The choice is remembered between launches and only affects the Nodes list.
+
+| Order | What comes first |
+|-------|------------------|
+| **Last Heard** | The nodes heard most recently. This is the default. |
+| **Name** | Names in alphabetical order, using your display names where you have set them. |
+| **Distance** | The nodes closest to you, or to the connected radio when your phone's location is unavailable. With neither, the order stays Last Heard. |
+| **Hops Away** | The nodes reached with the fewest hops. |
+
+Your connected radio is always first, followed by your favorites and then every other node, each group in the chosen order. Nodes without the needed information, such as a position, go to the end of their group.
+
 ## Offline Map Detail
 
 Downloaded offline maps include the local road network. Pedestrian streets render as minor roads, so walkable streets remain visible offline. On nodes reporting the Burning Man firmware edition, the downloadable Burning Man 2026 map pack uses full zoom-level 15 detail for the Black Rock City street grid and remains available until you remove it.

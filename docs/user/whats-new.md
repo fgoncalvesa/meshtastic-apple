@@ -9,6 +9,8 @@ nav_order: 0
 Recent user-facing changes from roughly the last 12 months. Newest at the top.
 
 <!-- INDEX_WHATS_NEW_START -->
+**Dec 2026** — [Nodes](nodes.md#sorting) — The node list can be sorted by last heard, name, distance or hops, with your radio and favorites still on top.
+
 **Dec 2026** — [Messages](messages.md#quick-messages) — Quick messages: a row of saved messages above the message box, which you can edit, that fill in the text or send right away.
 
 **Dec 2026** — [Settings](settings.md#app-updates) — On iPhone and iPad, the app says when a newer version is on the App Store, with its release notes and an **Update** button, and Settings shows an **Update Available** row while that update is waiting.

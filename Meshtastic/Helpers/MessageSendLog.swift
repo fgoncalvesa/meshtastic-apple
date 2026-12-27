@@ -27,7 +27,9 @@ struct MessageSendEvent: Codable, Equatable {
 	var date: Date
 	var kind: Kind
 
-	var text: String {
+	/// - Parameter ownNode: The radio the message was sent from. A confirmation from it only means
+	///   that it heard another node repeat the message.
+	func text(ownNode: Int64?) -> String {
 		switch kind {
 		case .sending(let transport):
 			let connection = TransportType(rawValue: transport)?.displayName ?? transport
@@ -40,6 +42,8 @@ struct MessageSendEvent: Codable, Equatable {
 			return String(localized: "Your radio queued it (\(Int(free)) of \(Int(total)) places free)", comment: "Message details: free places in the radio's outgoing queue")
 		case .refused(let code):
 			return String(localized: "Your radio refused it (code \(Int(code)))", comment: "Message details: the radio's error number")
+		case .confirmed(let from) where Int64(from) == ownNode:
+			return String(localized: "Your radio heard another node repeat this message. Relay not identified.", comment: "Message details")
 		case .confirmed(let from):
 			return String(localized: "Confirmed by \(from.toHex())", comment: "Message details: %@ is a node ID")
 		case .rejected(let code, let from):

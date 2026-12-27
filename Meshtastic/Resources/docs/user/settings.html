@@ -148,7 +148,7 @@ everyone else's radio even when your own keeps it.</p>
 <h3 id="bluetooth">Bluetooth</h3>
 <p>BLE radio settings including PIN mode and power saving. Changes apply on next radio restart.</p>
 <h3 id="device">Device</h3>
-<p>Device role, rebroadcast mode, node info broadcast interval, button and LED options, time zone, and GPIO pins. Serial output and debug log streaming are under <a href="#security">Security</a>.</p>
+<p>Device role, rebroadcast mode, node info broadcast interval, button, LED and buzzer options, time zone, and GPIO pins. <strong>Buzzer Mode</strong> picks which sounds the radio makes: all of them, none, notifications only, system sounds only, or direct messages only. Serial output and debug log streaming are under <a href="#security">Security</a>.</p>
 <p>The <strong>Repeater</strong> role is deprecated and can no longer be selected for new configurations. If a node is still set to Repeater it is shown as &quot;Repeater (Deprecated)&quot; with a reminder to switch it to a Router-based role (Router or Router Late).</p>
 <h3 id="display">Display</h3>
 <p>Screen timeout, auto-carousel of screens, flip screen for alternate mounting orientations, and OLED contrast.</p>
@@ -326,6 +326,10 @@ screen may briefly appear before the radio finishes identifying itself.</p>
 </tbody>
 </table>
 <p>A frequency slot must be within the range for the region and preset; the screen shows the range when a value is outside it.</p>
+<h2 id="delivery-stats">Delivery Stats</h2>
+<p><strong>Settings → Logging → Delivery Stats</strong> counts the messages sent from this app: how many were delivered, failed or are pending, for today, the last 7 days or all time. It splits them by channel and direct messages, by the node you were connected to, and by error code. Messages and attempts are counted separately: a message that failed once and was delivered on <strong>Try Again</strong> is 1 of 1 messages and 1 of 2 attempts. Reactions aren't counted.</p>
+<p>Pending messages are left out of the success rate. A direct message stays pending if a relay repeated it but the recipient never confirmed it. A message with no result after 5 minutes counts as failed.</p>
+<p>To compare places or antennas, type a <strong>Test Label</strong> such as &quot;Attic&quot;. It is saved with every message you send until you clear it, and you can then show only the attempts with that label. A message then counts as delivered only if one of those attempts was. <strong>Export CSV</strong> saves each attempt being shown, with times in UTC, node IDs and labels, but not the text of the messages.</p>
 <h2 id="tools">Tools</h2>
 <p>The <strong>Tools</strong> entry appears only on iPhones with NFC hardware running iOS 18 or later; it is hidden on iPads, Mac Catalyst, and any device without an NFC radio.</p>
 <p>It contains an <strong>NFC Tags</strong> section:</p>

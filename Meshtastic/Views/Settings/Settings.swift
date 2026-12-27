@@ -605,6 +605,13 @@ struct Settings: View {
 					Image(systemName: "point.3.connected.trianglepath.dotted")
 				}
 			}
+			NavigationLink(value: SettingsNavigationState.deliveryStats) {
+				Label {
+					Text("Delivery Stats")
+				} icon: {
+					Image(systemName: "checkmark.message")
+				}
+			}
 		}
 	}
 
@@ -934,6 +941,8 @@ struct Settings: View {
 						AppLog()
 					case .traceRoutes:
 						AllTraceRoutesLog()
+					case .deliveryStats:
+						DeliveryStatsView()
 					case .appFiles:
 						AppData()
 					case .firmwareUpdates:

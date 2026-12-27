@@ -39,6 +39,11 @@ final class MessageEntity {
 	/// Firmware only ever sets this on broadcasts — never on DMs — so it can be trusted on its own.
 	var xeddsaSigned: Bool = false
 
+	/// Every try at sending this message. Empty for received messages, and for ones sent before
+	/// attempts were stored.
+	@Relationship(deleteRule: .cascade, inverse: \MessageAttemptEntity.message)
+	var attempts: [MessageAttemptEntity] = []
+
 	var fromUser: UserEntity?
 	var toUser: UserEntity?
 

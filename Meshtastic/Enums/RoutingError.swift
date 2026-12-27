@@ -84,7 +84,7 @@ enum RoutingError: Int, CaseIterable, Identifiable {
 		case .noInterface:
 			return String(localized: "The sender has no usable radio interface for this message.", comment: "RoutingError.description")
 		case .maxRetransmit:
-			return String(localized: "No node confirmed this message. Try again when you have better signal or more mesh coverage.", comment: "RoutingError.description")
+			return String(localized: "Your radio retried but heard no confirmation. The message may still have been received.", comment: "RoutingError.description")
 		case .noChannel:
 			return String(localized: "The sender or recipient could not use a matching channel/key for this message.", comment: "RoutingError.description")
 		case .tooLarge:

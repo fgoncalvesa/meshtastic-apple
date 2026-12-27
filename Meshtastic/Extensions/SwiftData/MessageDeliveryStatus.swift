@@ -17,7 +17,7 @@ struct MessageDeliveryStatus {
 
 	static let deliveredToMesh = MessageDeliveryStatus(
 		text: "Delivered to mesh".localized,
-		detail: "A node on the mesh confirmed this message.".localized,
+		detail: "Your radio heard another node repeat this message.".localized,
 		systemImage: "checkmark.circle.fill",
 		color: .onSurfaceVariant,
 		canRetry: false

@@ -19,6 +19,7 @@ extension DeviceConfigEntity {
 		config.role = .init(rawValue: Int(role)) ?? config.role
 		config.buttonGpio = UInt32(truncatingIfNeeded: buttonGpio)
 		config.buzzerGpio = UInt32(truncatingIfNeeded: buzzerGpio)
+		config.buzzerMode = buzzerMode.flatMap { .init(rawValue: Int($0)) } ?? config.buzzerMode
 		config.rebroadcastMode = .init(rawValue: Int(rebroadcastMode)) ?? config.rebroadcastMode
 		config.nodeInfoBroadcastSecs = UInt32(truncatingIfNeeded: nodeInfoBroadcastSecs)
 		config.doubleTapAsButtonPress = doubleTapAsButtonPress

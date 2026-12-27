@@ -164,6 +164,7 @@ struct SchemaHistoryUpgradeTests {
 			#expect(node.positions.first?.nodePosition === node)
 			#expect(message.messageId == messageID)
 			#expect(message.messagePayload == "schema-history-\(fixture.sourceTag)")
+			#expect(message.attempts.isEmpty, "older messages never stored their attempts")
 			#expect(message.fromUser?.num == senderNumber)
 			#expect(message.toUser?.num == receiverNumber)
 			#expect(message.fromUser?.sentMessages.contains { $0.messageId == messageID } == true)

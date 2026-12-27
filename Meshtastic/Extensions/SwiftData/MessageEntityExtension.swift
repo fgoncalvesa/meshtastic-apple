@@ -85,8 +85,38 @@ extension MessageEntity {
 		messageTimestamp = previousTimestamp
 	}
 
+	/// Stores the result a routing packet reports, on the message and on its latest attempt.
+	/// Results the attempt doesn't keep, such as the radio giving up after a confirmation, don't
+	/// change the message either. See `MessageAttemptEntity.recordResult`.
+	func recordResult(_ error: Routing.Error, from packet: MeshPacket, connectedNodeNum: Int64, at date: Date = Date()) {
+		let isConfirmation = error == .none
+		let isSuperseded = Int64(packet.from) == connectedNodeNum && (realACK || (receivedACK && !isConfirmation))
+		latestSentAttempt?.recordResult(error, from: packet, connectedNodeNum: connectedNodeNum, isDirect: toUser != nil, at: date)
+		if isConfirmation {
+			receivedACK = true
+			relays += 1
+			// The recipient's own answer to a direct message. An error from it is an answer too,
+			// but it doesn't mean the message was delivered.
+			if toUser != nil, packet.to != packet.from { realACK = true }
+		}
+		guard !isSuperseded else { return }
+
+		ackError = Int32(error.rawValue)
+		relayNode = Int64(packet.relayNode)
+		ackSNR = packet.rxSnr
+		ackTimestamp = packet.rxTime > 0
+			? Int32(truncatingIfNeeded: packet.rxTime)
+			: Int32(date.timeIntervalSince1970)
+	}
+
+	/// Whether the recipient of a direct message reported an error. A relay may have confirmed the
+	/// message before that.
+	private var wasRejectedByRecipient: Bool {
+		!realACK && ackError != 0 && latestSentAttempt?.reportedByConnectedNode == false
+	}
+
 	func deliveryStatus(isDirectMessage: Bool) -> MessageDeliveryStatus {
-		if receivedACK {
+		if receivedACK, !(isDirectMessage && wasRejectedByRecipient) {
 			if isDirectMessage {
 				return realACK ? .deliveredToRecipient : .relayedNotConfirmed
 			}
@@ -140,6 +170,8 @@ extension MessageEntity {
 			|| !calendar.isDate(timestamp, inSameDayAs: aboveMessage.timestamp)
 	}
 
+	/// The nodes that may have relayed this message, for the long press menu. Several nodes can
+	/// share a relay byte, so the text never says which one it was.
 	@MainActor
 	func relayDisplay() -> String? {
 		// This message can be read from a retained row after it (or the models it reaches through)
@@ -148,42 +180,10 @@ extension MessageEntity {
 		// its stored properties. Mirrors the row guard in ChannelMessageRow/UserMessageRow (#2014).
 		guard modelContext != nil, !isDeleted else { return nil }
 
-		guard self.relayNode != 0 else { return nil }
-		let relaySuffix = Int64(self.relayNode & 0xFF)
-		let hexFallback = String(format: "Node 0x%02X", UInt32(self.relayNode & 0xFF))
-
-		let context = PersistenceController.shared.context
-		let descriptor = FetchDescriptor<UserEntity>()
-
-		guard let users = try? context.fetch(descriptor) else {
-			return hexFallback
-		}
-		// Only consider users still live in the context — a freshly-fetched set can still contain
-		// entries being torn down, and reading their name or `userNode` relationship would trap.
-		let matchingUsers = users.filter { user in
-			user.modelContext != nil && !user.isDeleted && (user.num & 0xFF) == relaySuffix
-		}
-
-		// If exactly one match is found, return its name
-		if matchingUsers.count == 1 {
-			let name = matchingUsers.first!.displayLongName
-			if !name.isEmpty { return name }
-		}
-
-		// If no exact match, find the node with the smallest hopsAway. Users whose hops are unknown
-		// can't be ranked, so filter them out before comparing — leaving them in makes the comparator
-		// return false for every pair involving them, which isn't a strict weak ordering and lets a
-		// nil-hops user "win" purely by its position in the array. Fall back to the first match when
-		// none have hops. `liveUserNode` guards the relationship read so a faulted node can't trap.
-		let rankable = matchingUsers.filter { $0.liveUserNode?.hopsAway != nil }
-		if let closestNode = rankable.min(by: { ($0.liveUserNode?.hopsAway ?? .max) < ($1.liveUserNode?.hopsAway ?? .max) })
-			?? matchingUsers.first {
-			let name = closestNode.displayLongName
-			if !name.isEmpty { return name }
-		}
-
-		// Fallback to hex node number if no matches
-		return hexFallback
+		guard let relay = RelayByte(relayNode) else { return nil }
+		let names = relay.possibleNodes(in: PersistenceController.shared.context, except: fromUser?.num).map { $0.localLongName ?? $0.num.toHex() }
+		guard !names.isEmpty else { return relay.description }
+		return String(localized: "possibly \(names.formatted(.list(type: .or)))", comment: "Message menu: %@ is one or more node names that may have relayed the message")
 	}
 
 	/// Whether this message is a PKI-encrypted direct message. The same test MessageText's

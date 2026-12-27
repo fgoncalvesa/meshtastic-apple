@@ -66,7 +66,7 @@ struct ConfigFormOverlayTests {
 			"meshtastic.Config.BluetoothConfig": (1, 0),                // the six-digit PIN field
 			"meshtastic.ModuleConfig.AudioConfig": (0, 0),
 			"meshtastic.ModuleConfig.DetectionSensorConfig": (1, 2),      // role picker folded onto the enable row; two sections by that role
-			"meshtastic.Config.DeviceConfig": (1, 0),                   // role picker with its warning
+			"meshtastic.Config.DeviceConfig": (2, 0),                   // role picker with its warning; buzzer mode, unlabelled upstream
 			"meshtastic.Config.DisplayConfig": (0, 0),                  // no hatches: every row reads its own field
 			"meshtastic.Config.PositionConfig": (1, 0),                 // fixed position confirms before it sends
 			"meshtastic.Config.PowerConfig": (1, 3),                    // ADC override; power saving, Bluetooth wait and battery rows by architecture
@@ -117,6 +117,23 @@ struct ConfigFormOverlayTests {
 		let entity = TelemetryConfigEntity()
 		entity.airQualityScreenEnabled = true
 		#expect(ModuleConfig.TelemetryConfig(entity: entity).airQualityScreenEnabled)
+	}
+
+	@Test("Device offers buzzer mode and keeps it when saving")
+	func deviceOffersBuzzerMode() {
+		typealias F = Config.DeviceConfig.Fields
+		let overlay = DeviceConfig.overlay()
+		#expect(overlay.rowID(for: F.buzzerMode.identity) != nil)
+		#expect(!overlay.omits(F.buzzerMode.identity))
+
+		let entity = DeviceConfigEntity()
+		#expect(Config.DeviceConfig(entity: entity).buzzerMode == .allEnabled)
+		for mode in Config.DeviceConfig.BuzzerMode.allCases + [.UNRECOGNIZED(99)] {
+			entity.buzzerMode = Int32(mode.rawValue)
+			#expect(Config.DeviceConfig(entity: entity).buzzerMode == mode)
+			#expect(entity.protoConfig.buzzerMode == mode)
+			#expect(!mode.title.isEmpty)
+		}
 	}
 
 	@Test("Position's flag toggles nest on the bit they depend on")

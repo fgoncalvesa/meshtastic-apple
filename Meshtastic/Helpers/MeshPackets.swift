@@ -1713,31 +1713,8 @@ actor MeshPackets: ModelActor {
 			let fetchDescriptor = FetchDescriptor<MessageEntity>(predicate: #Predicate { $0.messageId == requestID })
 
 			do {
-				let fetchedMessage = try modelContext.fetch(fetchDescriptor)
-				if fetchedMessage.count > 0 {
-					if fetchedMessage[0].toUser != nil {
-						// Real ACK from DM Recipient
-						if packet.to != packet.from {
-							fetchedMessage[0].realACK = true
-						}
-					}
-					fetchedMessage[0].relayNode = Int64(packet.relayNode)
-					fetchedMessage[0].ackError = Int32(routingMessage.errorReason.rawValue)
-					if routingMessage.errorReason == Routing.Error.none {
-						fetchedMessage[0].receivedACK = true
-						fetchedMessage[0].relays += 1
-					}
-
-					fetchedMessage[0].ackSNR = packet.rxSnr
-					if packet.rxTime > 0 {
-						fetchedMessage[0].ackTimestamp = Int32(truncatingIfNeeded: packet.rxTime)
-					} else {
-						fetchedMessage[0].ackTimestamp = Int32(Date().timeIntervalSince1970)
-					}
-
-				} else {
-					return
-				}
+				guard let message = try modelContext.fetch(fetchDescriptor).first else { return }
+				message.recordResult(routingMessage.errorReason, from: packet, connectedNodeNum: connectedNodeNum)
 				noteMessageChange()
 				scheduleDebouncedSave()
 				Logger.data.debug("💾 ACK buffered for Message: \(packet.decoded.requestID, privacy: .public)")

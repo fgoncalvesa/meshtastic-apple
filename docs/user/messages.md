@@ -139,6 +139,17 @@ A message that can be sent again shows **Try Again** beside its status. If no ra
 
 Tap a message you sent, or its status, to open **Delivery Details**. It says why the message failed as far as the app can tell, lists what happened to it step by step, and shows the error code and your radio's settings. **Copy Details** copies all of that without the text of the message.
 
+It also shows:
+
+- **Final Status** — the error code in plain words, when the result came in, how long it took, and which node reported it. **This radio** means the radio you are connected to. If it confirms a channel message, it heard another node repeat it, but not which one.
+- **Attempts** — each time the message was sent, with its packet ID, start time, result and how long that took. **Try Again** starts another attempt with the same packet ID. A radio can ignore a packet it has already seen, so an attempt can end with no result.
+- **Signal and Relay** — how your radio heard the result, and every node that may have relayed it. A relay is known only by the last two digits of its ID, so the app never says for certain which node it was. For channel messages your radio needs firmware 2.8 or later to send these.
+- **When It Was Sent** — the connected node, preset, hop limit, channel utilization, airtime and battery level at the time, and how old those readings were.
+
+**Not reported** means the radio didn't send that value, or the message is older than the version of the app that started saving it.
+
+To see how your messages do over time, open **Settings → Logging → Delivery Stats**. See [Delivery Stats](settings.md#delivery-stats).
+
 ![Message status reference](../assets/screenshots/ackErrors.png)
 
 The message status row combines a short label, SF Symbol icon, and color. Color reinforces the text; it is not the only signal.
@@ -146,7 +157,7 @@ The message status row combines a short label, SF Symbol icon, and color. Color 
 | Icon | Color | Status | Description |
 |------|-------|--------|-------------|
 | `clock` | Orange | Sending... | Waiting for the mesh to acknowledge this message. |
-| `checkmark.circle.fill` | Gray | Delivered to mesh | A node on the mesh confirmed this channel message. |
+| `checkmark.circle.fill` | Gray | Delivered to mesh | Your radio heard another node repeat this channel message. |
 | `checkmark.circle.fill` | Gray | Delivered to recipient | The direct-message recipient confirmed this message. |
 | `exclamationmark.circle.fill` | Orange | Relayed, not confirmed by recipient | A node relayed this direct message, but the recipient has not confirmed it. Retry is available. |
 | `exclamationmark.circle.fill` | Orange | Failed to deliver to mesh | Delivery was not confirmed after retries, timeout, or an explicit negative acknowledgement. Retry is available. |

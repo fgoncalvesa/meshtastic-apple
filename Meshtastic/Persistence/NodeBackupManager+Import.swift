@@ -328,6 +328,11 @@ extension NodeBackupManager {
 				dst.toUser = liveUser
 			}
 			liveContext.insert(dst)
+			for attempt in src.attempts {
+				let copy = attempt.copy()
+				liveContext.insert(copy)
+				copy.message = dst
+			}
 		}
 	}
 

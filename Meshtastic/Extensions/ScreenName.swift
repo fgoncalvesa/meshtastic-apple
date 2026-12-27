@@ -72,6 +72,7 @@ enum ScreenName: String, CaseIterable {
 	case telemetry = "Telemetry Config"
 	case debugLogs = "Logs"
 	case traceRoutes = "Trace Routes"
+	case deliveryStats = "Delivery Stats"
 	case appFiles = "App Files"
 	case firmwareUpdates = "Firmware Updates"
 	case deviceLinks = "Device Links"

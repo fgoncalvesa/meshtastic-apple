@@ -144,6 +144,9 @@ final class BroadcastTargetEntity {
 final class DeviceConfigEntity {
 	var buttonGpio: Int32 = 0
 	var buzzerGpio: Int32 = 0
+	/// Nil until the radio sends its device config again after an update from a version that
+	/// didn't store this.
+	var buzzerMode: Int32?
 	var debugLogEnabled: Bool = false
 	var disableTripleClick: Bool = false
 	var doubleTapAsButtonPress: Bool = false

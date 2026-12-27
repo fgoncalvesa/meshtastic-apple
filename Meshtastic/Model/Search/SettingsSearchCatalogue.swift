@@ -277,6 +277,27 @@ enum SettingsSearchCatalogue {
 			label: String(localized: "Ringtone Transfer Language", comment: "Settings control"),
 			requiresConnection: true),
 
+		// MARK: Delivery Stats
+		.init(
+			destination: .deliveryStats,
+			screenTitle: String(localized: "Delivery Stats", comment: "Settings screen"),
+			listSection: .logging,
+			label: String(localized: "Delivery Stats", comment: "Settings control"),
+			keywords: [String(localized: "messages", comment: "Search keyword"), String(localized: "success", comment: "Search keyword"), String(localized: "failed", comment: "Search keyword"), String(localized: "csv", comment: "Search keyword"), String(localized: "test", comment: "Search keyword")],
+			requiresConnection: false),
+		.init(
+			destination: .deliveryStats,
+			screenTitle: String(localized: "Delivery Stats", comment: "Settings screen"),
+			listSection: .logging,
+			label: String(localized: "Period", comment: "Settings control"),
+			requiresConnection: false),
+		.init(
+			destination: .deliveryStats,
+			screenTitle: String(localized: "Delivery Stats", comment: "Settings screen"),
+			listSection: .logging,
+			label: String(localized: "Test Label", comment: "Settings control"),
+			requiresConnection: false),
+
 		// MARK: Device Links
 		.init(
 			destination: .deviceLinks,

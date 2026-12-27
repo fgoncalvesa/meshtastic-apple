@@ -9,6 +9,12 @@ nav_order: 0
 Recent user-facing changes from roughly the last 12 months. Newest at the top.
 
 <!-- INDEX_WHATS_NEW_START -->
+**Dec 2026** — [Settings](settings.md#delivery-stats) — Delivery Stats: how many of your messages and attempts were delivered or failed, by channel, node and error, with test labels and CSV export.
+
+**Dec 2026** — [Messages](messages.md#message-status) — Delivery Details shows each attempt, which node reported the result, how long it took, how it was heard and the radio's state when you sent the message.
+
+**Dec 2026** — [Settings](settings.md#device) — Buzzer Mode in Device settings picks which sounds the radio makes. Saving other Device settings no longer turns all of them back on.
+
 **Dec 2026** — [Nodes](nodes.md#public-key-mismatch) — A public key mismatch shows the saved and new keys side by side, with fingerprints to compare, and when the node last restarted.
 
 **Dec 2026** — [Messages](messages.md#message-status) — Tap a message you sent to see what happened to it and why it failed, and copy the details.

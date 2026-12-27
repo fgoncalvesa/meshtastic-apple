@@ -139,6 +139,16 @@ A message that can be sent again shows **Try Again** beside its status. If no ra
 
 Tap a message you sent, or its status, to open **Delivery Details**. It says why the message failed as far as the app can tell, lists what happened to it step by step, and shows the error code and your radio's settings. **Copy Details** copies all of that without the text of the message.
 
+It also shows:
+
+- **Final Status** — the error code in plain words, when the result came in, how long it took, and which node reported it. **This radio** means the radio you are connected to.
+- **Signal and Relay** — how your radio heard the result, and every node that may have relayed it. A relay is known only by the last two digits of its ID, so the app never says for certain which node it was. For channel messages your radio needs firmware 2.8 or later to send these.
+- **When It Was Sent** — the connected node, preset, hop limit, channel utilization, airtime and battery level at the time, and how old those readings were.
+
+**Not reported** means the radio didn't send that value, or the message is older than the version of the app that started saving it.
+
+To see how your messages do over time, open **Settings → Logging → Delivery Stats**. See [Delivery Stats](settings.md#delivery-stats).
+
 ![Message status reference](../assets/screenshots/ackErrors.png)
 
 The message status row combines a short label, SF Symbol icon, and color. Color reinforces the text; it is not the only signal.

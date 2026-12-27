@@ -9,6 +9,12 @@ nav_order: 0
 Recent user-facing changes from roughly the last 12 months. Newest at the top.
 
 <!-- INDEX_WHATS_NEW_START -->
+**Dec 2026** — [Settings](settings.md#delivery-stats) — Delivery Stats: how many of your messages were delivered or failed, by channel, node and error, with test labels and CSV export.
+
+**Dec 2026** — [Messages](messages.md#message-status) — Delivery Details shows which node reported the result, how long it took, how it was heard and the radio's state when you sent the message.
+
+**Dec 2026** — [Settings](settings.md#device) — Buzzer Mode in Device settings picks which sounds the radio makes. Saving other Device settings no longer turns all of them back on.
+
 **Dec 2026** — [Messages](messages.md#message-status) — Tap a message you sent to see what happened to it and why it failed, and copy the details.
 
 **Dec 2026** — [Nodes](nodes.md#node-detail-view) — Node details start with the node's status and the actions used most, and list only the logs that have data. Rows in the node list say **Direct** or how many hops away a node is.

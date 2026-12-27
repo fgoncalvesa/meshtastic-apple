@@ -125,7 +125,7 @@ BLE radio settings including PIN mode and power saving. Changes apply on next ra
 
 ### Device
 
-Device role, rebroadcast mode, node info broadcast interval, button and LED options, time zone, and GPIO pins. Serial output and debug log streaming are under [Security](#security).
+Device role, rebroadcast mode, node info broadcast interval, button, LED and buzzer options, time zone, and GPIO pins. **Buzzer Mode** picks which sounds the radio makes: all of them, none, notifications only, system sounds only, or direct messages only. Serial output and debug log streaming are under [Security](#security).
 
 The **Repeater** role is deprecated and can no longer be selected for new configurations. If a node is still set to Repeater it is shown as "Repeater (Deprecated)" with a reminder to switch it to a Router-based role (Router or Router Late).
 
@@ -216,6 +216,14 @@ A mesh beacon lets nearby radios find your mesh and join it. It is available on 
 | Broadcast On | Where the beacon is sent. Each target is a channel, a preset and an optional frequency slot, and gets its own copy of the beacon. A target whose channel is no longer on the radio is marked and must be changed before saving. |
 
 A frequency slot must be within the range for the region and preset; the screen shows the range when a value is outside it.
+
+## Delivery Stats
+
+**Settings → Logging → Delivery Stats** counts the messages sent from this app: how many were delivered, failed or are pending, for today, the last 7 days or all time. It splits them by channel and direct messages, by the node you were connected to, and by error code. Reactions aren't counted.
+
+Pending messages are left out of the success rate. A direct message stays pending if a relay repeated it but the recipient never confirmed it. A message with no result after 5 minutes counts as failed.
+
+To compare places or antennas, type a **Test Label** such as "Attic". It is saved with every message you send until you clear it, and you can then show only the messages with that label. **Export CSV** saves the messages being shown, with node IDs and labels but not the text of the messages.
 
 ## Tools
 

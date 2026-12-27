@@ -95,7 +95,6 @@ struct DeviceConfig: View {
 
 /// Labels and explanations from the comments on `BuzzerMode` in the protobuf.
 private struct BuzzerModePicker: View {
-	@Environment(\.dynamicTypeSize) private var typeSize
 	@Binding var mode: Config.DeviceConfig.BuzzerMode
 
 	/// A mode newer firmware added stays in the list while the radio is using it.
@@ -106,29 +105,33 @@ private struct BuzzerModePicker: View {
 
 	var body: some View {
 		VStack(alignment: .leading) {
-			if typeSize >= .xxLarge {
-				// The longest mode doesn't fit beside the label in large text.
-				label
-				picker.labelsHidden()
-			} else {
-				picker
+			Label("Buzzer Mode", systemImage: "speaker.wave.2")
+			// A menu picker keeps its value on one line and cuts off the longest mode in large text.
+			Menu {
+				Picker("Buzzer Mode", selection: $mode) {
+					ForEach(options, id: \.self) { Text($0.title).tag($0) }
+				}
+				.pickerStyle(.inline)
+				.labelsHidden()
+			} label: {
+				HStack {
+					Text(mode.title)
+						.multilineTextAlignment(.leading)
+						.fixedSize(horizontal: false, vertical: true)
+					Image(systemName: "chevron.up.chevron.down")
+						.imageScale(.small)
+						.accessibilityHidden(true)
+				}
+				.foregroundStyle(Color.onSurfaceVariant)
+				.frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+				.contentShape(Rectangle())
 			}
+			.accessibilityLabel("Buzzer Mode")
+			.accessibilityValue(mode.title)
 			if let explanation = mode.explanation {
 				Text(explanation).foregroundColor(Color.onSurfaceVariant).font(.callout)
 					.fixedSize(horizontal: false, vertical: true)
 			}
-		}
-	}
-
-	private var label: some View {
-		Label("Buzzer Mode", systemImage: "speaker.wave.2")
-	}
-
-	private var picker: some View {
-		Picker(selection: $mode) {
-			ForEach(options, id: \.self) { Text($0.title).tag($0) }
-		} label: {
-			label
 		}
 	}
 }

@@ -94,8 +94,8 @@ struct MessageDetailsView: View {
 					copied = true
 				} label: {
 					Label(copied ? "Copied" : "Copy Details", systemImage: copied ? "checkmark" : "doc.on.doc")
+						.foregroundStyle(Color.accentColor)
 				}
-				.tint(Color.accentColor)
 			} footer: {
 				Text("The copy includes node IDs, but not the text of the message.")
 			}

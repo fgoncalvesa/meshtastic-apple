@@ -9,6 +9,8 @@ nav_order: 0
 Recent user-facing changes from roughly the last 12 months. Newest at the top.
 
 <!-- INDEX_WHATS_NEW_START -->
+**Dec 2026** — [Messages](messages.md#hidden-words) — Hidden Words: channel messages containing words you choose are collapsed and don't notify you.
+
 **Dec 2026** — [Settings](settings.md#notifications) — Favorite nodes alert once when their battery gets low, at a level you choose in the iOS Settings app.
 
 **Dec 2026** — [Nodes](nodes.md#sorting) — The node list can be sorted by last heard, name, distance or hops, with your radio and favorites still on top.

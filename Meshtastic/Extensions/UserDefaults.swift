@@ -102,6 +102,8 @@ extension UserDefaults {
 		case appUpdateLastCheck
 		case appUpdateLatestRelease
 		case appUpdateShownVersion
+		case hiddenWords
+		case hiddenWordsExcludedChannels
 		case nodeListSort
 		case quickMessages
 	}
@@ -180,6 +182,12 @@ extension UserDefaults {
 	@UserDefault(.lowBatteryNotifications, defaultValue: true)
 	static var lowBatteryNotifications: Bool
 
+	/// See `HiddenWords` for the format of both lists.
+	@UserDefault(.hiddenWords, defaultValue: "")
+	static var hiddenWords: String
+
+	@UserDefault(.hiddenWordsExcludedChannels, defaultValue: "")
+	static var hiddenWordsExcludedChannels: String
 	/// The battery percentage at which a favorite node alerts. 0 is off.
 	@UserDefault(.favoriteLowBatteryLevel, defaultValue: 20)
 	static var favoriteLowBatteryLevel: Int

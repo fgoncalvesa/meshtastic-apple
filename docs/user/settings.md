@@ -31,6 +31,10 @@ Which alerts the app raises is set per type in the iOS Settings app, under **Set
 
 Turning a toggle off suppresses only the alert — messages, reactions, waypoints, and nodes are still received and still appear in the app. Muting a channel or a sender in the app silences that conversation regardless of these settings.
 
+### Messages
+
+**Hidden Words** collapses channel messages that contain words you choose, and stops them from notifying you. See [Hidden Words](messages.md#hidden-words).
+
 ### Data Management
 
 - **Erase All App Data** — clears the local database, translation cache, and all stored settings, then immediately reloads the bundled device hardware catalog. Use this as a last resort.

@@ -231,6 +231,17 @@ On Mac Catalyst, pressing **Enter** sends the message. Press **Shift+Enter** to 
 
 ---
 
+## Hidden Words
+
+Busy public channels can fill up with test messages. In **Settings → App Settings → Hidden Words**, add words or phrases you don't want to see. A channel message from someone else that contains one is collapsed to a single line and doesn't notify you. Tap the line to read the message.
+
+- Whole words match, ignoring capitals and accents: "test" hides "Test!" but not "latest".
+- Direct messages, your own messages and messages that @mention you always show.
+- To see everything in one channel, long-press it in the channel list and choose **Ignore Hidden Words**.
+- Hidden messages are still received and stored, and still count as unread. CarPlay, Siri and widgets don't use the list.
+
+The list is stored on this device.
+
 ## Quick Messages
 
 While the message box is active, a row of quick messages sits above it. Tap one to add its text to your message. A quick message with a paper plane sends as soon as you tap it, and leaves anything you have typed in the box.

@@ -14,6 +14,7 @@ struct AppSettings: View {
 	@State private var isPresentingCoreDataResetConfirm = false
 	@State private var isPresentingDeleteMapTilesConfirm = false
 	@State private var isPresentingAppIconSheet = false
+	@State private var isPresentingHiddenWords = false
 	@State private var purgeStaleNodes: Bool = false
 	@State private var showAutoConnect: Bool = false
 	@AppStorage("purgeStaleNodeDays") private var  purgeStaleNodeDays: Double = 0
@@ -79,6 +80,16 @@ struct AppSettings: View {
 							.presentationDetents([.medium])
 					}
 #endif
+				}
+				Section(header: Text("Messages")) {
+					Button {
+						isPresentingHiddenWords = true
+					} label: {
+						Label("Hidden Words", systemImage: "eye.slash")
+					}
+					.hostedSheet(isPresented: $isPresentingHiddenWords) {
+						HiddenWordsEditor()
+					}
 				}
 				Section(header: Text("Node Layout")) {
 					List {

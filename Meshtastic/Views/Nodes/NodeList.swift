@@ -173,69 +173,19 @@ struct NodeList: View {
 			// Shown after the radio's LoRa settings move it to a different channel. A banner rather
 			// than an alert on the settings screen: a LoRa write reboots the radio, so anything modal
 			// at save time competes with the reconnect, and this needs to survive being missed.
-			UnheardNodesBanner()
-		}
-		.safeAreaInset(edge: .bottom, alignment: .leading) {
-			HStack {
-				Button(action: {
-					withAnimation {
-						showingHelp = !showingHelp
-					}
-				}) {
-					Image(systemName: !showingHelp ? "questionmark.circle" : "questionmark.circle.fill")
-						.padding(.vertical, 5)
-				}
-				.tint(Color(UIColor.secondarySystemBackground))
-				.foregroundColor(.accentColor)
-				.buttonStyle(.borderedProminent)
-				.accessibilityLabel(showingHelp ? String(localized: "Hide help", comment: "VoiceOver label for the help toggle button when help is showing") : String(localized: "Show help", comment: "VoiceOver label for the help toggle button when help is hidden"))
-				Spacer()
-				if filters.isFiltering {
-					Button(action: {
-						withAnimation {
-							filters.reset()
-						}
-					}) {
-						Image(systemName: "arrow.counterclockwise.circle")
-							.padding(.vertical, 5)
-					}
-					.tint(Color(UIColor.secondarySystemBackground))
-					.foregroundColor(.accentColor)
-					.buttonStyle(.borderedProminent)
-					.accessibilityLabel(String(localized: "Reset node filters", comment: "VoiceOver label for the reset node filters button"))
-					.accessibilityHint(String(localized: "Clears all active node filters.", comment: "VoiceOver hint for the reset node filters button"))
-				}
-				Menu {
-					Picker("Sort By", selection: $nodeListSort) {
-						ForEach(NodeListSort.allCases) { sort in
-							Label(sort.title, systemImage: sort.systemImage).tag(sort)
-						}
-					}
-				} label: {
-					Image(systemName: "arrow.up.arrow.down.circle")
-						.padding(.vertical, 5)
-				}
-				.tint(Color(UIColor.secondarySystemBackground))
-				.foregroundColor(.accentColor)
-				.buttonStyle(.borderedProminent)
-				.accessibilityLabel(String(localized: "Sort nodes", comment: "VoiceOver label for the node list sort menu"))
-				.accessibilityValue(nodeListSort.title)
-				Button(action: {
-					withAnimation {
-						isEditingFilters = !isEditingFilters
-					}
-				}) {
-					Image(systemName: filters.isFiltering ? "line.3.horizontal.decrease.circle.fill" : "line.3.horizontal.decrease.circle")
-						.padding(.vertical, 5)
-				}
-				.tint(Color(UIColor.secondarySystemBackground))
-				.foregroundColor(.accentColor)
-				.buttonStyle(.borderedProminent)
-				.accessibilityLabel(isEditingFilters ? String(localized: "Hide node filters", comment: "VoiceOver label for the node filter toggle button when filters are showing") : String(localized: "Show node filters", comment: "VoiceOver label for the node filter toggle button when filters are hidden"))
+			VStack(spacing: 0) {
+				UnheardNodesBanner()
+				NodeListControls(
+					sort: $nodeListSort,
+					isEditingFilters: $isEditingFilters,
+					isShowingHelp: $showingHelp,
+					filters: filters
+				)
 			}
-			.controlSize(.regular)
-			.padding(5)
+			.background(.bar)
 		}
+		// At large text sizes the large title drew blurred behind the search field.
+		.navigationBarTitleDisplayMode(.inline)
 		.searchable(text: $filters.searchText, placement: .navigationBarDrawer(displayMode: .always), prompt: "Find a node")
 		.autocorrectionDisabled(true)
 		.dismissesKeyboardOnScroll()

@@ -136,7 +136,7 @@ Display names are stored only on this device and are never sent over the mesh, s
 
 ## Filtering & Search
 
-Tap the filter icon above the list to narrow which nodes are shown. Filters apply across the Nodes list, the contacts picker in Messages, and the map, so a filter set in one place takes effect everywhere.
+Tap **Filter** under the search field to narrow which nodes are shown. Filters apply across the Nodes list, the contacts picker in Messages, and the map, so a filter set in one place takes effect everywhere.
 
 | Filter | What it shows |
 |--------|---------------|
@@ -156,7 +156,7 @@ The map has one additional filter of its own — **Precise Locations Only**, whi
 
 ## Sorting
 
-Tap the arrows icon next to the filter icon to choose the order of the node list. The choice is remembered between launches and only affects the Nodes list.
+The button under the search field shows the current order, such as **Last Heard**. Tap it to choose another order for the node list. The choice is remembered between launches and only affects the Nodes list.
 
 | Order | What comes first |
 |-------|------------------|

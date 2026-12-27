@@ -107,28 +107,30 @@ struct ChannelMessageRow: View {
 		// the message is no longer live; the List drops it on its next rebuild. Mirrors the NodeListItem
 		// guard.
 		if message.modelContext != nil && !message.isDeleted {
-			if isCollapsed {
-				collapsedContent
-			} else {
-				rowContent
-			}
+			rowContent
 		} else {
 			EmptyView()
 		}
 	}
 
-	private var collapsedContent: some View {
-		Button {
+	/// Stands in for the bubble of a message the word list hides.
+	private var hiddenMessageButton: some View {
+		let text = String(localized: "Message hidden by your word list")
+		let sender = message.fromUser?.displayLongName ?? "Unknown".localized
+		return Button {
 			isRevealed = true
 		} label: {
-			Label("Message hidden by your word list", systemImage: "eye.slash")
-				.font(.footnote)
-				.foregroundColor(.onSurfaceVariant)
-				.frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
-				.contentShape(Rectangle())
+			HStack(alignment: .firstTextBaseline, spacing: 6) {
+				Image(systemName: "eye.slash")
+					.imageScale(.small)
+				Text(text)
+					.italic()
+					.multilineTextAlignment(.leading)
+			}
+			.messagePill()
 		}
 		.buttonStyle(.plain)
-		.padding(.horizontal)
+		.accessibilityLabel(String(localized: "Message from \(sender): \(text)", comment: "VoiceOver: label for a received message. First value is the sender, second is the message text"))
 		.accessibilityHint(String(localized: "Shows the message", comment: "VoiceOver hint: reveals a message hidden by the word list"))
 	}
 
@@ -145,7 +147,9 @@ struct ChannelMessageRow: View {
 			}
 
 			// Main Message Row Content
-			HStack(alignment: .bottom) {
+			// The default spacing depends on what the row holds, which put a hidden message's
+			// stand-in further right than the bubbles around it.
+			HStack(alignment: .bottom, spacing: isCollapsed ? 0 : nil) {
 				if isCurrentUser { Spacer(minLength: 50) }
 				// Node Detail Tap
 				if !isCurrentUser {
@@ -169,43 +173,47 @@ struct ChannelMessageRow: View {
 							.accessibilityHidden(true) // Folded into the message bubble's combined label
 					}
 					
-					if message.replyID > 0 {
-						ReplyQuote(text: ReplyQuote.text(of: replyMessage), onTap: jumpToOriginal)
-					}
+					if isCollapsed {
+						hiddenMessageButton
+					} else {
+						if message.replyID > 0 {
+							ReplyQuote(text: ReplyQuote.text(of: replyMessage), onTap: jumpToOriginal)
+						}
 
-					// Message Bubble
-					HStack {
-						MessageText(
-							message: message,
-							tapBackDestination: .channel(channel),
-							isCurrentUser: isCurrentUser
-						) {
-							self.replyMessageId = message.messageId
-							self.messageFieldFocused = true
-						} onTapback: {
-							onTapback(message)
-						} onDelete: {
-							onDelete(message)
-						}
-						.accessibilityElement(children: .combine)
-						.accessibilityLabel(messageAccessibilityLabel)
-						
-						if let deliveryStatus, deliveryStatus.canRetry {
-							RetryButton(
+						// Message Bubble
+						HStack {
+							MessageText(
 								message: message,
-								destination: .channel(channel),
-								status: deliveryStatus,
-								onMessageSent: onMessageRetried
-							)
+								tapBackDestination: .channel(channel),
+								isCurrentUser: isCurrentUser
+							) {
+								self.replyMessageId = message.messageId
+								self.messageFieldFocused = true
+							} onTapback: {
+								onTapback(message)
+							} onDelete: {
+								onDelete(message)
+							}
+							.accessibilityElement(children: .combine)
+							.accessibilityLabel(messageAccessibilityLabel)
+
+							if let deliveryStatus, deliveryStatus.canRetry {
+								RetryButton(
+									message: message,
+									destination: .channel(channel),
+									status: deliveryStatus,
+									onMessageSent: onMessageRetried
+								)
+							}
 						}
-					}
 					
-					TapbackResponses(tapbacks: tapbacks)
+						TapbackResponses(tapbacks: tapbacks)
 					
-					// ACK Status / Error
-					HStack {
-						if let deliveryStatus, !isDetectionSensorMessage {
-							MessageDeliveryStatusLabel(status: deliveryStatus)
+						// ACK Status / Error
+						HStack {
+							if let deliveryStatus, !isDetectionSensorMessage {
+								MessageDeliveryStatusLabel(status: deliveryStatus)
+							}
 						}
 					}
 				}

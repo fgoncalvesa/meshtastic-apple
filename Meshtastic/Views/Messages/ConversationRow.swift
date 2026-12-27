@@ -14,6 +14,8 @@ struct ConversationRow<Avatar: View, Accessories: View>: View {
 	var subtitle: LocalizedStringKey?
 	var date: Date?
 	var preview: String?
+	/// Whether the preview stands in for a message rather than quoting it.
+	var isPreviewPlaceholder = false
 	var unreadCount: Int = 0
 	var unreadLabel: String = ""
 	@ViewBuilder let avatar: Avatar
@@ -45,7 +47,8 @@ struct ConversationRow<Avatar: View, Accessories: View>: View {
 					HStack(alignment: .top, spacing: 8) {
 						MessagePreviewText(preview ?? " ")
 							.font(.subheadline)
-							.foregroundStyle(isUnread ? Color.primary : Color.onSurfaceVariant)
+							.italic(isPreviewPlaceholder)
+							.foregroundStyle(isUnread && !isPreviewPlaceholder ? Color.primary : Color.onSurfaceVariant)
 							.lineLimit(2)
 						Spacer(minLength: 0)
 						if isUnread {

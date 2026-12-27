@@ -28,15 +28,22 @@ struct ReplyQuote: View {
 					.lineLimit(2)
 					.multilineTextAlignment(.leading)
 			}
-			.font(.footnote)
+			.messagePill()
+		}
+		.buttonStyle(.plain)
+		.accessibilityLabel(String(localized: "Replying to: \(displayedText)", comment: "VoiceOver: button that jumps to the quoted message being replied to. %@ is the quoted text"))
+	}
+}
+
+extension View {
+	/// The quiet outlined pill for lines that sit with the bubbles but aren't messages themselves.
+	func messagePill() -> some View {
+		font(.footnote)
 			.foregroundStyle(Color.onSurfaceVariant)
 			.padding(.horizontal, 12)
 			.padding(.vertical, 8)
 			.overlay(RoundedRectangle(cornerRadius: 15).stroke(Color(.separator)))
 			.frame(minHeight: 44)
 			.contentShape(Rectangle())
-		}
-		.buttonStyle(.plain)
-		.accessibilityLabel(String(localized: "Replying to: \(displayedText)", comment: "VoiceOver: button that jumps to the quoted message being replied to. %@ is the quoted text"))
 	}
 }

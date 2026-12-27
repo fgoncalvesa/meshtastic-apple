@@ -23,18 +23,17 @@ struct ChannelList: View {
 	@AppStorage(HiddenWords.wordsKey) private var hiddenWords = ""
 	@AppStorage(HiddenWords.excludedChannelsKey) private var hiddenWordsExcludedChannels = ""
 
-	/// The text under the channel's name, or a stand-in when the word list hides the message.
-	private func previewText(for message: MessageEntity?, channel: ChannelEntity) -> String {
-		guard !hiddenWords.isEmpty, let message else { return message?.messagePayload ?? " " }
+	/// Whether the word list hides this message.
+	private func isHidden(_ message: MessageEntity?, channel: ChannelEntity) -> Bool {
+		guard !hiddenWords.isEmpty, let message else { return false }
 		let localNodeNum = accessoryManager.activeDeviceNum ?? Int64(UserDefaults.preferredPeripheralNum)
-		guard message.fromUser?.num != localNodeNum, HiddenWords.hides(
+		return message.fromUser?.num != localNodeNum && HiddenWords.hides(
 			message.messagePayload,
 			channelKey: HiddenWords.channelKey(name: channel.name, index: channel.index),
 			localNodeNum: localNodeNum,
 			storedWords: hiddenWords,
 			storedExcludedChannels: hiddenWordsExcludedChannels
-		) else { return message.messagePayload ?? " " }
-		return String(localized: "Message hidden by your word list")
+		)
 	}
 
 	/// Turns the word list off or back on for one channel.
@@ -78,6 +77,7 @@ struct ChannelList: View {
 		NavigationLink(value: channel) {
 			let mostRecent = channel.mostRecentPrivateMessage
 			let hasMessages = mostRecent != nil
+			let isHidden = isHidden(mostRecent, channel: channel)
 			// `channel.unreadMessages` runs a FetchRequest; fetch once and reuse for both the
 			// indicator and its VoiceOver label instead of hitting Core Data twice per row.
 			let unreadCount = channel.unreadMessages
@@ -87,7 +87,10 @@ struct ChannelList: View {
 				title: channel.conversationTitle,
 				subtitle: isArchived ? "Archived, no longer on the radio" : nil,
 				date: hasMessages ? lastMessageTime : nil,
-				preview: hasMessages ? previewText(for: mostRecent, channel: channel) : nil,
+				preview: isHidden
+					? String(localized: "Message hidden by your word list")
+					: hasMessages ? mostRecent?.messagePayload ?? " " : nil,
+				isPreviewPlaceholder: isHidden,
 				unreadCount: hasMessages ? unreadCount : 0,
 				unreadLabel: String(localized: "\(unreadCount) unread", comment: "VoiceOver: number of unread messages in a channel")
 			) {

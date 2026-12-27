@@ -24,13 +24,17 @@ struct HiddenWordsEditor: View {
 						.autocorrectionDisabled()
 						.textInputAutocapitalization(.never)
 						.onSubmit(add)
-					Button("Add", systemImage: "plus", action: add)
+					AddRowButton(action: add)
 						.disabled(trimmedNewWord.isEmpty)
 				} footer: {
 					Text("Channel messages from other people that contain one of these words are collapsed and don't notify you. Tap a collapsed message to read it. Direct messages and messages that mention you always show.")
+						.foregroundStyle(Color.onSurfaceVariant)
 				}
-				if !words.isEmpty {
-					Section {
+				Section {
+					if words.isEmpty {
+						Text("No words are hidden yet.")
+							.foregroundStyle(Color.onSurfaceVariant)
+					} else {
 						ForEach(words, id: \.self) { word in
 							Text(word)
 						}

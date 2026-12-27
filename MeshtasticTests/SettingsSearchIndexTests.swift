@@ -64,7 +64,7 @@ struct SettingsSearchIndexTests {
 		// annotations - there is no control to label, because the setting is not
 		// surfaced. Each should leave this list when the app grows a control for it,
 		// which is exactly the prompt this list is meant to give.
-		"buzzer_mode": "no control - not yet offered by this client",
+		"buzzer_mode": "has a control, but no label upstream to index",
 		"ipv6_enabled": "no control - not yet offered by this client",
 		"use_long_node_name": "no control - not yet offered by this client",
 		"enable_message_bubbles": "no control - not yet offered by this client",

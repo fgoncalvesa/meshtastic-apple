@@ -865,6 +865,7 @@ extension MeshPackets {
 					newDeviceConfig.role = Int32(config.role.rawValue)
 					newDeviceConfig.buttonGpio = Int32(truncatingIfNeeded: config.buttonGpio)
 					newDeviceConfig.buzzerGpio =  Int32(truncatingIfNeeded: config.buzzerGpio)
+					newDeviceConfig.buzzerMode = Int32(config.buzzerMode.rawValue)
 					newDeviceConfig.rebroadcastMode = Int32(config.rebroadcastMode.rawValue)
 					newDeviceConfig.nodeInfoBroadcastSecs = Int32(truncating: config.nodeInfoBroadcastSecs as NSNumber)
 					newDeviceConfig.doubleTapAsButtonPress = config.doubleTapAsButtonPress
@@ -877,6 +878,7 @@ extension MeshPackets {
 					fetchedNode[0].deviceConfig?.role = Int32(config.role.rawValue)
 					fetchedNode[0].deviceConfig?.buttonGpio = Int32(truncatingIfNeeded: config.buttonGpio)
 					fetchedNode[0].deviceConfig?.buzzerGpio = Int32(truncatingIfNeeded: config.buzzerGpio)
+					fetchedNode[0].deviceConfig?.buzzerMode = Int32(config.buzzerMode.rawValue)
 					fetchedNode[0].deviceConfig?.rebroadcastMode = Int32(config.rebroadcastMode.rawValue)
 					fetchedNode[0].deviceConfig?.nodeInfoBroadcastSecs = Int32(truncating: config.nodeInfoBroadcastSecs as NSNumber)
 					fetchedNode[0].deviceConfig?.doubleTapAsButtonPress = config.doubleTapAsButtonPress

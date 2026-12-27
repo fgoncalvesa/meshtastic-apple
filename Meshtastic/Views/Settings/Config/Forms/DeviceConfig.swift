@@ -16,6 +16,7 @@ extension Config.DeviceConfig: ConfigFormMessage {
 		role = Role(rawValue: Int(entity.role)) ?? .client
 		buttonGpio = UInt32(truncatingIfNeeded: entity.buttonGpio)
 		buzzerGpio = UInt32(truncatingIfNeeded: entity.buzzerGpio)
+		buzzerMode = entity.buzzerMode.flatMap { BuzzerMode(rawValue: Int($0)) } ?? .allEnabled
 		rebroadcastMode = RebroadcastMode(rawValue: Int(entity.rebroadcastMode)) ?? .all
 		nodeInfoBroadcastSecs = UInt32(truncatingIfNeeded: entity.nodeInfoBroadcastSecs)
 		doubleTapAsButtonPress = entity.doubleTapAsButtonPress
@@ -47,7 +48,9 @@ struct DeviceConfig: View {
 				// Labelled upstream as the negative it is, so no inversion.
 				.init(F.disableTripleClick, symbol: "mappin"),
 				// Labelled "LED Heartbeat" upstream, so the toggle shows the positive sense.
-				.init(F.ledHeartbeatDisabled, symbol: "waveform.path.ecg", inverted: true)
+				.init(F.ledHeartbeatDisabled, symbol: "waveform.path.ecg", inverted: true),
+				// Upstream has no labels for this one yet, so its control brings its own.
+				.init(F.buzzerMode, control: .custom { config in AnyView(BuzzerModePicker(mode: config.buzzerMode)) })
 			]),
 			.init(title: String(localized: "Debug", comment: "Settings section"), fields: [
 				.init(F.tzdef, symbol: "clock.badge.exclamationmark", byteCap: 63)
@@ -56,8 +59,6 @@ struct DeviceConfig: View {
 				.init(F.buttonGpio, control: .gpioPin),
 				.init(F.buzzerGpio, control: .gpioPin)
 			])
-		], omitted: [
-			.init(F.buzzerMode, "not yet offered by this client; unlabelled upstream")
 		])
 	}
 
@@ -88,6 +89,54 @@ struct DeviceConfig: View {
 					DeviceResetSection(node: node, isResetting: $isResetting, dismiss: goBack)
 				})
 			.navigationTitle("Device Config")
+		}
+	}
+}
+
+/// Labels and explanations from the comments on `BuzzerMode` in the protobuf.
+private struct BuzzerModePicker: View {
+	@Binding var mode: Config.DeviceConfig.BuzzerMode
+
+	/// A mode newer firmware added stays in the list while the radio is using it.
+	private var options: [Config.DeviceConfig.BuzzerMode] {
+		let known = Config.DeviceConfig.BuzzerMode.allCases
+		return known.contains(mode) ? known : known + [mode]
+	}
+
+	var body: some View {
+		VStack(alignment: .leading) {
+			Picker(selection: $mode) {
+				ForEach(options, id: \.self) { Text($0.title).tag($0) }
+			} label: {
+				Label("Buzzer Mode", systemImage: "speaker.wave.2")
+			}
+			if let explanation = mode.explanation {
+				Text(explanation).foregroundColor(Color.onSurfaceVariant).font(.callout)
+			}
+		}
+	}
+}
+
+extension Config.DeviceConfig.BuzzerMode {
+	var title: String {
+		switch self {
+		case .allEnabled: return String(localized: "All Enabled", comment: "Buzzer mode")
+		case .disabled: return String(localized: "Disabled", comment: "Buzzer mode")
+		case .notificationsOnly: return String(localized: "Notifications Only", comment: "Buzzer mode")
+		case .systemOnly: return String(localized: "System Only", comment: "Buzzer mode")
+		case .directMsgOnly: return String(localized: "Direct Messages Only", comment: "Buzzer mode")
+		case .UNRECOGNIZED(let value): return String(localized: "Unknown (\(value))", comment: "Enum value this build does not know")
+		}
+	}
+
+	var explanation: String? {
+		switch self {
+		case .allEnabled: return String(localized: "Sounds for everything, including button presses and alerts.", comment: "Buzzer mode")
+		case .disabled: return String(localized: "No sounds.", comment: "Buzzer mode")
+		case .notificationsOnly: return String(localized: "Sounds for notifications and alerts, but not button presses.", comment: "Buzzer mode")
+		case .systemOnly: return String(localized: "Sounds for button presses, startup and shutdown, but not alerts.", comment: "Buzzer mode")
+		case .directMsgOnly: return String(localized: "Sounds for direct messages and alerts, but not button presses.", comment: "Buzzer mode")
+		case .UNRECOGNIZED: return nil
 		}
 	}
 }

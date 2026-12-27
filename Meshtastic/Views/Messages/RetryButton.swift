@@ -2,7 +2,7 @@ import SwiftUI
 import OSLog
 
 /// The delivery status under a sent message. A message that didn't arrive also gets a visible
-/// Try Again, and tapping its status explains what happened.
+/// Try Again. Tapping the status, or the message itself, opens its details.
 struct MessageDeliveryFooter: View {
 	@EnvironmentObject var accessoryManager: AccessoryManager
 
@@ -10,7 +10,8 @@ struct MessageDeliveryFooter: View {
 	let destination: MessageDestination
 	let status: MessageDeliveryStatus
 	var onMessageSent: (() -> Void)?
-	@State private var isShowingDetails = false
+	/// Also set by a tap on the message.
+	@Binding var isShowingDetails: Bool
 	@State private var isShowingRetryFailure = false
 	@State private var retryFailure = ""
 
@@ -20,6 +21,19 @@ struct MessageDeliveryFooter: View {
 	}
 
 	var body: some View {
+		statusRow
+			.hostedSheet(isPresented: $isShowingDetails) {
+				MessageDetailsView(message: message, status: status, onRetry: canRetry ? retryMessage : nil)
+					.environmentObject(accessoryManager)
+			}
+			.hostedAlert("Message Not Sent", isPresented: $isShowingRetryFailure) {
+				Button("OK", role: .cancel) {}
+			} message: {
+				Text(retryFailure)
+			}
+	}
+
+	@ViewBuilder private var statusRow: some View {
 		if status.canRetry {
 			WrappingHStack(spacing: 12, lineSpacing: 0) {
 				Button {
@@ -29,7 +43,7 @@ struct MessageDeliveryFooter: View {
 						.frame(minHeight: 44)
 						.contentShape(Rectangle())
 				}
-				.accessibilityHint(status.detail)
+				.accessibilityHint(String(localized: "Shows why, and what happened", comment: "VoiceOver hint: opens the details of a message that wasn't delivered"))
 				if canRetry {
 					Button(action: retryMessage) {
 						Text("Try Again")
@@ -41,21 +55,9 @@ struct MessageDeliveryFooter: View {
 				}
 			}
 			.buttonStyle(.plain)
-			.hostedAlert(status.text, isPresented: $isShowingDetails) {
-				if canRetry {
-					Button("Try Again", action: retryMessage)
-				}
-				Button("Cancel", role: .cancel) {}
-			} message: {
-				Text(status.detail)
-			}
-			.hostedAlert("Message Not Sent", isPresented: $isShowingRetryFailure) {
-				Button("OK", role: .cancel) {}
-			} message: {
-				Text(retryFailure)
-			}
 		} else {
 			MessageDeliveryStatusLabel(status: status)
+				.onTapGesture { isShowingDetails = true }
 		}
 	}
 
@@ -89,8 +91,8 @@ struct MessageDeliveryFooter: View {
 
 	private func showRetryFailure(_ text: String) {
 		retryFailure = text
-		// The details alert may still be closing, and a second alert can't open until it has.
-		DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) { isShowingRetryFailure = true }
+		// The details sheet may still be closing, and an alert can't open until it has.
+		DispatchQueue.main.asyncAfter(deadline: .now() + 0.7) { isShowingRetryFailure = true }
 	}
 }
 
@@ -102,5 +104,17 @@ enum MessageSendFailure {
 
 	static func text(isConnected: Bool) -> String {
 		isConnected ? String(localized: "The message couldn't be handed to your radio. Try again.") : notConnected
+	}
+}
+
+extension View {
+	/// Opens a sent message's details when it is tapped. Links in the message still open.
+	@ViewBuilder func opensMessageDetails(_ enabled: Bool, isPresented: Binding<Bool>) -> some View {
+		if enabled {
+			onTapGesture { isPresented.wrappedValue = true }
+				.accessibilityAction(named: Text("Message Details")) { isPresented.wrappedValue = true }
+		} else {
+			self
+		}
 	}
 }

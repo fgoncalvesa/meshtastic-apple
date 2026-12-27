@@ -9,6 +9,8 @@ nav_order: 0
 Recent user-facing changes from roughly the last 12 months. Newest at the top.
 
 <!-- INDEX_WHATS_NEW_START -->
+**Dec 2026** — [Messages](messages.md#message-status) — Tap a message you sent to see what happened to it and why it failed, and copy the details.
+
 **Dec 2026** — [Nodes](nodes.md#node-detail-view) — Node details start with the node's status and the actions used most, and list only the logs that have data. Rows in the node list say **Direct** or how many hops away a node is.
 
 **Dec 2026** — [Connecting](bluetooth.md) — The Connect screen says when it is searching, how the radio is connected, and offers **Cancel** while connecting.

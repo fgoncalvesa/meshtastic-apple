@@ -137,6 +137,8 @@ Search covers the text of channel broadcasts and direct messages, matching exact
 
 A message that can be sent again shows **Try Again** beside its status. If no radio is connected, the app says so. When a new message can't be sent, its text stays in the message box.
 
+Tap a message you sent, or its status, to open **Message Details**. It says why the message failed as far as the app can tell, lists what happened to it step by step, and shows the error code and your radio's settings. **Copy Details** copies all of that without the text of the message.
+
 ![Message status reference](../assets/screenshots/ackErrors.png)
 
 The message status row combines a short label, SF Symbol icon, and color. Color reinforces the text; it is not the only signal.

@@ -26,6 +26,7 @@ struct ChannelMessageRow: View {
 	@AppStorage(HiddenWords.wordsKey) private var hiddenWords = ""
 	@AppStorage(HiddenWords.excludedChannelsKey) private var hiddenWordsExcludedChannels = ""
 	@State private var isRevealed = false
+	@State private var isShowingDetails = false
 
 	/// Whether the message is collapsed for containing a hidden word. A message a search or a
 	/// reply jumped to opens on its own.
@@ -163,6 +164,7 @@ struct ChannelMessageRow: View {
 				VStack(alignment: isCurrentUser ? .trailing : .leading, spacing: 4) {
 					let deliveryStatus = isCurrentUser ? message.deliveryStatus(isDirectMessage: false) : nil
 					let isDetectionSensorMessage = message.isDetectionSensorMessage(destination: .channel(channel))
+					let showsDelivery = deliveryStatus.map { !isDetectionSensorMessage || $0.canRetry } ?? false
 					
 					// Sender Name Header
 					if !isCurrentUser && message.fromUser != nil {
@@ -196,17 +198,19 @@ struct ChannelMessageRow: View {
 							}
 							.accessibilityElement(children: .combine)
 							.accessibilityLabel(messageAccessibilityLabel)
+							.opensMessageDetails(showsDelivery, isPresented: $isShowingDetails)
 						}
 					
 						TapbackResponses(tapbacks: tapbacks)
 					
 						// ACK Status / Error
-						if let deliveryStatus, !isDetectionSensorMessage || deliveryStatus.canRetry {
+						if let deliveryStatus, showsDelivery {
 							MessageDeliveryFooter(
 								message: message,
 								destination: .channel(channel),
 								status: deliveryStatus,
-								onMessageSent: onMessageRetried
+								onMessageSent: onMessageRetried,
+								isShowingDetails: $isShowingDetails
 							)
 						}
 					}

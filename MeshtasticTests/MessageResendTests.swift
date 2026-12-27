@@ -71,6 +71,27 @@ struct MessageResendTests {
 		#expect(message.deliveryStatus(isDirectMessage: true).canRetry, "retryable again straight away")
 	}
 
+	@Test func aFirstSendThatNeverLeavesCanBeRetriedRightAway() {
+		let message = failedMessage(sentAgo: 1, ackError: 0)
+		#expect(message.deliveryStatus(isDirectMessage: true).text == MessageDeliveryStatus.sending.text)
+
+		message.markSendFailed()
+
+		#expect(message.deliveryStatus(isDirectMessage: true).canRetry)
+		#expect(message.canRetry)
+	}
+
+	@Test func aFailedFirstSendKeepsAnAcknowledgementOrError() {
+		let acknowledged = failedMessage(sentAgo: 1, ackError: 0)
+		acknowledged.receivedACK = true
+		acknowledged.markSendFailed()
+		#expect(acknowledged.ackError == 0)
+
+		let rejected = failedMessage(sentAgo: 1, ackError: Int32(RoutingError.tooLarge.rawValue))
+		rejected.markSendFailed()
+		#expect(rejected.ackError == Int32(RoutingError.tooLarge.rawValue))
+	}
+
 	@Test func anAcknowledgementDuringTheTransmitWins() {
 		// The ack says the message got through, whatever the transport reported afterwards.
 		let message = failedMessage()

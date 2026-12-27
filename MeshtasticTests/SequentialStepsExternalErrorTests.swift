@@ -141,4 +141,30 @@ struct SequentialStepsExternalErrorTests {
 
 		#expect(await accepted.entries == ["true"])
 	}
+
+	/// A retry used to wait before every step, about 20 seconds over a whole connect.
+	@Test func aRetryWaitsOnceNotBeforeEveryStep() async throws {
+		let log = StepLog()
+		let stepper = SequentialSteps(maxRetries: 2, retryDelay: .milliseconds(500)) {
+			Step { attempt in
+				await log.add("\(attempt):connect")
+				if attempt == 0 { throw LinkLost() }
+			}
+			Step { _ in }
+			Step { _ in }
+			Step { _ in }
+			Step { _ in }
+			Step { _ in }
+			Step { _ in }
+			Step { _ in }
+		}
+
+		let elapsed = try await ContinuousClock().measure {
+			try await stepper.run()
+		}
+
+		#expect(await log.entries == ["0:connect", "1:connect"])
+		#expect(elapsed >= .milliseconds(500))
+		#expect(elapsed < .seconds(3))
+	}
 }

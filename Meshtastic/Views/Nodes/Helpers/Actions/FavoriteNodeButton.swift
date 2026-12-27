@@ -74,7 +74,7 @@ struct FavoriteNodeButton: View {
 				Logger.data.debug("Favorited a node")
 			}
 		} catch {
-
+			Logger.mesh.error("Unable to change the favorite on the radio: \(error.localizedDescription, privacy: .public)")
 		}
 	}
 }

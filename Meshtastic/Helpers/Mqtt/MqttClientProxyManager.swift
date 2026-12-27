@@ -109,11 +109,16 @@ class MqttClientProxyManager {
 			delegate?.onMqttDisconnected()
 			return
 		}
+		guard let portNumber = UInt16(exactly: port), portNumber > 0 else {
+			Logger.mqtt.error("📲 [MQTT] Invalid port \(port, privacy: .public) in the server address")
+			delegate?.onMqttError(message: String(localized: "The MQTT server port must be between 1 and 65535.", comment: "MQTT error for a port number that doesn't exist"))
+			return
+		}
 		// UUID suffix prevents SESSION_TAKEN_OVER when multiple clients share the same node ID
 		// (mirrors Android: "MeshtasticAndroidMqttProxy-<nodeId>-<uuid>")
 		let clientId = "MeshtasticAppleMqttProxy-" + (node.user?.userId ?? String(ProcessInfo().processIdentifier)) + "-" + UUID().uuidString
 		Logger.mqtt.info("📲 [MQTT] connect clientId=\(clientId, privacy: .public)")
-		mqttClientProxy = CocoaMQTT(clientID: clientId, host: host, port: UInt16(port))
+		mqttClientProxy = CocoaMQTT(clientID: clientId, host: host, port: portNumber)
 		if let mqttClient = mqttClientProxy {
 			mqttClient.enableSSL = useSsl
 			// Do NOT accept untrusted certs: the didReceive-trust callback below now honors the

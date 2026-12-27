@@ -40,6 +40,12 @@ extension ChannelEntity {
 	@MainActor
 	var unreadMessages: Int { unreadMessages(context: PersistenceController.shared.context) }
 
+	/// What the Messages screens call this channel. A channel using the default name has an empty one.
+	var conversationTitle: String {
+		if let name, !name.isEmpty { return name }
+		return role == 1 ? String(localized: "Primary Channel") : String(localized: "Channel \(index)")
+	}
+
 	var protoBuf: Channel {
 		var channel = Channel()
 		channel.index = self.index

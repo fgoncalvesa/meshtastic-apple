@@ -138,8 +138,6 @@ private struct FilteredUserList: View {
 	}
 
 	var body: some View {
-		let localeDateFormat = DateFormatter.dateFormat(fromTemplate: "yyMMdd", options: 0, locale: Locale.current)
-		let dateFormatString = (localeDateFormat ?? "MM/dd/YY")
 		let activeDeviceNum = Int64(accessoryManager.activeDeviceNum ?? 0)
 		let containerGeneration = PersistenceController.shared.containerGeneration
 		let visibleUsers = users.filter { $0.num != activeDeviceNum }
@@ -151,15 +149,12 @@ private struct FilteredUserList: View {
 			activeDeviceNum: activeDeviceNum,
 			containerGeneration: containerGeneration
 		)
-		let currentDay = Calendar.current.dateComponents([.day], from: Date()).day ?? 0
 
 		List(visibleUsers, selection: $userSelection) { user in
 			DirectMessageUserRow(
 				user: user,
 				node: node,
 				summary: directMessageSummaries[user.num],
-				dateFormatString: dateFormatString,
-				currentDay: currentDay,
 				isPresentingDeleteUserMessagesConfirm: $isPresentingDeleteUserMessagesConfirm,
 				userToDeleteMessages: $userToDeleteMessages
 			)
@@ -242,8 +237,6 @@ private struct DirectMessageUserRow: View {
 	@Bindable var user: UserEntity
 	let node: NodeInfoEntity?
 	let summary: DirectMessageSummary?
-	let dateFormatString: String
-	let currentDay: Int
 	@Binding var isPresentingDeleteUserMessagesConfirm: Bool
 	@Binding var userToDeleteMessages: UserEntity?
 
@@ -292,7 +285,7 @@ private struct DirectMessageUserRow: View {
 							.accessibilityLabel(String(localized: "Favorite", comment: "VoiceOver label for a favorited contact"))
 					}
 					if let summary {
-						messageTimeText(summary)
+						ConversationTimeText(date: Date(timeIntervalSince1970: TimeInterval(summary.timestamp)))
 					}
 				}
 
@@ -352,29 +345,6 @@ private struct DirectMessageUserRow: View {
 					Label("Delete Messages", systemImage: "trash")
 				}
 			}
-		}
-	}
-
-	@ViewBuilder
-	private func messageTimeText(_ summary: DirectMessageSummary) -> some View {
-		let lastMessageTime = Date(timeIntervalSince1970: TimeInterval(Int64(summary.timestamp)))
-		let lastMessageDay = Calendar.current.dateComponents([.day], from: lastMessageTime).day ?? 0
-		if lastMessageDay == currentDay {
-			Text(lastMessageTime, style: .time)
-				.font(.footnote)
-				.foregroundColor(.onSurfaceVariant)
-		} else if lastMessageDay == (currentDay - 1) {
-			Text("Yesterday")
-				.font(.footnote)
-				.foregroundColor(.onSurfaceVariant)
-		} else if lastMessageDay < (currentDay - 1) && lastMessageDay > (currentDay - 5) {
-			Text(lastMessageTime.formattedDate(format: dateFormatString))
-				.font(.footnote)
-				.foregroundColor(.onSurfaceVariant)
-		} else if lastMessageDay < (currentDay - 1800) {
-			Text(lastMessageTime.formattedDate(format: dateFormatString))
-				.font(.footnote)
-				.foregroundColor(.onSurfaceVariant)
 		}
 	}
 }

@@ -433,9 +433,7 @@ extension AccessoryManager {
 					newMessage.read = true
 
 					let dataType = PortNum.textMessageApp
-					var messageQuotesReplaced = message.replacingOccurrences(of: "’", with: "'")
-					messageQuotesReplaced = message.replacingOccurrences(of: "”", with: "\"")
-					let payloadData: Data = messageQuotesReplaced.data(using: String.Encoding.utf8)!
+					let payloadData = Data(message.replacingSmartQuotes.utf8)
 
 					var dataMessage = DataMessage()
 					dataMessage.payload = payloadData
@@ -607,11 +605,7 @@ extension AccessoryManager {
 			throw error
 		}
 
-		var messageQuotesReplaced = payload.replacingOccurrences(of: "’", with: "'")
-		messageQuotesReplaced = messageQuotesReplaced.replacingOccurrences(of: "”", with: "\"")
-		guard let payloadData = messageQuotesReplaced.data(using: .utf8) else {
-			throw AccessoryError.ioFailed("Could not encode the message payload")
-		}
+		let payloadData = Data(payload.replacingSmartQuotes.utf8)
 
 		var dataMessage = DataMessage()
 		dataMessage.payload = payloadData

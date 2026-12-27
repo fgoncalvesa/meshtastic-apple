@@ -125,6 +125,17 @@ struct ChannelMessageList: View {
 		}
 	}
 
+	/// Forgets a message about to be deleted, so nothing here reads it afterwards.
+	private func removeFromList(_ message: MessageEntity) {
+		let id = message.messageId
+		let beforeFirst = messages.first.flatMap { previousByID[$0.messageId] }
+		messages.removeAll { $0.messageId == id }
+		previousByID = buildPreviousByID(for: messages, previousMessage: beforeFirst)
+		repliesByID[id] = nil
+		tapbacksByReplyID[id] = nil
+		if replyMessageId == id { replyMessageId = 0 }
+	}
+
 	private func fetchMessages(limit: Int) throws -> [MessageEntity] {
 		let channelIndex = channel.index
 		var descriptor = FetchDescriptor<MessageEntity>(
@@ -276,6 +287,7 @@ struct ChannelMessageList: View {
 									  #endif
 								  }
 							  },
+							  onDelete: removeFromList,
 							  onMessageRetried: {
 								  loadMessages(markReadAfterLoad: routerIsShowingThisChannel())
 							  }
@@ -401,13 +413,13 @@ struct ChannelMessageList: View {
 						Image(systemName: "archivebox")
 							.accessibilityHidden(true)
 						VStack(alignment: .leading, spacing: 0) {
-							Text(String(channel.name ?? "Unknown")).font(.headline)
+							Text(channel.conversationTitle).font(.headline)
 							Text("Archived").font(.caption).foregroundColor(.onSurfaceVariant)
 						}
 						.accessibilityElement(children: .combine)
 					} else {
 						CircleText(text: String(channel.index), color: .accentFill, circleSize: 44).fixedSize()
-						Text(String(channel.name ?? "Unknown")).font(.headline)
+						Text(channel.conversationTitle).font(.headline)
 					}
 				}
 			}

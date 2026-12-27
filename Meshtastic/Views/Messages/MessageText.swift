@@ -15,6 +15,9 @@ struct MessageText: View {
 	let isCurrentUser: Bool
 	let onReply: () -> Void
 	let onTapback: () -> Void
+	/// Takes the message out of the list showing it. Called just before it is deleted, since reading
+	/// a deleted message crashes.
+	var onDelete: () -> Void = {}
 	// State for handling channel URL sheet
 	@State private var saveChannelLink: SaveChannelLinkData?
 	@State private var pendingContact: PendingContact?
@@ -255,11 +258,15 @@ struct MessageText: View {
 	}
 
 	private func deleteMessage() {
+		let messageId = message.messageId
+		onDelete()
 		context.delete(message)
 		do {
 			try context.save()
+			// Other open conversations and the unread counts reload on this.
+			NotificationCenter.default.post(name: .meshMessagesDidChange, object: nil)
 		} catch {
-			Logger.data.error("Failed to delete message \(message.messageId, privacy: .public): \(error.localizedDescription, privacy: .public)")
+			Logger.data.error("Failed to delete message \(messageId, privacy: .public): \(error.localizedDescription, privacy: .public)")
 		}
 	}
 

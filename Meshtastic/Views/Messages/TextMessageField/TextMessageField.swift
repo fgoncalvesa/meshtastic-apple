@@ -290,6 +290,8 @@ private struct FormattingComposeArea: View {
 	let onRequestPosition: () -> Void
 
 	@State private var textSelection: TextSelection?
+	/// One line of text, so the empty box doesn't clip its placeholder at large text sizes.
+	@ScaledMetric(relativeTo: .body) private var minimumHeight: CGFloat = 36
 	@State private var showToolbar = false
 	@State private var showLinkSheet = false
 	@State private var mentionQuery: String? = nil
@@ -323,7 +325,7 @@ private struct FormattingComposeArea: View {
 				TextEditor(text: $typingMessage, selection: $textSelection)
 					// The conversation disables autocorrect for its search field, and this box inherits that.
 					.autocorrectionDisabled(false)
-					.frame(minHeight: 36, maxHeight: 200)
+					.frame(minHeight: max(36, minimumHeight), maxHeight: 200)
 					.padding(.horizontal, 16)
 					.padding(.vertical, 4)
 					.scrollContentBackground(.hidden)

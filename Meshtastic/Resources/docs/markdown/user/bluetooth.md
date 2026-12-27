@@ -30,7 +30,7 @@ A code with an address the app can't read opens the Connect screen without conne
 
 ## Disconnecting a Radio
 
-Swipe left on a connected radio in the Connect view and tap **Disconnect**. The radio continues operating on the mesh — it just stops syncing with the app.
+Tap **Disconnect** under the radio in the Connect view, or swipe left on it. While the app is still connecting, the button says **Cancel** and stops the attempt. The radio continues operating on the mesh — it just stops syncing with the app.
 
 ## Powering Off a Radio
 
@@ -99,6 +99,7 @@ The app displays the Bluetooth signal strength of nearby devices during scanning
 ## Troubleshooting
 
 **Radio not appearing in the list**
+- While the app is looking, the list says **Searching for radios…**. Turn the radio on, keep it close, and tap it when it appears.
 - Ensure Bluetooth is enabled in iOS Settings → Bluetooth. If Bluetooth is off, the Connect tab's Available Radios section shows a "Bluetooth is off" row — tap it to jump straight to Settings.
 
   ![Bluetooth is off row](../assets/screenshots/bluetoothOff.png)

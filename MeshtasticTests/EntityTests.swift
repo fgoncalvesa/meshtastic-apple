@@ -973,8 +973,8 @@ struct MessageEntityComputedTests {
 		#expect(msg.displayTimestamp(aboveMessage: nil))
 	}
 
-	/// 1700000000 is 22:13:20 UTC.
-	@Test(arguments: [(10 * 60, false), (15 * 60, false), (16 * 60, true), (2 * 3600, true)])
+	/// 10, 15, 16 and 60 minutes after 1700000000, which is 22:13:20 UTC.
+	@Test(arguments: [(600, false), (900, false), (960, true), (3600, true)] as [(Int, Bool)])
 	@MainActor func displayTimestamp_followsTheGap(seconds: Int, expected: Bool) throws {
 		let context = try makeTestContainer().mainContext
 		var calendar = Calendar(identifier: .gregorian)

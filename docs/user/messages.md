@@ -72,7 +72,7 @@ When you open or scan a Meshtastic channel link, review the listed channels and 
 
 ## Direct Messages
 
-### Contacts
+### Direct Messages List
 
 | Element | Meaning |
 |---------|---------|
@@ -107,7 +107,7 @@ A green shield (🛡️) on a broadcast message bubble means the message is **si
 
 ### Tapback Reactions
 
-Long press any message and tap **Tapback** to send an emoji reaction.
+Long press any message and tap **React** to send an emoji reaction.
 
 When someone reacts to a message, you get a notification such as **Alice reacted 👍 to "See you soon"** — unless the sender (for a direct message) or the channel is muted. Reactions notify **without** adding to the conversation's unread badge. If your radio hasn't seen the message that was reacted to, the reaction is saved but no notification is shown (there'd be nothing to display it against).
 
@@ -134,6 +134,8 @@ Search covers the text of channel broadcasts and direct messages, matching exact
 ---
 
 ## Message Status
+
+A message that can be sent again shows **Try Again** beside its status. If no radio is connected, the app says so. When a new message can't be sent, its text stays in the message box.
 
 ![Message status reference](../assets/screenshots/ackErrors.png)
 
@@ -227,7 +229,7 @@ The formatting toolbar is only available on iOS 18 and later. Users on iOS 17.x 
 On Mac Catalyst, pressing **Enter** sends the message. Press **Shift+Enter** to insert a line break. The character palette button remains available alongside the formatting buttons.
 
 > **Tip — Message Limit**
-> Messages are limited to 200 bytes. Markdown delimiters count toward this limit (e.g., `**bold**` uses 4 extra bytes for the `**` pairs). The byte counter in the toolbar shows remaining space.
+> Messages are limited to 200 bytes. Markdown delimiters count toward this limit (e.g., `**bold**` uses 4 extra bytes for the `**` pairs). The toolbar shows the space left once a message is nearly full.
 
 ---
 

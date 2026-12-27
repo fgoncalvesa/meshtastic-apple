@@ -9,6 +9,12 @@ nav_order: 0
 Recent user-facing changes from roughly the last 12 months. Newest at the top.
 
 <!-- INDEX_WHATS_NEW_START -->
+**Dec 2026** — [Nodes](nodes.md#node-detail-view) — Node details start with the node's status and the actions used most, and list only the logs that have data. Rows in the node list say **Direct** or how many hops away a node is.
+
+**Dec 2026** — [Connecting](bluetooth.md) — The Connect screen says when it is searching, how the radio is connected, and offers **Cancel** while connecting.
+
+**Dec 2026** — [Messages](messages.md#message-status) — Failed messages show **Try Again**, and the app says why a message couldn't be sent and keeps its text.
+
 **Dec 2026** — [Messages](messages.md#hidden-words) — Hidden Words: channel messages containing words you choose are collapsed and don't notify you.
 
 **Dec 2026** — [Settings](settings.md#notifications) — Favorite nodes alert once when their battery gets low, at a level you choose in the iOS Settings app.

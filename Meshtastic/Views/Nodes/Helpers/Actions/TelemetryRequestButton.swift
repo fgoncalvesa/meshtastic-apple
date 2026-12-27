@@ -23,6 +23,7 @@ struct TelemetryRequestButton: View {
 		case labeled(title: LocalizedStringKey, cooldownTitle: LocalizedStringKey)
 	}
 
+	@Environment(\.dynamicTypeSize) private var dynamicTypeSize
 	@EnvironmentObject var accessoryManager: AccessoryManager
 	@StateObject private var rateLimitStorage = RateLimitStorage.shared
 
@@ -75,7 +76,7 @@ struct TelemetryRequestButton: View {
 					Label {
 						Text("\(Text(cooldownTitle)) \(secondsRemaining)s")
 							.foregroundStyle(.secondary)
-							.lineLimit(1)
+							.lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 1)
 					} icon: {
 						Image("progress.ring.dashed", variableValue: completion)
 							.foregroundStyle(.secondary)
@@ -85,7 +86,7 @@ struct TelemetryRequestButton: View {
 					Button(action: request) {
 						Label {
 							Text(title)
-								.lineLimit(1)
+								.lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 1)
 						} icon: {
 							Image(systemName: "arrow.clockwise")
 								.symbolRenderingMode(.hierarchical)

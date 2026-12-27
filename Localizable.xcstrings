@@ -8368,6 +8368,15 @@
         }
       }
     },
+    "Connected over Bluetooth" : {
+
+    },
+    "Connected over USB" : {
+
+    },
+    "Connected over Wi-Fi" : {
+
+    },
     "Connecting (attempt %lld of %lld)…" : {
       "comment" : "Firmware update status while looking for the radio again; the attempt number, then the number of attempts",
       "localizations" : {
@@ -15215,6 +15224,9 @@
         }
       }
     },
+    "Last heard %@" : {
+
+    },
     "Latest Bootloader Version" : {
       "comment" : "Firmware screen: label above the newest Meshtastic nRF52 Bootloader release",
       "localizations" : {
@@ -22012,6 +22024,9 @@
           }
         }
       }
+    },
+    "Request Telemetry" : {
+
     },
     "Reset and Keep Favorites" : {
 
@@ -32775,6 +32790,9 @@
           }
         }
       }
+    },
+    "USB" : {
+      "comment" : "How a radio is connected: by cable"
     },
     "Use your phone GPS to send locations to your node instead of using a hardware GPS on your node." : {
       "localizations" : {
@@ -121803,13 +121821,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%d Hop"
+                  "value" : "%d hop"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%d Hops"
+                  "value" : "%d hops"
                 }
               }
             }

@@ -857,6 +857,7 @@ struct Settings: View {
 				}
 				}
 			}
+			.labelStyle(.largeText)
 			.searchable(
 				text: $searchText,
 				placement: .navigationBarDrawer(displayMode: .always),

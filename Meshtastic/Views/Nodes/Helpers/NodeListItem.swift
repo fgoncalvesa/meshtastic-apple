@@ -313,7 +313,7 @@ struct NodeListItem: View {
 		// bulk deletes leave zombies that `isDeleted` doesn't flag) can't fault. Only the first
 		// appearance reads the live node, and only while it's still valid.
 		if rowSummary != nil || (node.modelContext != nil && !node.isDeleted) {
-			let summary = rowSummary ?? NodeListRowSummary(node: node)
+			let summary = rowSummary ?? NodeListRowSummary(node: node, includeLogAvailability: false)
 			rowContent(summary)
 				.onAppear {
 					if rowSummary == nil {
@@ -378,11 +378,11 @@ struct NodeListItem: View {
 			// last-heard or heard-on-current-LoRa change, or the row reappearing, and must refresh
 			// all snapshotted fields.
 			if refreshGate.shouldRefresh() {
-				rowSummary = NodeListRowSummary(node: node)
+				rowSummary = NodeListRowSummary(node: node, includeLogAvailability: false)
 			}
 			// Nothing else rebuilds the row as time passes, so hide the AQI when it expires.
 			guard await NodeListRowSummary.sleepUntilAirQualityExpires(node) else { return }
-			rowSummary = NodeListRowSummary(node: node)
+			rowSummary = NodeListRowSummary(node: node, includeLogAvailability: false)
 		}
 		.accessibilityElement(children: .ignore)
 		.accessibilityLabel(accessibilityDescription(summary, cachedLocationData: cachedLocationData))
@@ -437,6 +437,16 @@ struct NodeListItem: View {
 		}
 	}
 
+	/// "1 hop" or "2 hops".
+	static func hopsText(_ hops: Int32) -> String {
+		String.localizedStringWithFormat("%d Hops".localized, Int(hops))
+	}
+
+	/// A node heard without a relay, and how well: "Direct · Good".
+	static func directText(_ signal: LoRaSignalStrength) -> String {
+		"\("Direct".localized) · \(signal.description)"
+	}
+
 	/// How the node is reached: connected, signal or hops, distance and battery.
 	private func linkFacts(
 		_ summary: NodeListRowSummary,
@@ -447,17 +457,14 @@ struct NodeListItem: View {
 				NodeRowFact(systemName: "antenna.radiowaves.left.and.right.circle.fill", color: .green, text: "Connected".localized)
 			}
 			if summary.hopsAway > 0 {
-				NodeRowFact(
-					systemName: "hare",
-					text: String.localizedStringWithFormat("%d Hops".localized, Int(summary.hopsAway))
-				)
+				NodeRowFact(systemName: "point.3.connected.trianglepath.dotted", text: Self.hopsText(summary.hopsAway))
 			} else if summary.snr != 0 && !summary.viaMqtt {
 				let signal = getLoRaSignalStrength(snr: summary.snr, rssi: summary.rssi, preset: modemPreset)
 				NodeRowFact(
 					systemName: signal == .none ? "antenna.radiowaves.left.and.right.slash" : "antenna.radiowaves.left.and.right",
 					color: signal.color,
 					variableValue: signal == .none ? nil : Double(signal.rawValue) / Double(LoRaSignalStrength.good.rawValue),
-					text: signal.description
+					text: Self.directText(signal)
 				)
 			}
 			if summary.viaMqtt && connectedNode != summary.num {
@@ -484,7 +491,7 @@ struct NodeListItem: View {
 		}
 	}
 
-	/// What the node is: role, channel, special behavior, and which logs it has.
+	/// What the node is: role, channel and special behavior.
 	private func nodeFacts(_ summary: NodeListRowSummary) -> some View {
 		WrappingHStack {
 			NodeRowFact(systemName: summary.role?.systemName ?? "figure", text: summary.role?.name ?? "Unknown".localized)
@@ -497,26 +504,7 @@ struct NodeListItem: View {
 			if summary.isStoreForwardRouter {
 				NodeRowFact(systemName: "envelope.arrow.triangle.branch", text: "Store & Forward".localized)
 			}
-			let logSymbols = Self.logSymbols(summary)
-			if !logSymbols.isEmpty {
-				HStack(spacing: 8) {
-					ForEach(logSymbols, id: \.self) { NodeRowSymbol(systemName: $0) }
-				}
-				.font(.footnote)
-				.foregroundStyle(Color.secondary)
-			}
 		}
-	}
-
-	/// One glyph per kind of log. Device metrics alone don't count as having logs.
-	static func logSymbols(_ summary: NodeListRowSummary) -> [String] {
-		var symbols: [String] = []
-		if summary.hasPosition { symbols.append("mappin.and.ellipse") }
-		if summary.hasEnvironmentMetrics { symbols.append("cloud.sun.rain") }
-		if summary.hasDetectionSensorMetrics { symbols.append("sensor") }
-		if summary.hasTraceRoutes { symbols.append("signpost.right.and.left") }
-		if !symbols.isEmpty && summary.hasDeviceMetrics { symbols.insert("flipphone", at: 0) }
-		return symbols
 	}
 }
 

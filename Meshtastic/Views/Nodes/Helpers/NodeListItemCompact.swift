@@ -291,7 +291,10 @@ struct NodeListItemCompact: View {
 						}
 						if shouldShowHops && summary.hopsAway > 0 {
 							Divider().frame(height: 15)
-							DefaultIconCompact(systemName: "\(summary.hopsAway).square")
+							Text(NodeListItem.hopsText(summary.hopsAway))
+								.font(.callout)
+								.foregroundStyle(Color.onSurfaceVariant)
+								.lineLimit(1)
 						}
 						if shouldShowSignal && summary.hopsAway == 0 && summary.snr != 0 && !summary.viaMqtt {
 							Divider().frame(height: 15)

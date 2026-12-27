@@ -72,7 +72,7 @@ When you open or scan a Meshtastic channel link, review the listed channels and 
 
 ## Direct Messages
 
-### Contacts
+### Direct Messages List
 
 | Element | Meaning |
 |---------|---------|
@@ -107,7 +107,7 @@ A green shield (🛡️) on a broadcast message bubble means the message is **si
 
 ### Tapback Reactions
 
-Long press any message and tap **Tapback** to send an emoji reaction.
+Long press any message and tap **React** to send an emoji reaction.
 
 When someone reacts to a message, you get a notification such as **Alice reacted 👍 to "See you soon"** — unless the sender (for a direct message) or the channel is muted. Reactions notify **without** adding to the conversation's unread badge. If your radio hasn't seen the message that was reacted to, the reaction is saved but no notification is shown (there'd be nothing to display it against).
 
@@ -134,6 +134,8 @@ Search covers the text of channel broadcasts and direct messages, matching exact
 ---
 
 ## Message Status
+
+A message that can be sent again shows **Try Again** beside its status. If no radio is connected, the app says so. When a new message can't be sent, its text stays in the message box.
 
 ![Message status reference](../assets/screenshots/ackErrors.png)
 
@@ -227,7 +229,26 @@ The formatting toolbar is only available on iOS 18 and later. Users on iOS 17.x 
 On Mac Catalyst, pressing **Enter** sends the message. Press **Shift+Enter** to insert a line break. The character palette button remains available alongside the formatting buttons.
 
 > **Tip — Message Limit**
-> Messages are limited to 200 bytes. Markdown delimiters count toward this limit (e.g., `**bold**` uses 4 extra bytes for the `**` pairs). The byte counter in the toolbar shows remaining space.
+> Messages are limited to 200 bytes. Markdown delimiters count toward this limit (e.g., `**bold**` uses 4 extra bytes for the `**` pairs). The toolbar shows the space left once a message is nearly full.
+
+---
+
+## Hidden Words
+
+Busy public channels can fill up with test messages. In **Settings → App Settings → Hidden Words**, add words or phrases you don't want to see. A channel message from someone else that contains one is collapsed to a single line and doesn't notify you. Tap the line to read the message.
+
+- Whole words match, ignoring capitals and accents: "test" hides "Test!" but not "latest".
+- Direct messages, your own messages and messages that @mention you always show.
+- To see everything in one channel, long-press it in the channel list and choose **Ignore Hidden Words**.
+- Hidden messages are still received and stored, and still count as unread. CarPlay, Siri and widgets don't use the list.
+
+The list is stored on this device.
+
+## Quick Messages
+
+While the message box is active, a row of quick messages sits above it. Tap one to add its text to your message. A quick message with a paper plane sends as soon as you tap it, and leaves anything you have typed in the box.
+
+Tap the pencil at the end of the row to add, edit, reorder or delete quick messages, and to turn **Send right away** on for each one. Quick messages are stored on this device. They are separate from the radio's own Canned Messages.
 
 ---
 

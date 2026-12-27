@@ -129,15 +129,15 @@ struct RoutingErrorDetailedTests {
 	}
 
 	@Test func color_noneIsSecondary() {
-		#expect(RoutingError.none.color == Color(uiColor: .secondaryLabel))
+		#expect(RoutingError.none.color == Color.onSurfaceVariant)
 	}
 
-	@Test func color_retryableIsOrange() {
-		#expect(RoutingError.noRoute.color == Color(uiColor: .systemOrange))
+	@Test func color_retryableIsWarning() {
+		#expect(RoutingError.noRoute.color == Color.warningText)
 	}
 
-	@Test func color_tooLargeIsRed() {
-		#expect(RoutingError.tooLarge.color == Color(uiColor: .systemRed))
+	@Test func color_tooLargeIsError() {
+		#expect(RoutingError.tooLarge.color == Color.errorText)
 	}
 
 	@Test func protoEnumValue_none() {

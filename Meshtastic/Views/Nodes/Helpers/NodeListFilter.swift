@@ -22,24 +22,28 @@ struct NodeListFilter: View {
 				Section {
 					Toggle(isOn: $filters.viaLora) {
 						Label("Via LoRa", systemImage: "dot.radiowaves.left.and.right")
+						.labelStyle(.largeText)
 					}
 					.labelStyle(.titleAndIcon)
 					.toggleStyle(SwitchToggleStyle(tint: .accentColor))
 
 					Toggle(isOn: $filters.viaMqtt) {
 						Label("Via MQTT", systemImage: "dot.radiowaves.up.forward")
+						.labelStyle(.largeText)
 					}
 					.toggleStyle(SwitchToggleStyle(tint: .accentColor))
 					.listRowSeparator(.visible)
 
 					Toggle(isOn: $filters.isOnline) {
 						Label("Online", systemImage: "checkmark.circle.fill")
+						.labelStyle(.largeText)
 					}
 					.toggleStyle(SwitchToggleStyle(tint: .accentColor))
 					.listRowSeparator(.visible)
 
 					Toggle(isOn: $filters.hidesUnheardOnCurrentLora) {
 						Label("Hide Not Heard on Current LoRa", systemImage: UnheardOnCurrentLora.systemImage)
+						.labelStyle(.largeText)
 					}
 					.toggleStyle(SwitchToggleStyle(tint: .accentColor))
 					.listRowSeparator(.visible)
@@ -47,12 +51,14 @@ struct NodeListFilter: View {
 					if showsEncryptedFilter {
 						Toggle(isOn: $filters.isSigned) {
 							Label { Text("Signed") } icon: { SignedNodeIcon.image }
+							.labelStyle(.largeText)
 						}
 						.toggleStyle(SwitchToggleStyle(tint: .accentColor))
 						.listRowSeparator(.visible)
 
 						Toggle(isOn: $filters.isPkiEncrypted) {
 							Label("Encrypted", systemImage: "lock.fill")
+							.labelStyle(.largeText)
 						}
 						.toggleStyle(SwitchToggleStyle(tint: .accentColor))
 						.listRowSeparator(.visible)
@@ -60,6 +66,7 @@ struct NodeListFilter: View {
 
 					Toggle(isOn: $filters.isFavorite) {
 						Label("Favorites", systemImage: "star.fill")
+						.labelStyle(.largeText)
 					}
 					.toggleStyle(SwitchToggleStyle(tint: .accentColor))
 					.listRowSeparator(.visible)
@@ -67,12 +74,14 @@ struct NodeListFilter: View {
 					if filterTitle == "Node Filters" {
 						Toggle(isOn: $filters.isIgnored) {
 							Label("Ignored", systemImage: "minus.circle.fill")
+							.labelStyle(.largeText)
 						}
 						.toggleStyle(SwitchToggleStyle(tint: .accentColor))
 						.listRowSeparator(.visible)
 
 						Toggle(isOn: $filters.isEnvironment) {
 							Label("Environment", systemImage: "cloud.sun")
+							.labelStyle(.largeText)
 						}
 						.toggleStyle(SwitchToggleStyle(tint: .accentColor))
 						.listRowSeparator(.visible)
@@ -80,6 +89,7 @@ struct NodeListFilter: View {
 
 					Toggle(isOn: $filters.distanceFilter) {
 						Label("Distance", systemImage: "map")
+						.labelStyle(.largeText)
 					}
 					.toggleStyle(SwitchToggleStyle(tint: .accentColor))
 					.disabled(LocationsHandler.currentLocation == nil && filters.fallbackLocation == nil)
@@ -110,7 +120,7 @@ struct NodeListFilter: View {
 					}
 
 					VStack(alignment: .leading) {
-						Label("Hops Away", systemImage: "hare")
+						Label("Hops Away", systemImage: "point.3.connected.trianglepath.dotted")
 						Slider(
 							value: $filters.hopsAway,
 							in: -1...7,
@@ -145,6 +155,7 @@ struct NodeListFilter: View {
 
 					Toggle(isOn: $filters.roleFilter) {
 						Label("Roles", systemImage: "apps.iphone")
+						.labelStyle(.largeText)
 					}
 					.toggleStyle(SwitchToggleStyle(tint: .accentColor))
 
@@ -163,7 +174,10 @@ struct NodeListFilter: View {
 						}
 					}
 				}
-			}
+			}			.labelStyle(.largeText)
+			.tint(Color.accentColor)
+			.listItemTint(.fixed(Color.accentColor))
+
 			.listStyle(.insetGrouped)
 			.navigationTitle(filterTitle)
 			.navigationBarTitleDisplayMode(.inline)

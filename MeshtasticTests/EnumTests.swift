@@ -52,16 +52,16 @@ struct RoutingErrorTests {
 	}
 
 	@Test func none_colorIsSecondary() {
-		#expect(RoutingError.none.color == Color(uiColor: .secondaryLabel))
+		#expect(RoutingError.none.color == Color.onSurfaceVariant)
 	}
 
-	@Test func nonRetryable_colorIsRed() {
-		#expect(RoutingError.tooLarge.color == Color(uiColor: .systemRed))
+	@Test func nonRetryable_colorIsError() {
+		#expect(RoutingError.tooLarge.color == Color.errorText)
 	}
 
-	@Test func retryable_colorIsOrange() {
-		#expect(RoutingError.timeout.color == Color(uiColor: .systemOrange))
-		#expect(RoutingError.noRoute.color == Color(uiColor: .systemOrange))
+	@Test func retryable_colorIsWarning() {
+		#expect(RoutingError.timeout.color == Color.warningText)
+		#expect(RoutingError.noRoute.color == Color.warningText)
 	}
 
 	@Test func allCases_haveUniqueRawValues() {

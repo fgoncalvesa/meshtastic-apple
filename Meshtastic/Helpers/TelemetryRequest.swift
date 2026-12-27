@@ -22,6 +22,11 @@ enum TelemetryRequestKind: String, CaseIterable, Identifiable {
 
 	var id: String { rawValue }
 
+	/// What a node can be asked for that it has no log for yet, so it has no row of its own.
+	static func withoutLog(logged: Set<TelemetryRequestKind>, isLinuxNative: Bool) -> [TelemetryRequestKind] {
+		allCases.filter { !logged.contains($0) && ($0 != .host || isLinuxNative) }
+	}
+
 	/// The readings, for use inside a sentence: "device metrics".
 	var name: String {
 		switch self {

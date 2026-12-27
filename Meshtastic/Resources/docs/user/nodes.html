@@ -133,10 +133,10 @@ Key</strong> in place of the public key row for those nodes, and they are left o
 </table>
 <p><a href="https://meshtastic.org/blog/choosing-the-right-device-role/">Choosing the Right Device Role →</a></p>
 <h2 id="complete-node-row-examples">Complete Node Row Examples</h2>
-<p>The full node row shows the circle avatar, battery level, encryption status, last-heard time, device role, signal strength, and log indicators all at once.</p>
+<p>The full node row shows the circle avatar, battery level, encryption status, last-heard time, device role and channel. A node your radio hears without a relay says <strong>Direct</strong> with its signal, such as <strong>Direct · Good</strong>; any other node says how many hops away it is, such as <strong>2 hops</strong>.</p>
 <p>A node that has set a status message shows it under its name, after a notes icon: up to two lines in the full row, one line in the compact row. The row shows a new status as soon as it arrives from the mesh or you save one.</p>
 <p>A node with a PM2.5 sensor also shows its US EPA air quality index under the battery level, for example <strong>AQI 92</strong>, with a dot in the category color (green for Good, yellow for Moderate, and so on up to Hazardous). It's the same NowCast AQI as the AQI tile in the node's details, worked out from the last 12 hours of PM2.5 readings and refreshed at most every two minutes. It shows only once there's enough recent history for a NowCast, and it goes away when that tile would: a NowCast needs readings in two of the last three clock hours, so the AQI hides at the top of the first hour where the node's readings no longer cover that, even with the list left open. In the compact row it sits in the icon strip and follows the <strong>Log Icons</strong> setting.</p>
-<p>The signal meter shown here (and on a node's detail screen) rates link quality from SNR relative to your radio preset — using your radio's recently reported noise floor when available — and the strength bar and the SNR text color always reflect the same rating. See <a href="signal-meter.html">Signal Meter</a> for how it works.</p>
+<p>The signal rating shown here (and on a node's detail screen) rates link quality from SNR relative to your radio preset — using your radio's recently reported noise floor when available — and the strength bar and the SNR text color always reflect the same rating. See <a href="signal-meter.html">Signal Meter</a> for how it works.</p>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../assets/screenshots/standard_directConnected_dark.png" />
   <img src="../assets/screenshots/standard_directConnected.png" alt="Directly connected node, favorite, with signal meter" />
@@ -150,6 +150,7 @@ Key</strong> in place of the public key row for those nodes, and they are left o
   <img src="../assets/screenshots/standard_mqtt.png" alt="MQTT-bridged node" />
 </picture>
 <h2 id="compact-node-row-examples">Compact Node Row Examples</h2>
+<p>The compact row can also show one icon for each kind of log the node has. Choose what it shows in <strong>Settings → App Settings → Node Layout</strong>.</p>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../assets/screenshots/compact_directConnected_allInfo_dark.png" />
   <img src="../assets/screenshots/compact_directConnected_allInfo.png" alt="Directly connected node with all telemetry info" />
@@ -184,15 +185,16 @@ Key</strong> in place of the public key row for those nodes, and they are left o
 <li><strong>Add to favorites / Remove from favorites</strong> — star important nodes so they appear at the top of the list</li>
 <li><strong>Mute notifications / Unmute</strong> — silence alerts from this node</li>
 <li><strong>Trace Route</strong> — discover the path messages take to reach this node (see <a href="traceroute.html">Trace Routes</a>)</li>
+<li><strong>Open Mesh View</strong> — find the node through the camera (see <a href="#mesh-view">Mesh View</a>); on an iPhone or iPad with a compass, for a node with a position</li>
 <li><strong>Ignore / Remove from ignored</strong> — hide this node from normal views</li>
-<li><strong>Remove</strong> — remove the node from your local database</li>
+<li><strong>Delete Node</strong> — remove the node and its history from the app and your radio</li>
 </ul>
 <p>Open a node and choose <strong>Track in Live Activity</strong> to keep it on your Lock Screen and in the Dynamic Island: its battery, signal, when it was last heard and how far away it is. See <a href="bluetooth.html#live-activity">Live Activity</a>.</p>
 <h2 id="display-names">Display Names</h2>
 <p>You can give any node a local nickname that's shown throughout the app instead of its device long name — in the node list, node details, messages, mentions, notifications, CarPlay, the map, trace routes, the configuration screens, widgets, the Watch, and the Vision Pro spatial map and Cinema. A Live Activity that's already running keeps the names it started with. Searching for nodes or contacts finds them by either name, and lists sorted by name use the one they show. Set it from the node's long-press menu (&quot;Display name&quot;) or from the <strong>Name</strong> row in Node Detail. The avatar circle always shows the node's actual short code, unaffected by the nickname. While a display name is set, Node Detail also shows the node's real long name in a <strong>Long Name</strong> row under <strong>Name</strong>.</p>
 <p>Display names are stored only on this device and are never sent over the mesh, shared, or exported — they don't change the node's real identity, so QR codes, contact sharing, exports and the trace route share image still use the device's actual name.</p>
 <h2 id="filtering--search">Filtering &amp; Search</h2>
-<p>Tap the filter icon above the list to narrow which nodes are shown. Filters apply across the Nodes list, the contacts picker in Messages, and the map, so a filter set in one place takes effect everywhere.</p>
+<p>Tap <strong>Filter</strong> under the search field to narrow which nodes are shown. Filters apply across the Nodes list, the contacts picker in Messages, and the map, so a filter set in one place takes effect everywhere.</p>
 <table>
 <thead>
 <tr>
@@ -241,10 +243,40 @@ Key</strong> in place of the public key row for those nodes, and they are left o
 </table>
 <p>Filters are <strong>remembered between launches</strong> — the app reopens with the same filters applied. Search text is the exception: it is intentionally cleared on relaunch so you never reopen into a stale search that hides most of your nodes. Use the <strong>reset</strong> affordance to clear every filter and the search text at once.</p>
 <p>The map has one additional filter of its own — <strong>Precise Locations Only</strong>, which hides nodes reporting an approximate (reduced-precision) location. See <a href="map.html">Map &amp; Waypoints</a> for details.</p>
+<p>When a search or filter leaves nothing to show, the list says so and offers <strong>Clear Filters</strong> and <strong>Clear Search</strong>.</p>
+<h2 id="sorting">Sorting</h2>
+<p>The button under the search field shows the current order, such as <strong>Last Heard</strong>. Tap it to choose another order for the node list. The choice is remembered between launches and only affects the Nodes list.</p>
+<table>
+<thead>
+<tr>
+<th>Order</th>
+<th>What comes first</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Last Heard</strong></td>
+<td>The nodes heard most recently. This is the default.</td>
+</tr>
+<tr>
+<td><strong>Name</strong></td>
+<td>Names in alphabetical order, using your display names where you have set them.</td>
+</tr>
+<tr>
+<td><strong>Distance</strong></td>
+<td>The nodes closest to you, or to the connected radio when your phone's location is unavailable. With neither, the order stays Last Heard.</td>
+</tr>
+<tr>
+<td><strong>Hops Away</strong></td>
+<td>The nodes reached with the fewest hops.</td>
+</tr>
+</tbody>
+</table>
+<p>Your connected radio is always first, followed by your favorites and then every other node, each group in the chosen order. Nodes without the needed information, such as a position, go to the end of their group.</p>
 <h2 id="offline-map-detail">Offline Map Detail</h2>
 <p>Downloaded offline maps include the local road network. Pedestrian streets render as minor roads, so walkable streets remain visible offline. On nodes reporting the Burning Man firmware edition, the downloadable Burning Man 2026 map pack uses full zoom-level 15 detail for the Black Rock City street grid and remains available until you remove it.</p>
 <h2 id="additional-icons">Additional Icons</h2>
-<p>Tap a node and scroll to the Logs section for detailed metrics:</p>
+<p>Tap a node and scroll to the Logs section for detailed metrics. Only logs that have data are listed:</p>
 <table>
 <thead>
 <tr>
@@ -284,7 +316,7 @@ Key</strong> in place of the public key row for those nodes, and they are left o
 </tbody>
 </table>
 <h3 id="requesting-telemetry">Requesting Telemetry</h3>
-<p>Since firmware 2.7.13 nodes don't broadcast telemetry by default, so asking is often the only way to see a node's readings. For another node, while you're connected, the Device Metrics, Environment Metrics, Air Quality Metrics, Power Metrics and Local Stats logs each have a request button (<code>arrow.clockwise</code>) beside them. Tapping it asks the node for that kind of reading and says the request was sent; each kind can be asked again after 30 seconds. The reply shows in node details and in that log, and a log with nothing in it yet opens once the reply arrives. If the mesh reports that the request failed, for example because the node has no such sensor or couldn't be reached, the app says so with the node, the kind of reading and the reason, even if you've left the node.</p>
+<p>Since firmware 2.7.13 nodes don't broadcast telemetry by default, so asking is often the only way to see a node's readings. For another node, while you're connected, the Device Metrics, Environment Metrics, Air Quality Metrics, Power Metrics and Local Stats logs each have a request button (<code>arrow.clockwise</code>) beside them. Readings the node has no log for yet are under <strong>Request Telemetry</strong> at the end of the section. Tapping it asks the node for that kind of reading and says the request was sent; each kind can be asked again after 30 seconds. The reply shows in node details and in that log, and a log with nothing in it yet opens once the reply arrives. If the mesh reports that the request failed, for example because the node has no such sensor or couldn't be reached, the app says so with the node, the kind of reading and the reason, even if you've left the node.</p>
 <p>Linux nodes running <code>meshtasticd</code> also have a <strong>Host Metrics Log</strong> (<code>server.rack</code>) with its own request button. Host metrics are the computer's uptime, free memory, load average (1, 5 and 15 minutes), free disk space and an optional note set on the node. The newest reading also shows in a <strong>Host</strong> section in node details.</p>
 <p>When a node has a known position, the Logs section also offers <strong>Estimate Coverage</strong> (<code>cellularbars</code>). It switches to the Map tab and opens the Site Planner coverage-estimate form prefilled from that node. See <a href="map.html">Coverage Estimate (Site Planner)</a> on the Map page for the full flow.</p>
 <h2 id="local-stats-and-noise-floor">Local Stats and Noise Floor</h2>
@@ -296,14 +328,14 @@ Key</strong> in place of the public key row for those nodes, and they are left o
 </ul>
 <p>Noise floor is displayed in dBm when the node reports it. Treat it as a directional diagnostic instead of an absolute site score: readings can vary quickly, and external filters can lower or skew the displayed value because of insertion loss or in-band interference.</p>
 <h2 id="node-detail-view">Node Detail View</h2>
-<p>Tap any node to see the full detail view with hardware info, signal metrics, environment sensors, and log navigation:</p>
+<p>Tap any node to open its details. The name, last-heard time, signal or hops and battery come first, then the actions used most: <strong>Message</strong>, <strong>Add to favorites</strong> and <strong>Trace Route</strong>. Below them are the node's details, sensor readings, logs, other actions and administration, with the hardware picture and links at the end:</p>
 <p><img src="../assets/screenshots/nodeDetail.png" alt="Node Detail" /></p>
 <p>For messageable nodes, use <strong>Actions &gt; Share Contact QR</strong> to show a Meshtastic contact link and QR code that another device can scan.</p>
 <h3 id="print-a-contact-as-a-name-tag">Print a Contact as a Name Tag</h3>
-<p>With a Niimbot D110 or B1 label printer, the contact share sheet also offers <strong>Print Name Tag</strong>. On a D110 it prints the contact's QR code, names and node ID on a 12 mm die-cut label, laid out like a HELLO MY NODE IS name tag, so anyone can scan it to add the contact. The layout is the one meshtastic/labeltastic prints.</p>
-<p>On a D110, choose 30 or 40 mm labels to match the roll you have loaded; the B1 takes only 30 mm labels, so it has no length choice. The first time, turn the printer on, close the Niimbot app, and pick the printer from the list; after that the sheet reconnects to it on its own. If the short name is a single emoji, it prints on the right like a pin, and the long name becomes the big line.</p>
-<p>A Niimbot B1 prints the name tag on a 50 × 30 mm die-cut label instead: a black HELLO MY NODE IS band across the top, the QR on the right, and the short name, long name and node ID on the left. The sheet knows which printer it's connected to and shows that printer's label; until a printer connects, it shows the label for the one you used last.</p>
-<p>For the radio you're connected to, the sheet also offers <strong>Scan to Connect</strong>: a label for the radio's case whose QR opens the &quot;Connect to this device?&quot; prompt in the Meshtastic app on another phone. It's laid out like the name tag, with a SCAN TO CONNECT band on every label length (the name tag's band starts at 40 mm), and its bottom line says how it connects: Bluetooth, or Wi-Fi or Ethernet with the radio's address. It's offered over Bluetooth when the radio reports the address it advertises on (firmware 2.8 and later on ESP32 and nRF52), and over a network connection. A serial connection gets none. When a radio connected over Bluetooth pairs with a fixed six-digit PIN, the code carries the PIN and the label says &quot;PIN&quot;; anyone who scans it can pair, so <strong>Include PIN</strong> lets you print it without. A network label never carries the PIN. The PIN is never printed as text. If the radio's network address is too long for the code to scan, the sheet says so instead of printing.</p>
+<p>With a Niimbot D110 or B1, or a Nelko P21, label printer, the contact share sheet also offers <strong>Print Name Tag</strong>. On a D110 or P21 it prints the contact's QR code, names and node ID on a 12 mm (D110) or 14 mm (P21) die-cut label, laid out like a HELLO MY NODE IS name tag, so anyone can scan it to add the contact. The layout is the one meshtastic/labeltastic prints.</p>
+<p>Choose the label length to match the roll you have loaded: 30 or 40 mm on a D110 or P21, 30 or 70 mm on a B1. A P21 picks the length of its roll on its own when the roll says it. The first time, turn the printer on, close the printer's own app (Niimbot or Nelko), and pick the printer from the list; after that the sheet reconnects to it on its own. If the short name is a single emoji, it prints on the right like a pin, and the long name becomes the big line.</p>
+<p>A Niimbot B1 prints the name tag on a 50 × 30 mm die-cut label instead: a black HELLO MY NODE IS band across the top, the QR on the right, and the short name, long name and node ID on the left. On 50 × 70 mm labels it prints a landscape name tag like a stick-on one: a big HELLO over MY NODE IS, the long name across the label under it, the short name large beside the QR, and the node ID in a black strip along the bottom. The sheet knows which printer it's connected to and shows that printer's label; until a printer connects, it shows the label for the one you used last.</p>
+<p>For the radio you're connected to, the sheet also offers <strong>Scan to Connect</strong>: a label for the radio's case whose QR opens the &quot;Connect to this device?&quot; prompt in the Meshtastic app on another phone. It's laid out like the name tag, with a SCAN TO CONNECT band on every label length (the name tag's band starts at 40 mm; the 50 × 70 badge says SCAN over TO CONNECT), and its bottom line says how it connects: Bluetooth, or Wi-Fi or Ethernet with the radio's address. It's offered over Bluetooth when the radio reports the address it advertises on (firmware 2.8 and later on ESP32 and nRF52), and over a network connection. A serial connection gets none. When a radio connected over Bluetooth pairs with a fixed six-digit PIN, the code carries the PIN and the label says &quot;PIN&quot;; anyone who scans it can pair, so <strong>Include PIN</strong> lets you print it without. A network label never carries the PIN. The PIN is never printed as text. If the radio's network address is too long for the code to scan, the sheet says so instead of printing.</p>
 <h3 id="write-a-contact-to-an-nfc-tag">Write a Contact to an NFC Tag</h3>
 <p>On iPhones with NFC hardware (iOS 18 or later), the contact share sheet also offers <strong>Write to NFC Tag</strong>. Hold a writable NFC tag near the top of your iPhone and the contact link is saved to it, replacing whatever the tag held before. Anyone can then tap that tag with their phone to open the contact in Meshtastic — the tag carries exactly the same link the QR code encodes.</p>
 <h3 id="importing-a-shared-contact">Importing a Shared Contact</h3>
@@ -370,6 +402,10 @@ Key</strong> in place of the public key row for those nodes, and they are left o
 </table>
 <h3 id="3d-model">3D Model</h3>
 <p>For many radios, the hardware image can turn into a 3D model of the device: tap the image, or the rotate button on it. Drag to turn the model and pinch to zoom; the photo button switches back to the picture. In the full-screen view, the info button shows the model's copyright notice: the models are Meshtastic's own, not covered by the app's GPL, and the devices, logos and marks they show belong to their makers. On iPhones and iPads that support augmented reality, and on Apple Vision Pro, the AR button places the model in the room around you at its real size. On an iPhone or iPad the model lands on the first table or floor the camera finds, turned to face you. <strong>AR</strong> and <strong>Object</strong> at the top switch between the model in the room and the model on its own, the share button sends the model's file, and the record button records the screen, then opens the recording to save or share. <strong>Banana for Scale</strong> stands a real-size banana on the table beside the model. A sideways drag turns the model on its surface. For the radio you're connected to, the model in the room also shows its live screen, with the radio's buttons under the camera view. Most models ship with the app and work offline; any that don't are downloaded the first time they're shown.</p>
+<h3 id="mesh-view">Mesh View</h3>
+<p>On an iPhone or iPad with a compass, <strong>Open Mesh View</strong> in a node's details (or its row's menu in the node list) shows the node over the camera picture where it is, by its direction and height from you. Hold the phone up toward the horizon. The node's marker gives its distance, how far above or below you it is, and how old its position is; when it is out of view, the marker pins to the edge you would turn toward. A compass strip runs across the top with the node marked on it, and beside the close button are your heading and how accurate your own position is.</p>
+<p>The finder turns you toward the node with &quot;Turn right&quot; and &quot;Tilt up&quot; hints, a light tap for each step closer, and <strong>On target</strong> with a firm tap when the node is in the middle circle. When you are within the node's own position accuracy, the view says you are nearby instead.</p>
+<p>The view needs a GPS fix and the compass, and says so while it waits for them. If the heading is poor, move the phone in a figure eight to calibrate it. Without camera access, or when the phone gets very hot, the camera turns off and the view keeps working as a compass. It uses the battery quickly and warms the phone.</p>
 <h3 id="device-screen">Device Screen</h3>
 <p>When the radio you're connected to has a screen and its firmware can share it, the connected node's detail view shows <strong>Device Screen</strong> under <strong>Administration</strong>. Open it to see the radio's screen live in the app, drawn pixel for pixel. The radio only sends its screen while this view is open and the app is in front; it stops when you leave. <strong>Refresh</strong> asks for the current picture right away, which helps on e-ink screens that redraw slowly.</p>
 <p>Below the screen are the radio's buttons: four directions around <strong>OK</strong>, with <strong>Back</strong> underneath. Hold a direction to repeat it, or hold <strong>OK</strong> for a long press. You can also swipe on the screen to move in that direction. On radios with a touch screen, tapping the picture touches the same spot on the radio, and holding it long-presses there. With a keyboard attached, including on a Mac, <strong>Use Keyboard</strong> sends the arrow keys, Return and Esc to the radio until you turn it off; an outline around the screen shows when it's on.</p>

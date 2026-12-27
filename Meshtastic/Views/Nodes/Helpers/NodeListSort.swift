@@ -32,7 +32,7 @@ enum NodeListSort: String, CaseIterable, Identifiable {
 		case .lastHeard: return "clock"
 		case .name: return "textformat"
 		case .distance: return "ruler"
-		case .hopsAway: return "hare"
+		case .hopsAway: return "point.3.connected.trianglepath.dotted"
 		}
 	}
 

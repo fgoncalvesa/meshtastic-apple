@@ -223,11 +223,11 @@ struct SpatialRouteMenuTests {
 		let direct = SpatialRouteMenuEntry(route: route(id: 1, time: fiveMinutesAgo, towards: 0, back: 0), now: now)
 		#expect(direct.title == "Base → Ridge")
 		#expect(direct.subtitle == "Direct · 5 minutes ago")
-		#expect(SpatialRouteMenuEntry(route: route(id: 2, time: fiveMinutesAgo, towards: 3, back: 3), now: now).subtitle == "3 Hops · 5 minutes ago")
-		#expect(SpatialRouteMenuEntry(route: route(id: 3, time: fiveMinutesAgo, towards: 3, back: 2), now: now).subtitle == "3 Hops out · 2 Hops back · 5 minutes ago")
-		#expect(SpatialRouteMenuEntry(route: route(id: 4, time: fiveMinutesAgo, towards: 3, back: nil), now: now).subtitle == "3 Hops, no return · 5 minutes ago")
-		#expect(SpatialRouteMenuEntry(route: route(id: 5, time: now.addingTimeInterval(-86_400), towards: 1, back: 1), now: now).subtitle == "1 Hop · yesterday")
-		#expect(SpatialRouteMenuEntry(route: route(id: 6, time: now.addingTimeInterval(30), towards: 1, back: 1), now: now).subtitle == "1 Hop · now", "a time slightly ahead reads as now")
-		#expect(SpatialRouteMenuEntry(route: route(id: 7, time: nil, towards: 2, back: 2), now: now).subtitle == "2 Hops")
+		#expect(SpatialRouteMenuEntry(route: route(id: 2, time: fiveMinutesAgo, towards: 3, back: 3), now: now).subtitle == "3 hops · 5 minutes ago")
+		#expect(SpatialRouteMenuEntry(route: route(id: 3, time: fiveMinutesAgo, towards: 3, back: 2), now: now).subtitle == "3 hops out · 2 hops back · 5 minutes ago")
+		#expect(SpatialRouteMenuEntry(route: route(id: 4, time: fiveMinutesAgo, towards: 3, back: nil), now: now).subtitle == "3 hops, no return · 5 minutes ago")
+		#expect(SpatialRouteMenuEntry(route: route(id: 5, time: now.addingTimeInterval(-86_400), towards: 1, back: 1), now: now).subtitle == "1 hop · yesterday")
+		#expect(SpatialRouteMenuEntry(route: route(id: 6, time: now.addingTimeInterval(30), towards: 1, back: 1), now: now).subtitle == "1 hop · now", "a time slightly ahead reads as now")
+		#expect(SpatialRouteMenuEntry(route: route(id: 7, time: nil, towards: 2, back: 2), now: now).subtitle == "2 hops")
 	}
 }

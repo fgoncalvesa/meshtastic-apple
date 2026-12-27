@@ -211,7 +211,9 @@ struct DeliveryResultTests {
 		_ = makeUser(0x2222225a, name: "Barn")
 		_ = makeUser(0x3333335a, name: nil)
 		_ = makeUser(0x4444445b, name: "Cabin")
+		_ = makeUser(0x5555555a, name: "The connected radio")
 		let message = makeMessage()
+		message.orderedAttempts.first?.connectedNode = 0x5555555a
 		var answer = packet(from: Self.radio)
 		answer.relayNode = 0x5a
 		message.recordResult(.none, from: answer, connectedNodeNum: Self.radio)

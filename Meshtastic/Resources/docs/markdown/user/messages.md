@@ -157,7 +157,7 @@ The message status row combines a short label, SF Symbol icon, and color. Color 
 | Icon | Color | Status | Description |
 |------|-------|--------|-------------|
 | `clock` | Orange | Sending... | Waiting for the mesh to acknowledge this message. |
-| `checkmark.circle.fill` | Gray | Delivered to mesh | A node on the mesh confirmed this channel message. |
+| `checkmark.circle.fill` | Gray | Delivered to mesh | Your radio heard another node repeat this channel message. |
 | `checkmark.circle.fill` | Gray | Delivered to recipient | The direct-message recipient confirmed this message. |
 | `exclamationmark.circle.fill` | Orange | Relayed, not confirmed by recipient | A node relayed this direct message, but the recipient has not confirmed it. Retry is available. |
 | `exclamationmark.circle.fill` | Orange | Failed to deliver to mesh | Delivery was not confirmed after retries, timeout, or an explicit negative acknowledgement. Retry is available. |

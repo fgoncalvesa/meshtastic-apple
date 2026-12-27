@@ -68,16 +68,19 @@ struct DeliveryRecord {
 	var isDirect: Bool
 	var channel: Int32
 	var recipient: Int64?
-	var outcome: AttemptOutcome
-	/// Never empty.
+	/// Oldest first, and never empty. Filters leave only the attempts that match.
 	var attempts: [DeliveryAttempt]
+
+	/// Delivered if any of the attempts was, or else how the latest one stands.
+	var outcome: AttemptOutcome {
+		attempts.contains { $0.outcome == .delivered } ? .delivered : attempts.last?.outcome ?? .noResult
+	}
 
 	init(_ message: MessageEntity, now: Date = Date()) {
 		messageId = message.messageId
 		isDirect = message.toUser != nil
 		channel = message.channel
 		recipient = message.toUser?.num
-		outcome = message.deliveryOutcome(now: now)
 		attempts = message.orderedAttempts.map { DeliveryAttempt($0, of: message, now: now) }
 		if attempts.isEmpty { attempts = [DeliveryAttempt(lastOf: message, now: now)] }
 	}

@@ -95,6 +95,7 @@ struct MessageDetailsView: View {
 				} label: {
 					Label(copied ? "Copied" : "Copy Details", systemImage: copied ? "checkmark" : "doc.on.doc")
 				}
+				.tint(Color.accentColor)
 			} footer: {
 				Text("The copy includes node IDs, but not the text of the message.")
 			}
@@ -111,7 +112,8 @@ struct MessageDetailsView: View {
 	private func rows(_ rows: [MessageDetails.Row]) -> some View {
 		ForEach(rows) { row in
 			VStack(alignment: .leading, spacing: 4) {
-				LabeledContent(row.label, value: row.value)
+				// A blank line keeps apart long relay names that wrap.
+				LabeledContent(row.label, value: row.value.replacingOccurrences(of: "\n", with: "\n\n"))
 				if let detail = row.detail {
 					Text(detail)
 						.font(.callout)
@@ -210,7 +212,8 @@ enum MessageDetails {
 		let hasOldResult = attempt == nil && (message.receivedACK || message.ackError != 0)
 		let snr = attempt?.snr ?? (hasOldResult && message.ackSNR != 0 ? message.ackSNR : nil)
 		let relay = RelayByte(attempt?.relayByte.map(Int64.init) ?? (hasOldResult ? message.relayNode : 0))
-		let relayNames = relay?.possibleNodes(in: context).map { nodeName($0) }
+		let ownNode = attempt?.connectedNode ?? message.fromUser?.num
+		let relayNames = relay?.possibleNodes(in: context, except: ownNode).map { nodeName($0) }
 		let possibleRelays = relayNames?.isEmpty == true
 			? String(localized: "No known node matches", comment: "Message details: no node in the list ends in the relay's last byte")
 			: relayNames?.joined(separator: "\n")

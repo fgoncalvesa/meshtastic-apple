@@ -22,11 +22,13 @@ struct RelayByte: Equatable, CustomStringConvertible {
 	}
 
 	/// Every known node this byte could stand for, by name.
-	func possibleNodes(in context: ModelContext) -> [UserEntity] {
+	///
+	/// - Parameter ownNode: The connected radio, which can't have relayed a packet to itself.
+	func possibleNodes(in context: ModelContext, except ownNode: Int64?) -> [UserEntity] {
 		let users = (try? context.fetch(FetchDescriptor<UserEntity>())) ?? []
 		// A fetched user can still be on its way out, and reading a deleted one traps.
 		return users
-			.filter { $0.modelContext != nil && !$0.isDeleted && matches($0.num) }
+			.filter { $0.modelContext != nil && !$0.isDeleted && $0.num != ownNode && matches($0.num) }
 			.sorted { $0.displayLongName.localizedStandardCompare($1.displayLongName) == .orderedAscending }
 	}
 }

@@ -216,7 +216,7 @@ struct SecurityConfig: View {
 		// Derived, never typed. An empty one would wipe the stored key rather than
 		// replace it, which costs every existing conversation, so it is left alone.
 		if !config.publicKey.isEmpty {
-			node?.user?.publicKey = config.publicKey
+			node?.user?.storePublicKey(config.publicKey)
 			do {
 				try context.save()
 				Logger.data.info("💾 Saved UserEntity Public Key to Core Data for \(node?.num ?? 0, privacy: .public)")

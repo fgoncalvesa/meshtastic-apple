@@ -223,7 +223,7 @@ A frequency slot must be within the range for the region and preset; the screen 
 
 Pending messages are left out of the success rate. A direct message stays pending if a relay repeated it but the recipient never confirmed it. A message with no result after 5 minutes counts as failed.
 
-To compare places or antennas, type a **Test Label** such as "Attic". It is saved with every message you send until you clear it, and you can then show only the messages with that label. **Export CSV** saves each attempt being shown, with times in UTC, node IDs and labels, but not the text of the messages.
+To compare places or antennas, type a **Test Label** such as "Attic". It is saved with every message you send until you clear it, and you can then show only the attempts with that label. A message then counts as delivered only if one of those attempts was. **Export CSV** saves each attempt being shown, with times in UTC, node IDs and labels, but not the text of the messages.
 
 ## Tools
 

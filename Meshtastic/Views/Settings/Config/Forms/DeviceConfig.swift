@@ -95,6 +95,7 @@ struct DeviceConfig: View {
 
 /// Labels and explanations from the comments on `BuzzerMode` in the protobuf.
 private struct BuzzerModePicker: View {
+	@Environment(\.dynamicTypeSize) private var typeSize
 	@Binding var mode: Config.DeviceConfig.BuzzerMode
 
 	/// A mode newer firmware added stays in the list while the radio is using it.
@@ -105,14 +106,29 @@ private struct BuzzerModePicker: View {
 
 	var body: some View {
 		VStack(alignment: .leading) {
-			Picker(selection: $mode) {
-				ForEach(options, id: \.self) { Text($0.title).tag($0) }
-			} label: {
-				Label("Buzzer Mode", systemImage: "speaker.wave.2")
+			if typeSize >= .xxLarge {
+				// The longest mode doesn't fit beside the label in large text.
+				label
+				picker.labelsHidden()
+			} else {
+				picker
 			}
 			if let explanation = mode.explanation {
 				Text(explanation).foregroundColor(Color.onSurfaceVariant).font(.callout)
+					.fixedSize(horizontal: false, vertical: true)
 			}
+		}
+	}
+
+	private var label: some View {
+		Label("Buzzer Mode", systemImage: "speaker.wave.2")
+	}
+
+	private var picker: some View {
+		Picker(selection: $mode) {
+			ForEach(options, id: \.self) { Text($0.title).tag($0) }
+		} label: {
+			label
 		}
 	}
 }

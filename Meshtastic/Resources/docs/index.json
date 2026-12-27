@@ -348,7 +348,7 @@
             "recipient",
             "meshtastic"
         ],
-        "charCount": 17649
+        "charCount": 17657
     },
     {
         "id": "mqtt",
@@ -399,34 +399,34 @@
             "radio",
             "nodes",
             "shows",
+            "key",
             "name",
             "from",
-            "device",
             "contact",
+            "device",
             "only",
-            "key",
             "screen",
             "heard",
             "firmware",
-            "one",
             "app",
+            "public",
+            "one",
             "list",
             "under",
-            "mesh",
             "tap",
+            "mesh",
             "says",
             "row",
             "readings",
-            "public",
             "open",
             "aqi",
             "model",
             "long",
-            "view",
             "last",
-            "connected"
+            "view",
+            "messages"
         ],
-        "charCount": 32134
+        "charCount": 32972
     },
     {
         "id": "settings",
@@ -441,12 +441,12 @@
             "settings",
             "node",
             "channel",
-            "messages",
             "region",
+            "messages",
             "firmware",
             "device",
-            "from",
             "only",
+            "from",
             "connected",
             "nodes",
             "preset",
@@ -458,16 +458,16 @@
             "configuration",
             "tag",
             "set",
+            "one",
             "nfc",
             "shows",
-            "one",
             "setting",
+            "message",
             "lora",
             "language",
-            "before",
-            "beacon"
+            "before"
         ],
-        "charCount": 24181
+        "charCount": 24251
     },
     {
         "id": "showcase",
@@ -800,18 +800,18 @@
             "firmware",
             "app",
             "messages",
-            "update",
             "nodes",
             "dec",
+            "update",
             "screen",
-            "bluetooth",
             "new",
+            "bluetooth",
             "now",
             "updates",
             "one",
+            "shows",
             "mesh",
             "from",
-            "shows",
             "set",
             "channel",
             "real",
@@ -819,7 +819,7 @@
             "jun",
             "device"
         ],
-        "charCount": 22551
+        "charCount": 22703
     },
     {
         "id": "adding-features",

@@ -58,6 +58,28 @@ struct NodeBackupRestoreFieldTests {
 		#expect(dst.hasXeddsaSigned)
 	}
 
+	// MARK: - UserEntity
+
+	@Test("User restore keeps both public keys and when they arrived")
+	func userKeysSurviveRestore() throws {
+		let backup = try makeContext()
+		let live = try makeContext()
+
+		let user = UserEntity()
+		user.num = 0x1234_5678
+		user.storePublicKey(Data(repeating: 0x11, count: 32), receivedAt: Date(timeIntervalSince1970: 1_700_000_000))
+		user.recordRejectedPublicKey(Data(repeating: 0xAB, count: 32), receivedAt: Date(timeIntervalSince1970: 1_760_000_000))
+		backup.insert(user)
+		try backup.save()
+
+		let dst = try #require(try NodeBackupManager.importUsers(from: backup, into: live, nodesByNum: [:])[0x1234_5678])
+		#expect(dst.publicKey == user.publicKey)
+		#expect(dst.publicKeyReceivedAt == user.publicKeyReceivedAt)
+		#expect(dst.newPublicKey == user.newPublicKey)
+		#expect(dst.newPublicKeyReceivedAt == user.newPublicKeyReceivedAt)
+		#expect(!dst.keyMatch)
+	}
+
 	// MARK: - WaypointEntity
 
 	@Test("Waypoint restore keeps geofence settings and the local-only flag")

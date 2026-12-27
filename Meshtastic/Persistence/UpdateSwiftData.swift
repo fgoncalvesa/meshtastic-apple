@@ -471,7 +471,7 @@ extension MeshPackets {
 						}
 						if !newUserMessage.publicKey.isEmpty {
 							newUser.pkiEncrypted = true
-							newUser.publicKey = newUserMessage.publicKey
+							newUser.storePublicKey(newUserMessage.publicKey)
 						}
 						
 						let fetchHwModel1 = Int64(newUser.hwModelId)
@@ -509,7 +509,7 @@ extension MeshPackets {
 							let newUser = try createUser(num: Int64(truncatingIfNeeded: packet.from), context: modelContext)
 							if !packet.publicKey.isEmpty {
 								newNode.user?.pkiEncrypted = true
-								newNode.user?.publicKey = packet.publicKey
+								newNode.user?.storePublicKey(packet.publicKey)
 							}
 							newNode.user = newUser
 						} catch PersistenceError.invalidInput(let message) {

@@ -181,7 +181,7 @@ extension MessageEntity {
 		guard modelContext != nil, !isDeleted else { return nil }
 
 		guard let relay = RelayByte(relayNode) else { return nil }
-		let names = relay.possibleNodes(in: PersistenceController.shared.context).map { $0.localLongName ?? $0.num.toHex() }
+		let names = relay.possibleNodes(in: PersistenceController.shared.context, except: fromUser?.num).map { $0.localLongName ?? $0.num.toHex() }
 		guard !names.isEmpty else { return relay.description }
 		return String(localized: "possibly \(names.formatted(.list(type: .or)))", comment: "Message menu: %@ is one or more node names that may have relayed the message")
 	}

@@ -101,6 +101,9 @@ struct DeliveryStatsTests {
 		let attic = DeliveryStats.filter(all, period: .all, testLabel: "Attic", now: now)
 		#expect(DeliveryStats(attempts: attic).failed == 1)
 		#expect(DeliveryStats(attempts: attic).sent == 1)
+		// The try that worked was somewhere else.
+		#expect(DeliveryStats(messages: attic).failed == 1)
+		#expect(DeliveryStats(messages: attic).delivered == 0)
 	}
 
 	@Test("A direct message is delivered only when its recipient confirms it")

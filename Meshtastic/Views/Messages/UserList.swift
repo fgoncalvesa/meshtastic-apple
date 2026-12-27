@@ -284,23 +284,25 @@ private struct DirectMessageUserRow: View {
 		.contextMenu {
 			Button {
 				guard let userNode = user.userNode, let node else { return }
-				if !(userNode.favorite) {
-					userNode.favorite = true
-					Task {
-						try await accessoryManager.setFavoriteNode(node: userNode, connectedNodeNum: Int64(node.num))
-						Logger.data.info("Favorited a node")
+				let setToFavorite = !userNode.favorite
+				Task {
+					do {
+						if setToFavorite {
+							try await accessoryManager.setFavoriteNode(node: userNode, connectedNodeNum: Int64(node.num))
+						} else {
+							try await accessoryManager.removeFavoriteNode(node: userNode, connectedNodeNum: Int64(node.num))
+						}
+					} catch {
+						Logger.mesh.error("Unable to change the favorite on the radio: \(error.localizedDescription, privacy: .public)")
+						return
 					}
-				} else {
-					userNode.favorite = false
-					Task {
-						try await accessoryManager.removeFavoriteNode(node: userNode, connectedNodeNum: Int64(node.num))
-						Logger.data.info("Unfavorited a node")
+					// Only once the radio has it, so the star never shows a change that wasn't made.
+					userNode.favorite = setToFavorite
+					do {
+						try context.save()
+					} catch {
+						Logger.data.error("Save Node Favorite Error")
 					}
-				}
-				do {
-					try context.save()
-				} catch {
-					Logger.data.error("Save Node Favorite Error")
 				}
 			} label: {
 				Label((user.userNode?.favorite ?? false) ? "Un-Favorite" : "Favorite", systemImage: (user.userNode?.favorite ?? false) ? "star.slash.fill" : "star.fill")

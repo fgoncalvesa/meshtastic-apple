@@ -156,6 +156,8 @@ struct ChannelList: View {
 							}
 						} catch {
 							Logger.mesh.error("Unable to save channel")
+							// The radio didn't take the change, so don't show it as made.
+							channel.mute.toggle()
 						}
 					}
 				} label: {

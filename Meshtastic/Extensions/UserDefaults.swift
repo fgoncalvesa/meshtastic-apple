@@ -101,6 +101,7 @@ extension UserDefaults {
 		case appUpdateLatestRelease
 		case appUpdateShownVersion
 		case nodeListSort
+		case quickMessages
 	}
 
 	func reset() {

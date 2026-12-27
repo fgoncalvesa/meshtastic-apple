@@ -46,8 +46,11 @@ actor TCPConnection: Connection {
 	}
 
 	init(host: String, port: Int) async throws {
+		guard let portNumber = UInt16(exactly: port) else {
+			throw AccessoryError.connectionFailed("Invalid port \(port)")
+		}
 		self.nwHost = NWEndpoint.Host(host)
-		self.nwPort = NWEndpoint.Port(integerLiteral: UInt16(port))
+		self.nwPort = NWEndpoint.Port(integerLiteral: portNumber)
 	}
 	
 	var host: NWEndpoint.Host {

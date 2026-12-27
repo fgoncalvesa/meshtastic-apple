@@ -16,6 +16,7 @@ struct NodeList: View {
 	@EnvironmentObject var accessoryManager: AccessoryManager
 	@EnvironmentObject var router: Router
 	@AppStorage("nodeListDensity") private var nodeListDensity: NodeListDensity = .standard
+	@AppStorage(NodeListSort.storageKey) private var nodeListSort: NodeListSort = .lastHeard
 	@State private var isPresentingTraceRouteSentAlert = false
 	@State private var isPresentingPositionSentAlert = false
 	@State private var isPresentingPositionFailedAlert = false
@@ -157,6 +158,7 @@ struct NodeList: View {
 			nodeForStatusMessageEdit: $nodeForStatusMessageEdit,
 			meshViewNode: $meshViewNode,
 			nodeListDensity: $nodeListDensity,
+			sort: nodeListSort,
 			selectedNodeNum: $router.selectedNodeNum
 		)
 		.hostedSheet(isPresented: $isEditingFilters) {
@@ -203,6 +205,21 @@ struct NodeList: View {
 					.accessibilityLabel(String(localized: "Reset node filters", comment: "VoiceOver label for the reset node filters button"))
 					.accessibilityHint(String(localized: "Clears all active node filters.", comment: "VoiceOver hint for the reset node filters button"))
 				}
+				Menu {
+					Picker("Sort By", selection: $nodeListSort) {
+						ForEach(NodeListSort.allCases) { sort in
+							Label(sort.title, systemImage: sort.systemImage).tag(sort)
+						}
+					}
+				} label: {
+					Image(systemName: "arrow.up.arrow.down.circle")
+						.padding(.vertical, 5)
+				}
+				.tint(Color(UIColor.secondarySystemBackground))
+				.foregroundColor(.accentColor)
+				.buttonStyle(.borderedProminent)
+				.accessibilityLabel(String(localized: "Sort nodes", comment: "VoiceOver label for the node list sort menu"))
+				.accessibilityValue(nodeListSort.title)
 				Button(action: {
 					withAnimation {
 						isEditingFilters = !isEditingFilters
@@ -333,6 +350,7 @@ private struct FilteredNodeList: View {
 	@Binding var nodeListDensity: NodeListDensity
 	@Binding var selectedNodeNum: Int64?
 	var filters: NodeFilterParameters
+	let sort: NodeListSort
 
 	init(
 		withFilters: NodeFilterParameters,
@@ -344,8 +362,10 @@ private struct FilteredNodeList: View {
 		nodeForStatusMessageEdit: Binding<NodeInfoEntity?>,
 		meshViewNode: Binding<NodeInfoEntity?>,
 		nodeListDensity: Binding<NodeListDensity>,
+		sort: NodeListSort,
 		selectedNodeNum: Binding<Int64?>
 	) {
+		self.sort = sort
 		self.filters = withFilters
 		self.connectedNode = connectedNode
 		self._isPresentingDeleteNodeAlert = isPresentingDeleteNodeAlert
@@ -433,8 +453,9 @@ private struct FilteredNodeList: View {
 		if let connectedNode {
 			nodes.append(connectedNode)
 		}
-		nodes.append(contentsOf: favoriteNodes)
-		nodes.append(contentsOf: regularNodes)
+		let origin = sort == .distance ? LocationsHandler.currentLocation ?? filters.fallbackLocation : nil
+		nodes.append(contentsOf: sort.apply(to: favoriteNodes, origin: origin, context: context))
+		nodes.append(contentsOf: sort.apply(to: regularNodes, origin: origin, context: context))
 		return nodes.map { NodeListEntry(id: $0.num, node: $0) }
 	}
 
@@ -493,7 +514,7 @@ private struct FilteredNodeList: View {
 			}
 		}
 		.navigationTitle(String.localizedStringWithFormat("Nodes (%@)".localized, String(displayedNodes.count)))
-		.task(id: router.selectedTab) {
+		.task(id: RefreshTrigger(tab: router.selectedTab, sort: sort)) {
 			// Recompute the displayed list on a gentle cadence instead of inside `body`.
 			// During live ingestion every packet writes to SwiftData; running displayNodes
 			// (a scan over the whole node set) per write pegged the main thread on reconnect
@@ -514,6 +535,12 @@ private struct FilteredNodeList: View {
 				}
 			}
 		}
+	}
+
+	/// Restarts the refresh loop, which holds the sort order it started with.
+	private struct RefreshTrigger: Equatable {
+		let tab: NavigationState.Tab
+		let sort: NodeListSort
 	}
 
 	private func refreshDisplayedNodes() {

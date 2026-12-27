@@ -9,7 +9,7 @@ nav_order: 0
 Recent user-facing changes from roughly the last 12 months. Newest at the top.
 
 <!-- INDEX_WHATS_NEW_START -->
-**Dec 2026** — [Messages](messages.md#direct-messages) — Direct Messages says when filters are hiding every conversation, with a button to clear them.
+**Dec 2026** — [Messages](messages.md#direct-messages) — Direct Messages updates as soon as a filter changes, and says when filters are hiding every conversation.
 
 **Dec 2026** — [Messages](messages.md#message-status) — **Try Again** sends a message in a new packet, so your radio no longer ignores it as a repeat.
 

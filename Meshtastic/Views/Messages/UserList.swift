@@ -98,7 +98,9 @@ private struct FilteredUserList: View {
 	@State private var isPresentingDeleteUserMessagesConfirm: Bool = false
 	@State private var userToDeleteMessages: UserEntity?
 	@State private var directMessageSummaries: [Int64: DirectMessageSummary] = [:]
-	private var filters: NodeFilterParameters
+	/// Observed here too: the parent passes the same object each time, so SwiftUI wouldn't redraw
+	/// this list when a filter changes.
+	@ObservedObject private var filters: NodeFilterParameters
 
 	init(withFilters: NodeFilterParameters, node: Binding<NodeInfoEntity?>, userSelection: Binding<UserEntity?>) {
 		self.filters = withFilters
@@ -202,14 +204,16 @@ private struct FilteredUserList: View {
 					? "Your filters may be hiding conversations. Nodes and Direct Messages share the same filters."
 					: "Check the spelling or try another name.")
 			} actions: {
-				if filters.isFiltering {
-					Button("Clear Filters") { withAnimation { filters.reset() } }
-						.buttonStyle(.bordered)
+				Group {
+					if filters.isFiltering {
+						// This clears the search too.
+						Button("Clear Filters") { withAnimation { filters.reset() } }
+					} else {
+						Button("Clear Search") { filters.searchText = "" }
+					}
 				}
-				if !filters.searchText.isEmpty {
-					Button("Clear Search") { filters.searchText = "" }
-						.buttonStyle(.bordered)
-				}
+				.buttonStyle(.bordered)
+				.controlSize(.large)
 			}
 		}
 	}

@@ -30,6 +30,7 @@ struct MessageDetailsView: View {
 		let messageRows = MessageDetails.messageRows(for: message)
 		let resultRows = MessageDetails.resultRows(for: message, context: context)
 		let signalRows = MessageDetails.signalRows(for: message, context: context)
+		let conditionRows = MessageDetails.conditionRows(for: message, context: context)
 		let radioRows = MessageDetails.radioRows(accessoryManager: accessoryManager, context: context)
 		let explanation = status.canRetry ? MessageSendLog.explanation(for: events) ?? status.detail : status.detail
 		return List {
@@ -75,11 +76,12 @@ struct MessageDetailsView: View {
 				}
 			}
 			Section("Message") { rows(messageRows) }
+			Section("When It Was Sent") { rows(conditionRows) }
 			Section("Radio Now") { rows(radioRows) }
 			Section {
 				Button {
 					UIPasteboard.general.string = MessageDetails.report(
-						status: status.text, explanation: explanation, events: events, rows: resultRows + signalRows + messageRows + radioRows)
+						status: status.text, explanation: explanation, events: events, rows: resultRows + signalRows + messageRows + conditionRows + radioRows)
 					copied = true
 				} label: {
 					Label(copied ? "Copied" : "Copy Details", systemImage: copied ? "checkmark" : "doc.on.doc")
@@ -188,6 +190,34 @@ enum MessageDetails {
 			Row(label: String(localized: "Relay Node"), value: relay?.description ?? notReported),
 			Row(label: String(localized: "Possible Relays"), value: possibleRelays ?? notReported)
 		]
+	}
+
+	/// The connected radio's settings and latest readings when the message was sent.
+	static func conditionRows(for message: MessageEntity, context: ModelContext) -> [Row] {
+		let conditions = SendConditions(of: message)
+		let preset = conditions.usesPreset == false
+			? String(localized: "Custom", comment: "Message details: the radio used its own LoRa settings, not a preset")
+			: conditions.modemPreset.flatMap { ModemPresets(rawValue: Int($0))?.description }
+		let battery = conditions.batteryLevel.map { $0 > 100 ? "Plugged in".localized : "\($0)%" }
+		var age: String?
+		if let sentAt = conditions.sentAt, let metricsTime = conditions.metricsTime {
+			// The radio's clock can be slightly ahead of the phone's.
+			age = Duration.seconds(max(0, sentAt.timeIntervalSince(metricsTime)))
+				.formatted(.units(allowed: [.days, .hours, .minutes, .seconds], width: .wide, maximumUnitCount: 2))
+		}
+		return [
+			Row(label: String(localized: "Connected Node"), value: conditions.node.map { nodeName($0, context: context) } ?? notReported),
+			Row(label: String(localized: "Modem Preset"), value: preset ?? notReported),
+			Row(label: String(localized: "Hop Limit When Sent"), value: conditions.hopLimit.map { String($0) } ?? notReported),
+			Row(label: String(localized: "Channel Utilization"), value: percent(conditions.channelUtilization)),
+			Row(label: String(localized: "Airtime"), value: percent(conditions.airUtilTx)),
+			Row(label: String(localized: "Battery"), value: battery ?? notReported),
+			Row(label: String(localized: "Age of Readings"), value: age ?? notReported)
+		]
+	}
+
+	private static func percent(_ value: Float?) -> String {
+		value.map { String(format: "%.2f%%", $0) } ?? notReported
 	}
 
 	/// The protobuf's name for a routing error, and what it means in plain words.

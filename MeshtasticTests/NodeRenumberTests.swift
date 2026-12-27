@@ -52,6 +52,7 @@ struct NodeRenumberTests {
 		message.messagePayload = "sent before the upgrade"
 		message.relayNode = old
 		message.resultReporter = old
+		message.sentFromNode = old
 		message.fromUser = user
 		context.insert(message)
 
@@ -98,6 +99,7 @@ struct NodeRenumberTests {
 		#expect(myInfo.myNodeNum == new)
 		#expect(message.relayNode == new)
 		#expect(message.resultReporter == new)
+		#expect(message.sentFromNode == new)
 		#expect(route.fromNum == new)
 		#expect(route.toNum == 42, "an unrelated node number is left alone")
 		#expect(hop.num == new)

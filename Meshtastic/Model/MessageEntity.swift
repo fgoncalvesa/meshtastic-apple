@@ -55,6 +55,18 @@ final class MessageEntity {
 	/// How many hops that packet took to reach the connected radio.
 	var resultHops: Int32?
 
+	// The connected radio when the message was last sent. Written together by `SendConditions`.
+	var sentFromNode: Int64?
+	var sentHopLimit: Int32?
+	/// False when the radio used its own LoRa settings instead of a preset.
+	var sentWithPreset: Bool?
+	var sentModemPreset: Int32?
+	/// When the radio measured the three readings below.
+	var sentMetricsTime: Date?
+	var sentChannelUtilization: Float?
+	var sentAirUtilTx: Float?
+	var sentBatteryLevel: Int32?
+
 	var fromUser: UserEntity?
 	var toUser: UserEntity?
 

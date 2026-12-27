@@ -80,9 +80,9 @@ extension MessageEntity {
 	///
 	/// An acknowledgement that arrived while the transmit was failing wins: the message did get
 	/// through, whatever the transport reported afterwards.
-	func markResendFailed(ackError previousAckError: Int32, timestamp previousTimestamp: Int32, sentAt previousSentAt: Date? = nil) {
+	func markResendFailed(ackError previousAckError: Int32, timestamp previousTimestamp: Int32, conditions previousConditions: SendConditions? = nil) {
 		guard !receivedACK, ackError == 0 else { return }
-		sentAt = previousSentAt
+		previousConditions?.store(on: self)
 		ackError = previousAckError
 		messageTimestamp = previousTimestamp
 	}

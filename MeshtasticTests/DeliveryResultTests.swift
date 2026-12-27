@@ -216,4 +216,83 @@ struct DeliveryResultTests {
 		#expect(relay.matches(0x12345600))
 		#expect(!relay.matches(0x123456fe))
 	}
+
+	private func makeRadio() -> NodeInfoEntity {
+		let node = NodeInfoEntity()
+		context.insert(node)
+		node.num = Self.radio
+		let lora = LoRaConfigEntity()
+		context.insert(lora)
+		lora.usePreset = true
+		lora.modemPreset = Int32(ModemPresets.longFast.rawValue)
+		lora.hopLimit = 3
+		node.loRaConfig = lora
+		return node
+	}
+
+	private func addMetrics(at time: Date?, channelUtilization: Float?, airUtilTx: Float?, batteryLevel: Int32?) {
+		let metrics = TelemetryEntity()
+		context.insert(metrics)
+		metrics.nodeNum = Self.radio
+		metrics.metricsType = 0
+		metrics.time = time
+		metrics.channelUtilization = channelUtilization
+		metrics.airUtilTx = airUtilTx
+		metrics.batteryLevel = batteryLevel
+	}
+
+	private func condition(_ label: String, of message: MessageEntity) -> String? {
+		MessageDetails.conditionRows(for: message, context: context).first { $0.label == label }?.value
+	}
+
+	@Test("The radio's settings and latest readings are kept with a sent message")
+	func sendConditions() {
+		let now = Date(timeIntervalSince1970: 1_800_000_000)
+		_ = makeRadio()
+		addMetrics(at: now.addingTimeInterval(-3600), channelUtilization: 40, airUtilTx: 9, batteryLevel: 20)
+		addMetrics(at: now.addingTimeInterval(-90), channelUtilization: 12.5, airUtilTx: nil, batteryLevel: 87)
+		let message = makeMessage()
+		SendConditions(node: Self.radio, packetHopLimit: 0, context: context, at: now).store(on: message)
+
+		#expect(message.sentModemPreset == Int32(ModemPresets.longFast.rawValue))
+		#expect(message.sentFromNode == Self.radio)
+		#expect(condition("Hop Limit When Sent", of: message) == "3")
+		#expect(condition("Channel Utilization", of: message)?.hasPrefix("12") == true)
+		#expect(condition("Airtime", of: message) == "Not reported")
+		#expect(condition("Battery", of: message) == "87%")
+		#expect(condition("Age of Readings", of: message)?.contains("1 minute") == true)
+	}
+
+	@Test("A hop limit the app sets for a far node is the one kept")
+	func packetHopLimit() {
+		_ = makeRadio()
+		#expect(SendConditions(node: Self.radio, packetHopLimit: 5, context: context).hopLimit == 5)
+	}
+
+	@Test("Readings without a time and radios without settings aren't reported")
+	func missingConditions() {
+		addMetrics(at: nil, channelUtilization: 0, airUtilTx: 0, batteryLevel: 0)
+		let message = makeMessage()
+		SendConditions(node: Self.radio, packetHopLimit: 0, context: context).store(on: message)
+		let unreported = MessageDetails.conditionRows(for: message, context: context).filter { $0.value == "Not reported" }
+		#expect(unreported.count == 6)
+		#expect(condition("Connected Node", of: message) == Self.radio.toHex())
+
+		let old = MessageDetails.conditionRows(for: makeMessage(sentAt: nil), context: context)
+		#expect(old.allSatisfy { $0.value == "Not reported" })
+	}
+
+	@Test("A resend that never left keeps the earlier conditions")
+	func failedResend() {
+		_ = makeRadio()
+		let message = makeMessage()
+		message.ackError = 5
+		SendConditions(node: Self.radio, packetHopLimit: 4, context: context).store(on: message)
+		let before = SendConditions(of: message)
+
+		message.markResending()
+		SendConditions(node: Self.friend, packetHopLimit: 0, context: context).store(on: message)
+		message.markResendFailed(ackError: 5, timestamp: 1, conditions: before)
+		#expect(SendConditions(of: message) == before)
+	}
 }

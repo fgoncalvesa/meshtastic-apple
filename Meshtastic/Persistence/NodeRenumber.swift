@@ -77,6 +77,10 @@ enum NodeRenumber {
 			FetchDescriptor<MessageEntity>(predicate: #Predicate { $0.resultReporter == oldNum })
 		)
 		for message in reported { message.resultReporter = newNum }
+		let sent = try context.fetch(
+			FetchDescriptor<MessageEntity>(predicate: #Predicate { $0.sentFromNode == oldNum })
+		)
+		for message in sent { message.sentFromNode = newNum }
 		for waypoint in try fetchAll(WaypointEntity.self, in: context) {
 			if waypoint.createdBy == oldNum { waypoint.createdBy = newNum }
 			if waypoint.lastUpdatedBy == oldNum { waypoint.lastUpdatedBy = newNum }

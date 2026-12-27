@@ -89,7 +89,7 @@ struct QuickMessagesEditor: View {
 			.navigationTitle("Quick Messages")
 			.navigationBarTitleDisplayMode(.inline)
 			.toolbar {
-				ToolbarItem(placement: .topBarLeading) {
+				ToolbarItem(placement: .topBarTrailing) {
 					EditButton()
 				}
 			}

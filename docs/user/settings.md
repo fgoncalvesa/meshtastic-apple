@@ -27,8 +27,13 @@ Which alerts the app raises is set per type in the iOS Settings app, under **Set
 | New Waypoints | Alerts when a node shares a new waypoint. |
 | New Nodes | Alerts when a node the app has not seen before joins the mesh. |
 | Low Battery | Alerts when the connected device's battery gets low. |
+| Favorites Low Battery | Alerts when a favorite node's battery drops to this level: 10, 20, 30 or 50 percent, or Off. The default is 20%. Needs **Low Battery** on. A node alerts once, then not again until it has charged at least 10 points above the level. Muted nodes don't alert. |
 
 Turning a toggle off suppresses only the alert — messages, reactions, waypoints, and nodes are still received and still appear in the app. Muting a channel or a sender in the app silences that conversation regardless of these settings.
+
+### Messages
+
+**Hidden Words** collapses channel messages that contain words you choose, and stops them from notifying you. See [Hidden Words](messages.md#hidden-words).
 
 ### Data Management
 

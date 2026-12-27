@@ -20,6 +20,37 @@ struct ChannelList: View {
 	@State private var isPresentingTraceRouteSentAlert = false
 	@State private var showingHelp = false
 	@State private var archivedConversations: [ChannelConversationRecord] = []
+	@AppStorage(HiddenWords.wordsKey) private var hiddenWords = ""
+	@AppStorage(HiddenWords.excludedChannelsKey) private var hiddenWordsExcludedChannels = ""
+
+	/// The text under the channel's name, or a stand-in when the word list hides the message.
+	private func previewText(for message: MessageEntity?, channel: ChannelEntity) -> String {
+		guard !hiddenWords.isEmpty, let message else { return message?.messagePayload ?? " " }
+		let localNodeNum = accessoryManager.activeDeviceNum ?? Int64(UserDefaults.preferredPeripheralNum)
+		guard message.fromUser?.num != localNodeNum, HiddenWords.hides(
+			message.messagePayload,
+			channelKey: HiddenWords.channelKey(name: channel.name, index: channel.index),
+			localNodeNum: localNodeNum,
+			storedWords: hiddenWords,
+			storedExcludedChannels: hiddenWordsExcludedChannels
+		) else { return message.messagePayload ?? " " }
+		return String(localized: "Message hidden by your word list")
+	}
+
+	/// Turns the word list off or back on for one channel.
+	@ViewBuilder
+	private func hiddenWordsButton(for channel: ChannelEntity) -> some View {
+		if !HiddenWords.entries(hiddenWords).isEmpty {
+			let key = HiddenWords.channelKey(name: channel.name, index: channel.index)
+			let excluded = HiddenWords.entries(hiddenWordsExcludedChannels)
+			let isExcluded = excluded.contains(key)
+			Button {
+				hiddenWordsExcludedChannels = HiddenWords.stored(isExcluded ? excluded.filter { $0 != key } : excluded + [key])
+			} label: {
+				Label(isExcluded ? "Use Hidden Words" : "Ignore Hidden Words", systemImage: isExcluded ? "eye.slash" : "eye")
+			}
+		}
+	}
 
 	private var visibleChannels: [ChannelEntity] {
 		guard let myInfo = node?.myInfo else { return [] }
@@ -56,7 +87,7 @@ struct ChannelList: View {
 				title: channel.conversationTitle,
 				subtitle: isArchived ? "Archived, no longer on the radio" : nil,
 				date: hasMessages ? lastMessageTime : nil,
-				preview: hasMessages ? mostRecent?.messagePayload ?? " " : nil,
+				preview: hasMessages ? previewText(for: mostRecent, channel: channel) : nil,
 				unreadCount: hasMessages ? unreadCount : 0,
 				unreadLabel: String(localized: "\(unreadCount) unread", comment: "VoiceOver: number of unread messages in a channel")
 			) {
@@ -127,6 +158,7 @@ struct ChannelList: View {
 				} label: {
 					Label(channel.mute ? "Show Alerts" : "Hide Alerts", systemImage: channel.mute ? "bell" : "bell.slash")
 				}
+				hiddenWordsButton(for: channel)
 			}
 	}
 

@@ -93,7 +93,7 @@ struct MessageContextMenuItems: View {
 
 			VStack {
 				Text("\(messageDate.formatted(date: .numeric, time: .standard))")
-					.foregroundColor(.gray)
+					.foregroundColor(Color.onSurfaceVariant)
 			}
 
 			if message.xeddsaSigned {
@@ -103,7 +103,7 @@ struct MessageContextMenuItems: View {
 			if let relayDisplay {
 				let prefix = message.realACK ? "Ack Relay: " : "Relay: "
 				Text(prefix + relayDisplay)
-					.foregroundColor(relayDisplay.contains("Node ") ? .gray : .primary)
+					.foregroundColor(relayDisplay.contains("Node ") ? .onSurfaceVariant : .primary)
 					.font(relayDisplay.contains("Node ") ? .caption : .body)
 			}
 
@@ -131,7 +131,7 @@ struct MessageContextMenuItems: View {
 			if isCurrentUser {
 				if let sixMonthsAgo, ackDate >= sixMonthsAgo {
 					Text("Ack Time: \(ackDate.formatted(date: .omitted, time: .standard))")
-						.foregroundColor(.gray)
+						.foregroundColor(Color.onSurfaceVariant)
 				}
 			}
 
@@ -139,7 +139,7 @@ struct MessageContextMenuItems: View {
 				VStack {
 					Text("Ack SNR: \(String(format: "%.2f", message.ackSNR)) dB")
 						.font(.caption2)
-						.foregroundColor(.gray)
+						.foregroundColor(Color.onSurfaceVariant)
 				}
 			}
 		}

@@ -32,7 +32,7 @@ struct RetryButton: View {
 			isShowingDetails = true
 		} label: {
 			Image(systemName: "exclamationmark.circle")
-				.foregroundColor(.gray)
+				.foregroundColor(Color.onSurfaceVariant)
 				.frame(height: 30)
 				.padding(.top, 5)
 		}

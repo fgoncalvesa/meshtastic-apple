@@ -97,11 +97,15 @@ struct MessageText: View {
 		return AnyView(baseMessageContent)
 	}
 
+	/// The link token is too faint on a bubble: 4.0:1 on an incoming one and 1.5:1 on the blue one.
+	private var linkColor: Color { isCurrentUser ? .white : .accentColor }
+
 	private func colorLinks(in source: AttributedString) -> AttributedString {
 		var result = source
-		let linkColor = Color("Colors/MeshtasticLink")
 		for run in result.runs where run.link != nil {
 			result[run.range].foregroundColor = linkColor
+			// White links look like the text around them without a line.
+			if isCurrentUser { result[run.range].underlineStyle = .single }
 		}
 		return result
 	}
@@ -122,9 +126,9 @@ struct MessageText: View {
 			// message row (the tapback pill's ScrollView) could win the height auction and the
 			// bubble text tail-truncated with "…" on long wrapping messages.
 			.fixedSize(horizontal: false, vertical: true)
-			.tint(Color("Colors/MeshtasticLink"))
+			.tint(linkColor)
 			.padding(.vertical, 10)
-			.padding(.horizontal, 8)
+			.padding(.horizontal, 12)
 			.foregroundColor(isCurrentUser ? .white : Color("Colors/MeshtasticBubbleText"))
 			.background(isCurrentUser ? Color.accentFill : Color("Colors/MeshtasticBubble"))
 			.cornerRadius(15)
@@ -196,7 +200,7 @@ struct MessageText: View {
 						Image(systemName: badge.symbol)
 							.symbolRenderingMode(.palette)
 							.foregroundStyle(.white, badge.tint)
-							.font(.system(size: 20))
+							.font(.title3)
 							.accessibilityLabel(badge.label)
 					}
 				}
@@ -215,7 +219,7 @@ struct MessageText: View {
 		}
 		if isShowingTranslatedText {
 			Image(systemName: "translate")
-				.font(.system(size: 20))
+				.font(.title3)
 				.frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomTrailing)
 				.foregroundStyle(Color.blue)
 				.symbolRenderingMode(.hierarchical)

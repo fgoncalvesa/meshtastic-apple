@@ -59,7 +59,7 @@ struct TapbackResponses: View {
 										.minimumScaleFactor(0.7)
 									Text("\(tapback.fromUser?.shortName ?? "?")")
 										.font(.caption2)
-										.foregroundColor(.gray)
+										.foregroundStyle(Color.onSurfaceVariant)
 										.lineLimit(1)
 										.minimumScaleFactor(0.7)
 								}
@@ -74,7 +74,7 @@ struct TapbackResponses: View {
 			}
 			.overlay(
 				RoundedRectangle(cornerRadius: 18)
-					.stroke(Color.gray, lineWidth: 1)
+					.stroke(Color(.separator))
 			)
 		}
 	}

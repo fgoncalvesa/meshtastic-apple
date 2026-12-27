@@ -164,6 +164,10 @@ struct SchemaHistoryUpgradeTests {
 			#expect(node.positions.first?.nodePosition === node)
 			#expect(message.messageId == messageID)
 			#expect(message.messagePayload == "schema-history-\(fixture.sourceTag)")
+			// Older messages never stored how they were sent or who reported the result.
+			#expect(message.sentAt == nil)
+			#expect(message.sentFromNode == nil)
+			#expect(message.resultReporter == nil)
 			#expect(message.fromUser?.num == senderNumber)
 			#expect(message.toUser?.num == receiverNumber)
 			#expect(message.fromUser?.sentMessages.contains { $0.messageId == messageID } == true)

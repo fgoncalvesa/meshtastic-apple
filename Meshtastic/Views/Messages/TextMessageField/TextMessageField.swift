@@ -18,8 +18,28 @@ struct TextMessageField: View {
 	@State private var totalBytes = 0
 	@State private var sendPositionWithMessage = false
 	@State private var mentionQuery: String? = nil
+	@AppStorage(QuickMessages.storageKey) private var storedQuickMessages = Data()
+	@State private var isEditingQuickMessages = false
 
 	var body: some View {
+		VStack(spacing: 0) {
+			if isFocused {
+				QuickMessageBar(
+					messages: QuickMessages.decode(storedQuickMessages),
+					onSelect: selectQuickMessage,
+					onEdit: { isEditingQuickMessages = true }
+				)
+			}
+			composer
+		}
+		// Attached here rather than to the bar, which goes away when the sheet takes focus.
+		.hostedSheet(isPresented: $isEditingQuickMessages) {
+			QuickMessagesEditor(maxBytes: Self.maxbytes)
+		}
+	}
+
+	@ViewBuilder
+	private var composer: some View {
 		if #available(iOS 18.0, macOS 15.0, *) {
 			FormattingComposeArea(
 				typingMessage: $typingMessage,
@@ -145,6 +165,33 @@ struct TextMessageField: View {
 		let userLongName = accessoryManager.activeConnection?.device.longName ?? "Unknown"
 		sendPositionWithMessage = true
 		typingMessage = "📍 " + userLongName + " \(destination.positionShareMessage)."
+	}
+
+	private func selectQuickMessage(_ message: QuickMessage) {
+		guard message.sendsImmediately else {
+			// Only ever adds to the end, so a selection held by the text editor stays in range.
+			typingMessage = QuickMessages.appending(message.text, to: typingMessage)
+			return
+		}
+		sendQuickMessage(message.text)
+	}
+
+	/// Sends a quick message on its own. What is already typed stays in the message box.
+	private func sendQuickMessage(_ text: String) {
+		Task {
+			do {
+				try await accessoryManager.sendMessage(
+					message: QuickMessages.sanitized(text, maxBytes: Self.maxbytes),
+					toUserNum: destination.userNum,
+					channel: destination.channelNum,
+					isEmoji: false,
+					replyID: replyMessageId)
+				replyMessageId = 0
+				onMessageSent?()
+			} catch {
+				Logger.mesh.error("Error sending quick message: \(error.localizedDescription, privacy: .public)")
+			}
+		}
 	}
 
 	private func sendMessage() {

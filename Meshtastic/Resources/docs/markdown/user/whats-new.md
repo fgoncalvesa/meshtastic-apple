@@ -9,6 +9,8 @@ nav_order: 0
 Recent user-facing changes from roughly the last 12 months. Newest at the top.
 
 <!-- INDEX_WHATS_NEW_START -->
+**Dec 2026** — [Messages](messages.md#message-status) — **Try Again** sends a message in a new packet, so your radio no longer ignores it as a repeat.
+
 **Dec 2026** — [Settings](settings.md#delivery-stats) — Delivery Stats: how many of your messages and attempts were delivered or failed, by channel, node and error, with test labels and CSV export.
 
 **Dec 2026** — [Messages](messages.md#message-status) — Delivery Details shows each attempt, which node reported the result, how long it took, how it was heard and the radio's state when you sent the message.

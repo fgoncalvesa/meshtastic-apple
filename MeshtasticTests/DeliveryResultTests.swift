@@ -41,8 +41,9 @@ struct DeliveryResultTests {
 		return message
 	}
 
-	private func packet(from: Int64) -> MeshPacket {
+	private func packet(from: Int64, answering id: UInt32 = 42) -> MeshPacket {
 		var packet = MeshPacket()
+		packet.decoded.requestID = id
 		packet.from = UInt32(from)
 		packet.to = UInt32(Self.radio)
 		return packet
@@ -301,6 +302,42 @@ struct DeliveryResultTests {
 		message.addAttempt(isResend: true, in: context).handoffFailed = true
 		message.recordResult(.none, from: packet(from: Self.radio), connectedNodeNum: Self.radio)
 		#expect(message.orderedAttempts.map { $0.outcome(isDirect: false) } == [.delivered, .notHandedOver])
+	}
+
+	@Test("A late answer belongs to the try it is about")
+	func lateAnswers() throws {
+		let message = makeMessage()
+		message.markResending()
+		message.addAttempt(isResend: true, packetId: 77, in: context)
+		#expect(message.packetIdOnMesh == 77)
+
+		// The radio giving up on the first try doesn't fail the one that is still out.
+		message.recordResult(.maxRetransmit, from: packet(from: Self.radio), connectedNodeNum: Self.radio)
+		#expect(message.ackError == 0)
+		#expect(message.orderedAttempts.map { $0.outcome(isDirect: false) } == [.failed(code: 5), .waiting])
+
+		// A confirmation of the first try does deliver the message.
+		message.recordResult(.none, from: packet(from: Self.radio), connectedNodeNum: Self.radio)
+		#expect(message.receivedACK)
+		#expect(message.orderedAttempts.map { $0.outcome(isDirect: false) } == [.delivered, .waiting])
+		#expect(message.packetIdOnMesh == 42)
+
+		message.recordResult(.maxRetransmit, from: packet(from: Self.radio, answering: 77), connectedNodeNum: Self.radio)
+		#expect(message.receivedACK)
+		#expect(message.ackError == 0)
+		#expect(message.deliveryOutcome() == .delivered)
+
+		let rows = MessageDetails.attemptRows(for: try #require(message.orderedAttempts.last), of: message)
+		#expect(rows.first?.value == "77")
+	}
+
+	@Test("A message is found by the packet of any of its tries")
+	func findsByPacket() throws {
+		let message = makeMessage()
+		message.addAttempt(isResend: true, packetId: 77, in: context)
+		#expect(try MessageEntity.carried(byPacket: 42, in: context) === message)
+		#expect(try MessageEntity.carried(byPacket: 77, in: context) === message)
+		#expect(try MessageEntity.carried(byPacket: 78, in: context) == nil)
 	}
 
 	@Test("Resending a message from before attempts were stored starts at attempt 2")

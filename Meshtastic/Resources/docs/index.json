@@ -345,10 +345,10 @@
             "exclamationmark",
             "after",
             "send",
-            "recipient",
-            "meshtastic"
+            "see",
+            "recipient"
         ],
-        "charCount": 17657
+        "charCount": 17664
     },
     {
         "id": "mqtt",
@@ -798,13 +798,13 @@
             "vision",
             "pro",
             "firmware",
-            "app",
             "messages",
-            "nodes",
+            "app",
             "dec",
+            "nodes",
             "update",
-            "screen",
             "new",
+            "screen",
             "bluetooth",
             "now",
             "updates",
@@ -816,10 +816,10 @@
             "channel",
             "real",
             "radios",
-            "jun",
-            "device"
+            "message",
+            "jun"
         ],
-        "charCount": 22703
+        "charCount": 22820
     },
     {
         "id": "adding-features",

@@ -210,6 +210,7 @@ struct NodeBackupRestoreFieldTests {
 		message.messagePayload = "signed hello"
 		message.xeddsaSigned = true
 		backup.insert(message)
+		message.addAttempt(isResend: true, packetId: 77, in: backup)
 		try backup.save()
 
 		try NodeBackupManager.importMessages(from: backup, into: live, usersByNum: [:])
@@ -218,6 +219,7 @@ struct NodeBackupRestoreFieldTests {
 		let dst = try #require(try live.fetch(FetchDescriptor<MessageEntity>()).first)
 		#expect(dst.messageId == 123_456)
 		#expect(dst.xeddsaSigned)
+		#expect(dst.attempts.map(\.packetId) == [77])
 	}
 
 	// MARK: - TraceRouteEntity

@@ -184,7 +184,7 @@ enum MessageDetails {
 	/// One attempt at sending the message.
 	static func attemptRows(for attempt: MessageAttemptEntity, of message: MessageEntity, now: Date = Date()) -> [Row] {
 		[
-			Row(label: String(localized: "Packet ID"), value: String(message.messageId)),
+			Row(label: String(localized: "Packet ID"), value: String(attempt.packetId ?? message.messageId)),
 			Row(label: String(localized: "Started"), value: time(attempt.startedAt)),
 			Row(label: String(localized: "Result"), value: outcome(attempt.outcome(isDirect: message.toUser != nil, now: now))),
 			Row(label: String(localized: "Duration"), value: seconds(attempt.duration))

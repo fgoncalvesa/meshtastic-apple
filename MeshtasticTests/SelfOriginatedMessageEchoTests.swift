@@ -139,6 +139,39 @@ struct SelfOriginatedMessageEchoTests {
 		#expect(after?.receivedACK == true, "echo of our own message must not clear its ACK state")
 	}
 
+	/// A resend goes out under a packet ID of its own, so neither its echo nor a reply to it names
+	/// the message directly.
+	@Test @MainActor func resendEchoAndReply_belongToTheOriginalMessage() async {
+		let ctx = ModelContext(sharedModelContainer)
+		let id: Int64 = 0x00C0_00A1
+		let resendId: Int64 = 0x00C0_00A2
+		let replyId: Int64 = 0x00C0_00A3
+
+		let sent = MessageEntity()
+		ctx.insert(sent)
+		sent.messageId = id
+		sent.messagePayload = "hello mesh"
+		sent.read = true
+		sent.addAttempt(isResend: false, in: ctx)
+		sent.addAttempt(isResend: true, packetId: resendId, in: ctx)
+		try? ctx.save()
+
+		var reply = textPacket(id: UInt32(replyId), from: UInt32(peerNode), to: Constants.maximumNodeNum)
+		reply.decoded.replyID = UInt32(resendId)
+		let mp = MeshPackets(modelContainer: sharedModelContainer)
+		for packet in [textPacket(id: UInt32(resendId), from: UInt32(connectedNode), to: Constants.maximumNodeNum), reply] {
+			await mp.textMessageAppPacket(
+				packet: packet,
+				wantRangeTestPackets: true,
+				connectedNode: connectedNode,
+				appState: nil
+			)
+		}
+
+		#expect(messages(withId: resendId).isEmpty, "the echo of a resend must not become a second message")
+		#expect(messages(withId: replyId).first?.replyID == id, "a reply to a resend belongs to the message")
+	}
+
 	// MARK: - Store-and-forward replay of self-originated message
 
 	/// A message we sent that was never stored locally (e.g. store-and-forward history replay

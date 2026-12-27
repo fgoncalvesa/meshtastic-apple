@@ -168,14 +168,15 @@ struct DeliveryStatsTests {
 		let message = add(1)
 		addAttempt(to: message, ago: 7200, error: 5, node: 0xba0dd5d4, label: "=1+1")
 		addAttempt(to: message, node: 0xba0dd5d4, label: "East \"big\" window, open")
+		message.orderedAttempts.last?.packetId = 77
 		let text = DeliveryStats.csv(try records())
 		let lines = text.split(separator: "\n").map(String.init)
 		#expect(lines.count == 3)
 		let columns = lines[0].split(separator: ",").count
 		#expect(lines[1].split(separator: ",", omittingEmptySubsequences: false).count == columns)
-		#expect(lines[1].hasPrefix("1,1,2027-01-15T06:00:00Z,2027-01-15T06:00:02Z,2.5,channel,0,,!ba0dd5d4,delivered,failed,5,maxRetransmit,,,,,"))
+		#expect(lines[1].hasPrefix("1,1,1,2027-01-15T06:00:00Z,2027-01-15T06:00:02Z,2.5,channel,0,,!ba0dd5d4,delivered,failed,5,maxRetransmit,,,,,"))
 		#expect(lines[1].hasSuffix("\"'=1+1\""))
-		#expect(lines[2].hasPrefix("1,2,"))
+		#expect(lines[2].hasPrefix("1,2,77,"))
 		#expect(lines[2].hasSuffix("\"East \"\"big\"\" window, open\""))
 		#expect(!text.contains("secret words"))
 	}

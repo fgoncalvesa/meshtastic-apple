@@ -9,13 +9,17 @@ import Foundation
 import MeshtasticProtobufs
 import SwiftData
 
-/// One try at sending a message: the connected radio's state at the time, and the result. Every
-/// attempt goes out under the message's own packet ID, so a result belongs to the latest one.
+/// One try at sending a message: the packet that carried it, the connected radio's state at the
+/// time, and the result.
 ///
 /// Anything the radio didn't report stays nil.
 @Model
 final class MessageAttemptEntity {
 	var number: Int32 = 1
+	/// Nil when it went out under the message's own ID, as the first attempt does. A resend has an
+	/// ID of its own, because the radio silently drops a packet from the phone whose ID it has
+	/// recently seen. Resends made before this was stored reused the message's ID.
+	var packetId: Int64?
 	var startedAt: Date?
 	/// The connection to the radio didn't take the packet, so it was never sent.
 	var handoffFailed: Bool = false
@@ -153,6 +157,7 @@ extension MessageAttemptEntity {
 	func copy() -> MessageAttemptEntity {
 		let copy = MessageAttemptEntity()
 		copy.number = number
+		copy.packetId = packetId
 		copy.startedAt = startedAt
 		copy.handoffFailed = handoffFailed
 		copy.testLabel = testLabel
@@ -191,7 +196,32 @@ extension MessageEntity {
 		return attempts.first { $0.outcome(isDirect: isDirect) == .delivered } ?? attempts.last
 	}
 
-	/// The attempt the next result belongs to. One that never reached the radio can't have any.
+	/// The message that went out in this packet, on any of its attempts.
+	static func carried(byPacket packetId: Int64, in context: ModelContext) throws -> MessageEntity? {
+		var messages = FetchDescriptor<MessageEntity>(predicate: #Predicate { $0.messageId == packetId })
+		messages.fetchLimit = 1
+		if let message = try context.fetch(messages).first { return message }
+		var attempts = FetchDescriptor<MessageAttemptEntity>(predicate: #Predicate { $0.packetId == packetId })
+		attempts.fetchLimit = 1
+		return try context.fetch(attempts).first?.message
+	}
+
+	/// The ID other nodes most likely know this message by, for replies and reactions to it: the
+	/// delivered attempt's, or else the latest one the radio took.
+	var packetIdOnMesh: Int64 {
+		let isDirect = toUser != nil
+		let attempts = orderedAttempts.filter { !$0.handoffFailed }
+		let known = attempts.first { $0.outcome(isDirect: isDirect) == .delivered } ?? attempts.last
+		return known?.packetId ?? messageId
+	}
+
+	/// The attempt a result for this packet belongs to. One that never reached the radio can't have
+	/// any. Attempts that shared an ID can't be told apart, so the latest of them gets it.
+	func attempt(forPacket packetId: Int64) -> MessageAttemptEntity? {
+		orderedAttempts.last { !$0.handoffFailed && ($0.packetId ?? messageId) == packetId }
+	}
+
+	/// The latest attempt that reached the radio.
 	var latestSentAttempt: MessageAttemptEntity? {
 		orderedAttempts.last { !$0.handoffFailed }
 	}
@@ -207,13 +237,16 @@ extension MessageEntity {
 	}
 
 	/// Starts another attempt. The message has to be in the context already.
+	///
+	/// - Parameter packetId: The ID of the packet, when it isn't the message's own.
 	@discardableResult
-	func addAttempt(isResend: Bool, in context: ModelContext, at date: Date = Date()) -> MessageAttemptEntity {
+	func addAttempt(isResend: Bool, packetId: Int64? = nil, in context: ModelContext, at date: Date = Date()) -> MessageAttemptEntity {
 		// A message from before attempts were stored has gone out at least once.
 		let earlier = attempts.map(\.number).max() ?? (isResend ? 1 : 0)
 		let attempt = MessageAttemptEntity()
 		context.insert(attempt)
 		attempt.number = earlier + 1
+		attempt.packetId = packetId
 		attempt.startedAt = date
 		attempt.message = self
 		return attempt

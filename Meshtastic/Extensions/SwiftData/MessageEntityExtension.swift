@@ -48,7 +48,7 @@ extension MessageEntity {
 	/// message is orphaned. Kept generous so a slow, multi-hop mesh doesn't trip a false timeout.
 	static let sendAckTimeout: TimeInterval = 5 * 60
 
-	/// Puts a failed message back into the sending state so it can go out again under its own id.
+	/// Puts a failed message back into the sending state so it can go out again.
 	///
 	/// The timestamp has to move with the ack fields. `deliveryStatus` decides between "Sending…"
 	/// and "Not delivered" by how long ago the message was sent, so a resend that kept the
@@ -85,13 +85,18 @@ extension MessageEntity {
 		messageTimestamp = previousTimestamp
 	}
 
-	/// Stores the result a routing packet reports, on the message and on its latest attempt.
+	/// Stores the result a routing packet reports, on the attempt it answers and on the message.
 	/// Results the attempt doesn't keep, such as the radio giving up after a confirmation, don't
 	/// change the message either. See `MessageAttemptEntity.recordResult`.
+	///
+	/// The message follows its latest attempt, except that an earlier one can still deliver it.
 	func recordResult(_ error: Routing.Error, from packet: MeshPacket, connectedNodeNum: Int64, at date: Date = Date()) {
 		let isConfirmation = error == .none
 		let isSuperseded = Int64(packet.from) == connectedNodeNum && (realACK || (receivedACK && !isConfirmation))
-		latestSentAttempt?.recordResult(error, from: packet, connectedNodeNum: connectedNodeNum, isDirect: toUser != nil, at: date)
+		let attempt = self.attempt(forPacket: Int64(packet.decoded.requestID))
+		attempt?.recordResult(error, from: packet, connectedNodeNum: connectedNodeNum, isDirect: toUser != nil, at: date)
+		let isDelivery = isConfirmation && (toUser == nil || packet.to != packet.from)
+		guard isDelivery || attempts.isEmpty || attempt?.number == latestSentAttempt?.number else { return }
 		if isConfirmation {
 			receivedACK = true
 			relays += 1

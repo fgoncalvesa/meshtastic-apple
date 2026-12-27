@@ -507,7 +507,7 @@ extension AccessoryManager {
 					meshPacket.decoded = dataMessage
 					meshPacket.decoded.emoji = isEmoji ? 1 : 0
 					if replyID > 0 {
-						meshPacket.decoded.replyID = UInt32(replyID)
+						meshPacket.decoded.replyID = packetIdOnMesh(forMessage: replyID)
 					}
 					meshPacket.wantAck = true
 					newMessage.addAttempt(isResend: false, in: context)
@@ -575,7 +575,15 @@ extension AccessoryManager {
 
 	}
 
-	/// Sends a message that already exists again, keeping its row.
+	/// What to call a message in a reply to it. A message of ours that was sent again can be known
+	/// by the packet ID of a later attempt.
+	private func packetIdOnMesh(forMessage messageId: Int64) -> UInt32 {
+		let message = try? MessageEntity.carried(byPacket: messageId, in: context)
+		return UInt32(message?.packetIdOnMesh ?? messageId)
+	}
+
+	/// Sends a message that already exists again, keeping its row and its id. The packet gets a new
+	/// ID, because the radio silently drops one from the phone whose ID it has recently seen.
 	///
 	/// Retry used to delete the message and call `sendMessage`, which builds a new entity with a
 	/// new id and a new timestamp. The row vanished from the conversation and a different one
@@ -616,9 +624,10 @@ extension AccessoryManager {
 		// The row goes back to "Sending…" and stays in place. Saved before the transmit for the
 		// same reason the first send is: the mesh echoes the packet back within seconds and the
 		// ingest actor's duplicate guard reads the store, so a transmit that beats the save can
-		// re-insert the echo under this same id.
+		// insert the echo as another message.
+		let packetId = UInt32.random(in: UInt32(UInt8.max)..<UInt32.max)
 		message.markResending()
-		let attempt = message.addAttempt(isResend: true, in: context)
+		let attempt = message.addAttempt(isResend: true, packetId: Int64(packetId), in: context)
 		do {
 			try context.save()
 		} catch {
@@ -633,12 +642,11 @@ extension AccessoryManager {
 		dataMessage.portnum = PortNum.textMessageApp
 		dataMessage.emoji = message.isEmoji ? 1 : 0
 		if message.replyID > 0 {
-			dataMessage.replyID = UInt32(message.replyID)
+			dataMessage.replyID = packetIdOnMesh(forMessage: message.replyID)
 		}
 
 		var meshPacket = MeshPacket()
-		// The same id as the first attempt, which is what keeps this one message rather than two.
-		meshPacket.id = UInt32(messageId)
+		meshPacket.id = packetId
 		meshPacket.from = UInt32(fromUserNum)
 		if toUserNum > 0 {
 			meshPacket.to = UInt32(toUserNum)
@@ -668,12 +676,12 @@ extension AccessoryManager {
 		toRadio.packet = meshPacket
 		let logString = String.localizedStringWithFormat(
 			"Resent message %@ from %@ to %@".localized, String(messageId), fromUserNum.toHex(), toUserNum.toHex())
-		MessageSendLog.shared.begin(messageId, transport: self.activeConnection?.device.transportType)
+		MessageSendLog.shared.begin(messageId, packetId: Int64(packetId), transport: self.activeConnection?.device.transportType)
 		do {
 			try await send(toRadio, debugDescription: logString)
-			MessageSendLog.shared.add(.handedOver, to: messageId)
+			MessageSendLog.shared.add(.handedOver, to: Int64(packetId))
 		} catch {
-			MessageSendLog.shared.add(.sendFailed(error: error.localizedDescription), to: messageId)
+			MessageSendLog.shared.add(.sendFailed(error: error.localizedDescription), to: Int64(packetId))
 			attempt.handoffFailed = true
 			message.markResendFailed(ackError: previousAckError, timestamp: previousTimestamp)
 			try? context.save()

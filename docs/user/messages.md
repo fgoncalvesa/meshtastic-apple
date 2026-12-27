@@ -82,7 +82,9 @@ When you open or scan a Meshtastic channel link, review the listed channels and 
 The contact list shows the contacts you can actually direct message. Nodes that report themselves as
 unmessagable, and nodes no public key has been received for, are left out — the radio would refuse to
 send to them. A contact you already have a conversation with stays in the list either way, so an
-existing thread is never hidden.
+existing thread is hidden only by a search or a filter.
+
+The filters are shared with the Nodes screen. If they leave the list empty, tap **Clear Filters**.
 
 ### Encryption
 

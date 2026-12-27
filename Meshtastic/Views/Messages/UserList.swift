@@ -160,6 +160,9 @@ private struct FilteredUserList: View {
 			)
 		}
 		.listStyle(.plain)
+		.overlay {
+			if visibleUsers.isEmpty { noMatches }
+		}
 		.hostedConfirmation(
 			"This conversation will be deleted.",
 			isPresented: $isPresentingDeleteUserMessagesConfirm,
@@ -184,6 +187,30 @@ private struct FilteredUserList: View {
 				for: summaryUserNums,
 				containerGeneration: containerGeneration
 			)
+		}
+	}
+
+	/// Shown when the search or the filters leave nobody in the list. The filters are shared with the
+	/// Nodes screen, so they can be on without having been set here.
+	@ViewBuilder
+	private var noMatches: some View {
+		if filters.isFiltering || !filters.searchText.isEmpty {
+			ContentUnavailableView {
+				Label("No Matching Contacts", systemImage: "magnifyingglass")
+			} description: {
+				Text(filters.isFiltering
+					? "Your filters may be hiding conversations. Nodes and Direct Messages share the same filters."
+					: "Check the spelling or try another name.")
+			} actions: {
+				if filters.isFiltering {
+					Button("Clear Filters") { withAnimation { filters.reset() } }
+						.buttonStyle(.bordered)
+				}
+				if !filters.searchText.isEmpty {
+					Button("Clear Search") { filters.searchText = "" }
+						.buttonStyle(.bordered)
+				}
+			}
 		}
 	}
 

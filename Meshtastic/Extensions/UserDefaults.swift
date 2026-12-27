@@ -100,6 +100,7 @@ extension UserDefaults {
 		case appUpdateLastCheck
 		case appUpdateLatestRelease
 		case appUpdateShownVersion
+		case quickMessages
 	}
 
 	func reset() {

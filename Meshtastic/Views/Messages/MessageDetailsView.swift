@@ -28,6 +28,7 @@ struct MessageDetailsView: View {
 	private var details: some View {
 		let events = MessageSendLog.shared.events(for: message.messageId)
 		let messageRows = MessageDetails.messageRows(for: message)
+		let resultRows = MessageDetails.resultRows(for: message, context: context)
 		let radioRows = MessageDetails.radioRows(accessoryManager: accessoryManager, context: context)
 		let explanation = status.canRetry ? MessageSendLog.explanation(for: events) ?? status.detail : status.detail
 		return List {
@@ -36,7 +37,10 @@ struct MessageDetailsView: View {
 					Label(status.text, systemImage: status.systemImage)
 						.font(.headline)
 						.foregroundStyle(status.color)
-					Text(explanation)
+					// The error code below has the same text when that is all the app knows.
+					if !resultRows.contains(where: { $0.detail == explanation }) {
+						Text(explanation)
+					}
 				}
 				.accessibilityElement(children: .combine)
 				if let onRetry {
@@ -46,6 +50,7 @@ struct MessageDetailsView: View {
 					}
 				}
 			}
+			Section("Final Status") { rows(resultRows) }
 			Section("What Happened") {
 				if events.isEmpty {
 					Text("There is no history for this message. The app keeps it for the last \(MessageSendLog.maximumMessages) messages sent from this version.")
@@ -66,7 +71,7 @@ struct MessageDetailsView: View {
 			Section {
 				Button {
 					UIPasteboard.general.string = MessageDetails.report(
-						status: status.text, explanation: explanation, events: events, rows: messageRows + radioRows)
+						status: status.text, explanation: explanation, events: events, rows: resultRows + messageRows + radioRows)
 					copied = true
 				} label: {
 					Label(copied ? "Copied" : "Copy Details", systemImage: copied ? "checkmark" : "doc.on.doc")
@@ -86,8 +91,15 @@ struct MessageDetailsView: View {
 
 	private func rows(_ rows: [MessageDetails.Row]) -> some View {
 		ForEach(rows) { row in
-			LabeledContent(row.label, value: row.value)
-				.textSelection(.enabled)
+			VStack(alignment: .leading, spacing: 4) {
+				LabeledContent(row.label, value: row.value)
+				if let detail = row.detail {
+					Text(detail)
+						.font(.callout)
+						.foregroundStyle(Color.onSurfaceVariant)
+				}
+			}
+			.textSelection(.enabled)
 		}
 	}
 }
@@ -98,6 +110,13 @@ enum MessageDetails {
 		var id: String { label }
 		let label: String
 		let value: String
+		/// Plain text shown under the row.
+		var detail: String?
+	}
+
+	/// Stands in for anything the radio didn't send. Nothing here is worked out from other values.
+	static var notReported: String {
+		String(localized: "Not reported", comment: "Message details: the radio didn't send this value")
 	}
 
 	static func messageRows(for message: MessageEntity) -> [Row] {
@@ -118,18 +137,55 @@ enum MessageDetails {
 		} else {
 			rows.append(Row(label: String(localized: "Channel"), value: String(message.channel)))
 		}
-		if message.ackError != 0 {
-			let name = RoutingError(rawValue: Int(message.ackError)).map { String(describing: $0) } ?? "?"
-			rows.append(Row(label: String(localized: "Error Code"), value: "\(message.ackError) (\(name))"))
-		}
-		if message.ackTimestamp > 0 {
-			let answered = Date(timeIntervalSince1970: TimeInterval(message.ackTimestamp))
-			rows.append(Row(label: String(localized: "Last Answer"), value: answered.formatted(date: .abbreviated, time: .standard)))
-		}
-		if message.ackSNR != 0 {
-			rows.append(Row(label: String(localized: "Answer SNR"), value: String(format: "%.2f dB", message.ackSNR)))
-		}
 		return rows
+	}
+
+	/// How the latest attempt ended.
+	static func resultRows(for message: MessageEntity, context: ModelContext) -> [Row] {
+		let hasResult = message.hasResult
+		let error = errorCode(Int(message.ackError))
+		return [
+			Row(
+				label: String(localized: "Error Code"),
+				value: hasResult ? "\(message.ackError) (\(error.name))" : notReported,
+				detail: message.ackError == 0 ? nil : error.explanation),
+			Row(
+				label: String(localized: "Final Status Time"),
+				value: hasResult && message.ackTimestamp > 0
+					? Date(timeIntervalSince1970: TimeInterval(message.ackTimestamp)).formatted(date: .abbreviated, time: .standard)
+					: notReported),
+			Row(label: String(localized: "Reported By"), value: hasResult ? reporter(of: message, context: context) : notReported),
+			Row(
+				label: String(localized: "Time to Result"),
+				value: (hasResult ? message.timeToResult : nil).map {
+					String(localized: "\($0.formatted(.number.precision(.fractionLength(1)))) seconds", comment: "Message details: time between sending and the result")
+				} ?? notReported)
+		]
+	}
+
+	/// The protobuf's name for a routing error, and what it means in plain words.
+	static func errorCode(_ code: Int) -> (name: String, explanation: String) {
+		guard let error = RoutingError(rawValue: code) else {
+			return (
+				String(localized: "unknown", comment: "Message details: a routing error code the app doesn't know"),
+				String(localized: "This app doesn't know this error code. Newer radio firmware may have added it."))
+		}
+		return (String(describing: error.protoEnumValue()), error.description)
+	}
+
+	private static func reporter(of message: MessageEntity, context: ModelContext) -> String {
+		guard let num = message.resultReporter, let isConnectedNode = message.resultFromConnectedNode else { return notReported }
+		return isConnectedNode
+			? String(localized: "This radio", comment: "Message details: the connected radio reported the result")
+			: nodeName(num, context: context)
+	}
+
+	/// A node's name and ID, or only its ID when the name isn't known.
+	static func nodeName(_ num: Int64, context: ModelContext) -> String {
+		var descriptor = FetchDescriptor<UserEntity>(predicate: #Predicate { $0.num == num })
+		descriptor.fetchLimit = 1
+		guard let name = (try? context.fetch(descriptor))?.first?.localLongName, !name.isEmpty else { return num.toHex() }
+		return "\(name) (\(num.toHex()))"
 	}
 
 	@MainActor
@@ -160,7 +216,7 @@ enum MessageDetails {
 		var lines = [status, explanation, ""]
 		lines += events.map { "\($0.date.formatted(.iso8601)) \($0.text)" }
 		if !events.isEmpty { lines.append("") }
-		lines += rows.map { "\($0.label): \($0.value)" }
+		lines += rows.map { row in "\(row.label): \(row.value)" + (row.detail.map { " - \($0)" } ?? "") }
 		return lines.joined(separator: "\n")
 	}
 }

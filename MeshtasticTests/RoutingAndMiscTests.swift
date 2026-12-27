@@ -83,7 +83,7 @@ struct RoutingErrorDetailedTests {
 
 	@Test func description_usesActionableDesignIssueWording() {
 		let expected: [(RoutingError, String)] = [
-			(.maxRetransmit, "No node confirmed this message. Try again when you have better signal or more mesh coverage."),
+			(.maxRetransmit, "Your radio retried but heard no confirmation. The message may still have been received."),
 			(.noChannel, "The sender or recipient could not use a matching channel/key for this message."),
 			(.noInterface, "The sender has no usable radio interface for this message."),
 			(.dutyCycleLimit, "Local airtime limits are temporarily blocking sends. Wait before trying again."),

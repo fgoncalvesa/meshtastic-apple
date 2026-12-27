@@ -411,6 +411,7 @@ extension AccessoryManager {
 					context.insert(newMessage)
 					newMessage.messageId = Int64(UInt32.random(in: UInt32(UInt8.max)..<UInt32.max))
 					newMessage.messageTimestamp =  Int32(Date().timeIntervalSince1970)
+					newMessage.sentAt = Date()
 					newMessage.receivedACK = false
 					newMessage.read = true
 					if toUserNum > 0 {
@@ -609,6 +610,7 @@ extension AccessoryManager {
 		// "Not delivered", which is five minutes of looking like it is still on its way.
 		let previousAckError = message.ackError
 		let previousTimestamp = message.messageTimestamp
+		let previousSentAt = message.sentAt
 
 		// The row goes back to "Sending…" and stays in place. Saved before the transmit for the
 		// same reason the first send is: the mesh echoes the packet back within seconds and the
@@ -663,7 +665,7 @@ extension AccessoryManager {
 			MessageSendLog.shared.add(.handedOver, to: messageId)
 		} catch {
 			MessageSendLog.shared.add(.sendFailed(error: error.localizedDescription), to: messageId)
-			message.markResendFailed(ackError: previousAckError, timestamp: previousTimestamp)
+			message.markResendFailed(ackError: previousAckError, timestamp: previousTimestamp, sentAt: previousSentAt)
 			try? context.save()
 			Logger.mesh.error("💥 Could not resend \(messageId, privacy: .public): \(error.localizedDescription, privacy: .public)")
 			throw error

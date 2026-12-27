@@ -55,6 +55,7 @@ extension MessageEntity {
 	/// original timestamp would be past `sendAckTimeout` already and the row would show as failed
 	/// again straight away.
 	func markResending(at date: Date = Date()) {
+		sentAt = date
 		receivedACK = false
 		realACK = false
 		ackError = 0
@@ -79,14 +80,61 @@ extension MessageEntity {
 	///
 	/// An acknowledgement that arrived while the transmit was failing wins: the message did get
 	/// through, whatever the transport reported afterwards.
-	func markResendFailed(ackError previousAckError: Int32, timestamp previousTimestamp: Int32) {
+	func markResendFailed(ackError previousAckError: Int32, timestamp previousTimestamp: Int32, sentAt previousSentAt: Date? = nil) {
 		guard !receivedACK, ackError == 0 else { return }
+		sentAt = previousSentAt
 		ackError = previousAckError
 		messageTimestamp = previousTimestamp
 	}
 
+	/// Stores the result a routing packet reports for this message.
+	///
+	/// A direct message can get several: the connected radio's own packet when it hears the message
+	/// repeated, then the recipient's answer. The recipient's answer is kept over anything the
+	/// connected radio says later, and a confirmation is kept over the radio later giving up.
+	func recordResult(_ error: Routing.Error, from packet: MeshPacket, connectedNodeNum: Int64, at date: Date = Date()) {
+		let isFromConnectedNode = Int64(packet.from) == connectedNodeNum
+		let isConfirmation = error == .none
+		let isSuperseded = isFromConnectedNode && (realACK || (receivedACK && !isConfirmation))
+		if isConfirmation {
+			receivedACK = true
+			relays += 1
+			// The recipient's own answer to a direct message. An error from it is an answer too,
+			// but it doesn't mean the message was delivered.
+			if toUser != nil, packet.to != packet.from { realACK = true }
+		}
+		guard !isSuperseded else { return }
+
+		ackError = Int32(error.rawValue)
+		relayNode = Int64(packet.relayNode)
+		ackSNR = packet.rxSnr
+		ackTimestamp = packet.rxTime > 0
+			? Int32(truncatingIfNeeded: packet.rxTime)
+			: Int32(date.timeIntervalSince1970)
+		resultReceivedAt = date
+		resultReporter = packet.from == 0 ? nil : Int64(packet.from)
+		resultFromConnectedNode = packet.from == 0 ? nil : isFromConnectedNode
+	}
+
+	/// Whether a result came back for the latest attempt. The result fields below it are only
+	/// overwritten by the next result, so they are stale while a resend is still waiting.
+	var hasResult: Bool { receivedACK || ackError != 0 }
+
+	/// Seconds from handing the message to the radio until its result reached the app, both on the
+	/// phone's clock.
+	var timeToResult: TimeInterval? {
+		guard let sentAt, let resultReceivedAt, resultReceivedAt >= sentAt else { return nil }
+		return resultReceivedAt.timeIntervalSince(sentAt)
+	}
+
+	/// Whether the recipient of a direct message reported an error. A relay may have confirmed the
+	/// message before that.
+	private var wasRejectedByRecipient: Bool {
+		!realACK && ackError != 0 && resultFromConnectedNode == false
+	}
+
 	func deliveryStatus(isDirectMessage: Bool) -> MessageDeliveryStatus {
-		if receivedACK {
+		if receivedACK, !(isDirectMessage && wasRejectedByRecipient) {
 			if isDirectMessage {
 				return realACK ? .deliveredToRecipient : .relayedNotConfirmed
 			}

@@ -39,6 +39,17 @@ final class MessageEntity {
 	/// Firmware only ever sets this on broadcasts — never on DMs — so it can be trusted on its own.
 	var xeddsaSigned: Bool = false
 
+	// How a sent message ended. Optional so older messages, which never stored these, read as
+	// "Not reported" instead of a made-up value.
+	/// When the app last sent this message, on the phone's clock.
+	var sentAt: Date?
+	/// When the result reached the app, on the phone's clock.
+	var resultReceivedAt: Date?
+	/// The node that sent the routing packet with the result.
+	var resultReporter: Int64?
+	/// Whether that node was the connected radio when the result arrived.
+	var resultFromConnectedNode: Bool?
+
 	var fromUser: UserEntity?
 	var toUser: UserEntity?
 

@@ -1,5 +1,6 @@
 import Foundation
 import MeshtasticProtobufs
+import SwiftData
 import Testing
 
 @testable import Meshtastic
@@ -96,14 +97,18 @@ struct MessageSendLogTests {
 	}
 
 	@Test("The copied report leaves out the message text")
-	func report() {
+	func report() throws {
+		let schema = Schema(versionedSchema: MeshtasticSchema.current)
+		let container = try ModelContainer(
+			for: schema,
+			configurations: ModelConfiguration("MessageSendLogTests-\(UUID().uuidString)", schema: schema, isStoredInMemoryOnly: true))
 		let message = MessageEntity()
 		message.messageId = 42
 		message.messagePayload = "secret words"
 		message.ackError = Int32(RoutingError.noChannel.rawValue)
 
 		let text = MessageDetails.report(
-			status: "Not delivered", explanation: "Why", events: [], rows: MessageDetails.messageRows(for: message))
+			status: "Not delivered", explanation: "Why", events: [], rows: MessageDetails.resultRows(for: message, context: container.mainContext) + MessageDetails.messageRows(for: message))
 
 		#expect(text.contains("42"))
 		#expect(text.contains("6 (noChannel)"))

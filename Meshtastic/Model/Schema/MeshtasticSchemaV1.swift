@@ -18,6 +18,7 @@ enum MeshtasticSchemaV1: VersionedSchema {
 			UserEntity.self,
 			MyInfoEntity.self,
 			MessageEntity.self,
+			MessageAttemptEntity.self,
 			ChannelEntity.self,
 			ChannelConversationEntity.self,
 			PositionEntity.self,

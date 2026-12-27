@@ -39,35 +39,10 @@ final class MessageEntity {
 	/// Firmware only ever sets this on broadcasts — never on DMs — so it can be trusted on its own.
 	var xeddsaSigned: Bool = false
 
-	// How a sent message ended. Optional so older messages, which never stored these, read as
-	// "Not reported" instead of a made-up value.
-	/// When the app last sent this message, on the phone's clock.
-	var sentAt: Date?
-	/// When the result reached the app, on the phone's clock.
-	var resultReceivedAt: Date?
-	/// The node that sent the routing packet with the result.
-	var resultReporter: Int64?
-	/// Whether that node was the connected radio when the result arrived.
-	var resultFromConnectedNode: Bool?
-	/// The signal strength of the packet with the result, as the connected radio heard it. Its SNR
-	/// is `ackSNR` and its relay is `relayNode`, where 0 means the radio didn't send one.
-	var resultRSSI: Int32?
-	/// How many hops that packet took to reach the connected radio.
-	var resultHops: Int32?
-
-	// The connected radio when the message was last sent. Written together by `SendConditions`.
-	var sentFromNode: Int64?
-	var sentHopLimit: Int32?
-	/// False when the radio used its own LoRa settings instead of a preset.
-	var sentWithPreset: Bool?
-	var sentModemPreset: Int32?
-	/// When the radio measured the three readings below.
-	var sentMetricsTime: Date?
-	var sentChannelUtilization: Float?
-	var sentAirUtilTx: Float?
-	var sentBatteryLevel: Int32?
-	/// What the user called the test they were running, such as "Attic".
-	var testLabel: String?
+	/// Every try at sending this message. Empty for received messages, and for ones sent before
+	/// attempts were stored.
+	@Relationship(deleteRule: .cascade, inverse: \MessageAttemptEntity.message)
+	var attempts: [MessageAttemptEntity] = []
 
 	var fromUser: UserEntity?
 	var toUser: UserEntity?

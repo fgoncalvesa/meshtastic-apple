@@ -6,7 +6,7 @@ import SwiftUI
 struct DeliveryStatsView: View {
 	@Environment(\.modelContext) private var context
 	@EnvironmentObject private var accessoryManager: AccessoryManager
-	@AppStorage(SendConditions.testLabelKey) private var testLabel = ""
+	@AppStorage(MessageAttemptEntity.testLabelKey) private var testLabel = ""
 	@State private var records: [DeliveryRecord] = []
 	@State private var period = DeliveryPeriod.today
 	/// Nil shows every message.
@@ -29,7 +29,7 @@ struct DeliveryStatsView: View {
 					}
 				}
 			}
-			totals(DeliveryStats(shown))
+			totals(shown)
 			if !shown.isEmpty {
 				Section("Channel and Direct") {
 					breakdown(String(localized: "Channel messages"), shown.filter { !$0.isDirect })
@@ -39,7 +39,7 @@ struct DeliveryStatsView: View {
 					ForEach(nodes(in: shown), id: \.self) { node in
 						breakdown(
 							node.map { MessageDetails.nodeName($0, context: context) } ?? MessageDetails.notReported,
-							shown.filter { $0.node == node })
+							DeliveryStats.filter(shown) { $0.node == node })
 					}
 				}
 			}
@@ -62,7 +62,7 @@ struct DeliveryStatsView: View {
 				}
 				.disabled(shown.isEmpty)
 			} footer: {
-				Text("Exports the messages counted above. The file has node IDs and your labels, but not the text of the messages.")
+				Text("Exports each attempt counted above, with times in UTC. The file has node IDs and your labels, but not the text of the messages.")
 			}
 		}
 		.navigationTitle("Delivery Stats")
@@ -89,12 +89,12 @@ struct DeliveryStatsView: View {
 	}
 
 	private var labels: [String] {
-		Set(records.compactMap(\.conditions.testLabel)).sorted { $0.localizedStandardCompare($1) == .orderedAscending }
+		Set(records.flatMap(\.attempts).compactMap(\.testLabel)).sorted { $0.localizedStandardCompare($1) == .orderedAscending }
 	}
 
 	/// Busiest first.
 	private func nodes(in records: [DeliveryRecord]) -> [Int64?] {
-		Dictionary(grouping: records, by: \.node)
+		Dictionary(grouping: records.flatMap(\.attempts), by: \.node)
 			.sorted { ($1.value.count, $0.key ?? .max) < ($0.value.count, $1.key ?? .max) }
 			.map(\.key)
 	}
@@ -109,24 +109,35 @@ struct DeliveryStatsView: View {
 		if let labelFilter, !labels.contains(labelFilter) { self.labelFilter = nil }
 	}
 
-	private func totals(_ stats: DeliveryStats) -> some View {
+	@ViewBuilder
+	private func totals(_ records: [DeliveryRecord]) -> some View {
+		Section("Messages") {
+			counts(DeliveryStats(messages: records))
+		}
 		Section {
-			LabeledContent("Success Rate", value: Self.rate(stats))
-				.font(.headline)
-			LabeledContent("Sent", value: stats.sent.formatted())
-			LabeledContent("Delivered", value: stats.delivered.formatted())
-			LabeledContent("Failed", value: stats.failed.formatted())
-			LabeledContent("Pending", value: stats.pending.formatted())
+			counts(DeliveryStats(attempts: records))
+		} header: {
+			Text("Attempts")
 		} footer: {
-			Text("The success rate leaves out pending messages. A direct message stays pending if a relay repeated it but the recipient never confirmed it. A message with no result after 5 minutes counts as failed.")
+			Text("Each time you tap Try Again is another attempt at the same message. A message is delivered once any attempt is. The success rates leave out pending ones. A direct message stays pending if a relay repeated it but the recipient never confirmed it. No result after 5 minutes counts as failed. Messages sent before the app kept attempts count as one.")
 		}
 	}
 
+	@ViewBuilder
+	private func counts(_ stats: DeliveryStats) -> some View {
+		LabeledContent("Success Rate", value: Self.rate(stats))
+			.font(.headline)
+		LabeledContent("Delivered", value: Self.delivered(stats))
+		LabeledContent("Failed", value: stats.failed.formatted())
+		LabeledContent("Pending", value: stats.pending.formatted())
+	}
+
 	private func breakdown(_ title: String, _ records: [DeliveryRecord]) -> some View {
-		let stats = DeliveryStats(records)
+		let messages = DeliveryStats(messages: records)
+		let attempts = DeliveryStats(attempts: records)
 		return VStack(alignment: .leading, spacing: 4) {
-			LabeledContent(title, value: Self.rate(stats))
-			Text("\(stats.sent) sent, \(stats.delivered) delivered, \(stats.failed) failed, \(stats.pending) pending")
+			LabeledContent(title, value: Self.rate(messages))
+			Text("Delivered \(Self.delivered(messages)) messages, \(Self.delivered(attempts)) attempts", comment: "Delivery stats: %@ is a count such as 1 of 2")
 				.font(.callout)
 				.foregroundStyle(Color.onSurfaceVariant)
 		}
@@ -137,23 +148,27 @@ struct DeliveryStatsView: View {
 	private func failures(in records: [DeliveryRecord]) -> some View {
 		let failures = DeliveryStats.failures(in: records)
 		if !failures.isEmpty {
-			Section("Failures by Error Code") {
-				ForEach(failures, id: \.code) { failure in
+			Section("Failed Attempts by Error Code") {
+				ForEach(failures, id: \.outcome) { failure in
 					VStack(alignment: .leading, spacing: 4) {
-						if let code = failure.code {
+						if case .failed(let code) = failure.outcome {
 							let error = MessageDetails.errorCode(code)
 							LabeledContent("\(code) (\(error.name))", value: failure.count.formatted())
 							Text(error.explanation)
 								.font(.callout)
 								.foregroundStyle(Color.onSurfaceVariant)
 						} else {
-							LabeledContent("No result came back", value: failure.count.formatted())
+							LabeledContent(MessageDetails.outcome(failure.outcome), value: failure.count.formatted())
 						}
 					}
 					.accessibilityElement(children: .combine)
 				}
 			}
 		}
+	}
+
+	private static func delivered(_ stats: DeliveryStats) -> String {
+		String(localized: "\(stats.delivered) of \(stats.sent)", comment: "Delivery stats: how many were delivered out of how many were sent")
 	}
 
 	private static func rate(_ stats: DeliveryStats) -> String {

@@ -51,10 +51,11 @@ struct NodeRenumberTests {
 		message.messageId = 90_001
 		message.messagePayload = "sent before the upgrade"
 		message.relayNode = old
-		message.resultReporter = old
-		message.sentFromNode = old
 		message.fromUser = user
 		context.insert(message)
+		let attempt = message.addAttempt(isResend: false, in: context)
+		attempt.reporter = old
+		attempt.connectedNode = old
 
 		let route = TraceRouteEntity()
 		route.id = 90_002
@@ -98,8 +99,8 @@ struct NodeRenumberTests {
 		#expect(node.id == new)
 		#expect(myInfo.myNodeNum == new)
 		#expect(message.relayNode == new)
-		#expect(message.resultReporter == new)
-		#expect(message.sentFromNode == new)
+		#expect(attempt.reporter == new)
+		#expect(attempt.connectedNode == new)
 		#expect(route.fromNum == new)
 		#expect(route.toNum == 42, "an unrelated node number is left alone")
 		#expect(hop.num == new)

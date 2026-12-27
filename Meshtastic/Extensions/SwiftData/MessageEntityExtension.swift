@@ -55,7 +55,6 @@ extension MessageEntity {
 	/// original timestamp would be past `sendAckTimeout` already and the row would show as failed
 	/// again straight away.
 	func markResending(at date: Date = Date()) {
-		sentAt = date
 		receivedACK = false
 		realACK = false
 		ackError = 0
@@ -80,22 +79,19 @@ extension MessageEntity {
 	///
 	/// An acknowledgement that arrived while the transmit was failing wins: the message did get
 	/// through, whatever the transport reported afterwards.
-	func markResendFailed(ackError previousAckError: Int32, timestamp previousTimestamp: Int32, conditions previousConditions: SendConditions? = nil) {
+	func markResendFailed(ackError previousAckError: Int32, timestamp previousTimestamp: Int32) {
 		guard !receivedACK, ackError == 0 else { return }
-		previousConditions?.store(on: self)
 		ackError = previousAckError
 		messageTimestamp = previousTimestamp
 	}
 
-	/// Stores the result a routing packet reports for this message.
-	///
-	/// A direct message can get several: the connected radio's own packet when it hears the message
-	/// repeated, then the recipient's answer. The recipient's answer is kept over anything the
-	/// connected radio says later, and a confirmation is kept over the radio later giving up.
+	/// Stores the result a routing packet reports, on the message and on its latest attempt.
+	/// Results the attempt doesn't keep, such as the radio giving up after a confirmation, don't
+	/// change the message either. See `MessageAttemptEntity.recordResult`.
 	func recordResult(_ error: Routing.Error, from packet: MeshPacket, connectedNodeNum: Int64, at date: Date = Date()) {
-		let isFromConnectedNode = Int64(packet.from) == connectedNodeNum
 		let isConfirmation = error == .none
-		let isSuperseded = isFromConnectedNode && (realACK || (receivedACK && !isConfirmation))
+		let isSuperseded = Int64(packet.from) == connectedNodeNum && (realACK || (receivedACK && !isConfirmation))
+		latestSentAttempt?.recordResult(error, from: packet, connectedNodeNum: connectedNodeNum, isDirect: toUser != nil, at: date)
 		if isConfirmation {
 			receivedACK = true
 			relays += 1
@@ -111,43 +107,12 @@ extension MessageEntity {
 		ackTimestamp = packet.rxTime > 0
 			? Int32(truncatingIfNeeded: packet.rxTime)
 			: Int32(date.timeIntervalSince1970)
-		resultReceivedAt = date
-		resultReporter = packet.from == 0 ? nil : Int64(packet.from)
-		resultFromConnectedNode = packet.from == 0 ? nil : isFromConnectedNode
-		resultRSSI = packet.hasRxRssi && packet.rxRssi != 0 ? packet.rxRssi : nil
-		// A starting hop count of 0 means it wasn't sent, so the hops can't be counted. Packets the
-		// connected radio makes itself never have one.
-		resultHops = packet.hopStart > 0 && packet.hopStart >= packet.hopLimit
-			? Int32(packet.hopStart - packet.hopLimit)
-			: nil
-	}
-
-	/// Whether a result came back for the latest attempt. The result fields below it are only
-	/// overwritten by the next result, so they are stale while a resend is still waiting.
-	var hasResult: Bool { receivedACK || ackError != 0 }
-
-	/// Seconds from handing the message to the radio until its result reached the app, both on the
-	/// phone's clock.
-	var timeToResult: TimeInterval? {
-		guard let sentAt, let resultReceivedAt, resultReceivedAt >= sentAt else { return nil }
-		return resultReceivedAt.timeIntervalSince(sentAt)
 	}
 
 	/// Whether the recipient of a direct message reported an error. A relay may have confirmed the
 	/// message before that.
 	private var wasRejectedByRecipient: Bool {
-		!realACK && ackError != 0 && resultFromConnectedNode == false
-	}
-
-	/// How a sent message counts in Delivery Stats. It follows `deliveryStatus`, except that a
-	/// direct message only a relay confirmed is pending: nobody reported that it arrived or failed.
-	func deliveryOutcome(now: Date = Date()) -> DeliveryOutcome {
-		let isDirectMessage = toUser != nil
-		if receivedACK, !(isDirectMessage && wasRejectedByRecipient) {
-			return !isDirectMessage || realACK ? .delivered : .pending
-		}
-		if ackError != 0 { return .failed }
-		return now.timeIntervalSince(timestamp) > Self.sendAckTimeout ? .failed : .pending
+		!realACK && ackError != 0 && latestSentAttempt?.reportedByConnectedNode == false
 	}
 
 	func deliveryStatus(isDirectMessage: Bool) -> MessageDeliveryStatus {

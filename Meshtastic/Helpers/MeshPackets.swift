@@ -1713,8 +1713,7 @@ actor MeshPackets: ModelActor {
 			let fetchDescriptor = FetchDescriptor<MessageEntity>(predicate: #Predicate { $0.messageId == requestID })
 
 			do {
-				let fetchedMessage = try modelContext.fetch(fetchDescriptor)
-				guard let message = fetchedMessage.first else { return }
+				guard let message = try modelContext.fetch(fetchDescriptor).first else { return }
 				message.recordResult(routingMessage.errorReason, from: packet, connectedNodeNum: connectedNodeNum)
 				noteMessageChange()
 				scheduleDebouncedSave()

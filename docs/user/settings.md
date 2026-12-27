@@ -219,11 +219,11 @@ A frequency slot must be within the range for the region and preset; the screen 
 
 ## Delivery Stats
 
-**Settings → Logging → Delivery Stats** counts the messages sent from this app: how many were delivered, failed or are pending, for today, the last 7 days or all time. It splits them by channel and direct messages, by the node you were connected to, and by error code. Reactions aren't counted.
+**Settings → Logging → Delivery Stats** counts the messages sent from this app: how many were delivered, failed or are pending, for today, the last 7 days or all time. It splits them by channel and direct messages, by the node you were connected to, and by error code. Messages and attempts are counted separately: a message that failed once and was delivered on **Try Again** is 1 of 1 messages and 1 of 2 attempts. Reactions aren't counted.
 
 Pending messages are left out of the success rate. A direct message stays pending if a relay repeated it but the recipient never confirmed it. A message with no result after 5 minutes counts as failed.
 
-To compare places or antennas, type a **Test Label** such as "Attic". It is saved with every message you send until you clear it, and you can then show only the messages with that label. **Export CSV** saves the messages being shown, with node IDs and labels but not the text of the messages.
+To compare places or antennas, type a **Test Label** such as "Attic". It is saved with every message you send until you clear it, and you can then show only the messages with that label. **Export CSV** saves each attempt being shown, with times in UTC, node IDs and labels, but not the text of the messages.
 
 ## Tools
 

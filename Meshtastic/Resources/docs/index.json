@@ -324,17 +324,17 @@
             "node",
             "text",
             "channels",
+            "radio",
             "fill",
             "circle",
-            "radio",
             "direct",
             "conversation",
             "tap",
+            "sent",
             "name",
             "formatting",
             "available",
             "app",
-            "sent",
             "public",
             "orange",
             "markdown",
@@ -348,7 +348,7 @@
             "recipient",
             "meshtastic"
         ],
-        "charCount": 17310
+        "charCount": 17649
     },
     {
         "id": "mqtt",
@@ -441,8 +441,8 @@
             "settings",
             "node",
             "channel",
-            "region",
             "messages",
+            "region",
             "firmware",
             "device",
             "from",
@@ -467,7 +467,7 @@
             "before",
             "beacon"
         ],
-        "charCount": 24022
+        "charCount": 24181
     },
     {
         "id": "showcase",
@@ -819,7 +819,7 @@
             "jun",
             "device"
         ],
-        "charCount": 22524
+        "charCount": 22551
     },
     {
         "id": "adding-features",

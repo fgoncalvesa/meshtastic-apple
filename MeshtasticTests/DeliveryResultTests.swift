@@ -30,13 +30,14 @@ struct DeliveryResultTests {
 		return user
 	}
 
+	/// - Parameter sentAt: Nil makes a message from before attempts were stored.
 	private func makeMessage(to user: UserEntity? = nil, sentAt: Date? = Date()) -> MessageEntity {
 		let message = MessageEntity()
 		context.insert(message)
 		message.messageId = 42
 		message.messageTimestamp = Int32((sentAt ?? Date()).timeIntervalSince1970)
-		message.sentAt = sentAt
 		message.toUser = user
+		if let sentAt { message.addAttempt(isResend: false, in: context, at: sentAt) }
 		return message
 	}
 
@@ -113,12 +114,22 @@ struct DeliveryResultTests {
 		let start = Date(timeIntervalSince1970: 1_800_000_000)
 		let message = makeMessage(sentAt: start)
 		message.recordResult(.maxRetransmit, from: packet(from: Self.radio), connectedNodeNum: Self.radio, at: start.addingTimeInterval(30))
-		#expect(message.timeToResult == 30)
+		#expect(value("Time to Result", of: message) == "30.0 seconds")
 
 		message.markResending(at: start.addingTimeInterval(100))
+		message.addAttempt(isResend: true, in: context, at: start.addingTimeInterval(100))
 		#expect(value("Time to Result", of: message) == "Not reported")
 		message.recordResult(.none, from: packet(from: Self.radio), connectedNodeNum: Self.radio, at: start.addingTimeInterval(102.5))
-		#expect(message.timeToResult == 2.5)
+		#expect(value("Time to Result", of: message) == "2.5 seconds")
+
+		let attempts = message.orderedAttempts
+		#expect(attempts.map(\.number) == [1, 2])
+		#expect(attempts.map { $0.outcome(isDirect: false) } == [.failed(code: 5), .delivered])
+		let rows = MessageDetails.attemptRows(for: attempts[0], of: message)
+		#expect(rows.map(\.label) == ["Packet ID", "Started", "Result", "Duration"])
+		#expect(rows[0].value == "42")
+		#expect(rows[2].value == "Failed: 5 (maxRetransmit)")
+		#expect(rows[3].value == "30.0 seconds")
 	}
 
 	@Test("The recipient's answer replaces the radio's, and not the other way round")
@@ -130,7 +141,7 @@ struct DeliveryResultTests {
 		message.recordResult(.none, from: packet(from: Self.friend), connectedNodeNum: Self.radio)
 		message.recordResult(.none, from: packet(from: Self.radio), connectedNodeNum: Self.radio)
 		#expect(message.realACK)
-		#expect(message.resultReporter == Self.friend)
+		#expect(message.decidingAttempt?.reporter == Self.friend)
 	}
 
 	@Test("A radio giving up doesn't undo a confirmation")
@@ -245,36 +256,35 @@ struct DeliveryResultTests {
 		MessageDetails.conditionRows(for: message, context: context).first { $0.label == label }?.value
 	}
 
-	@Test("The radio's settings and latest readings are kept with a sent message")
-	func sendConditions() {
+	@Test("The radio's settings and latest readings are kept with an attempt")
+	func sendConditions() throws {
 		let now = Date(timeIntervalSince1970: 1_800_000_000)
 		_ = makeRadio()
 		addMetrics(at: now.addingTimeInterval(-3600), channelUtilization: 40, airUtilTx: 9, batteryLevel: 20)
 		addMetrics(at: now.addingTimeInterval(-90), channelUtilization: 12.5, airUtilTx: nil, batteryLevel: 87)
-		let message = makeMessage()
-		SendConditions(node: Self.radio, packetHopLimit: 0, context: context, at: now).store(on: message)
+		let message = makeMessage(sentAt: now)
+		let attempt = try #require(message.orderedAttempts.first)
+		attempt.recordConditions(node: Self.radio, packetHopLimit: 0, context: context, defaults: try makeDefaults())
 
-		#expect(message.sentModemPreset == Int32(ModemPresets.longFast.rawValue))
-		#expect(message.sentFromNode == Self.radio)
+		#expect(attempt.modemPreset == Int32(ModemPresets.longFast.rawValue))
+		#expect(attempt.connectedNode == Self.radio)
 		#expect(condition("Hop Limit When Sent", of: message) == "3")
 		#expect(condition("Channel Utilization", of: message)?.hasPrefix("12") == true)
 		#expect(condition("Airtime", of: message) == "Not reported")
 		#expect(condition("Battery", of: message) == "87%")
 		#expect(condition("Age of Readings", of: message)?.contains("1 minute") == true)
-	}
 
-	@Test("A hop limit the app sets for a far node is the one kept")
-	func packetHopLimit() {
-		_ = makeRadio()
-		#expect(SendConditions(node: Self.radio, packetHopLimit: 5, context: context).hopLimit == 5)
+		// The app sets a higher limit itself for a far node.
+		attempt.recordConditions(node: Self.radio, packetHopLimit: 5, context: context, defaults: try makeDefaults())
+		#expect(attempt.hopLimit == 5)
 	}
 
 	@Test("Readings without a time and radios without settings aren't reported")
 	func missingConditions() throws {
 		addMetrics(at: nil, channelUtilization: 0, airUtilTx: 0, batteryLevel: 0)
 		let message = makeMessage()
-		let defaults = try #require(UserDefaults(suiteName: "DeliveryResultTests.\(UUID().uuidString)"))
-		SendConditions(node: Self.radio, packetHopLimit: 0, context: context, defaults: defaults).store(on: message)
+		message.orderedAttempts.first?
+			.recordConditions(node: Self.radio, packetHopLimit: 0, context: context, defaults: try makeDefaults())
 		let unreported = MessageDetails.conditionRows(for: message, context: context).filter { $0.value == "Not reported" }
 		#expect(unreported.count == 6)
 		#expect(condition("Connected Node", of: message) == Self.radio.toHex())
@@ -283,17 +293,21 @@ struct DeliveryResultTests {
 		#expect(old.allSatisfy { $0.value == "Not reported" })
 	}
 
-	@Test("A resend that never left keeps the earlier conditions")
-	func failedResend() {
-		_ = makeRadio()
+	@Test("A result goes to the last attempt that reached the radio")
+	func failedHandoff() {
 		let message = makeMessage()
-		message.ackError = 5
-		SendConditions(node: Self.radio, packetHopLimit: 4, context: context).store(on: message)
-		let before = SendConditions(of: message)
+		message.addAttempt(isResend: true, in: context).handoffFailed = true
+		message.recordResult(.none, from: packet(from: Self.radio), connectedNodeNum: Self.radio)
+		#expect(message.orderedAttempts.map { $0.outcome(isDirect: false) } == [.delivered, .notHandedOver])
+	}
 
-		message.markResending()
-		SendConditions(node: Self.friend, packetHopLimit: 0, context: context).store(on: message)
-		message.markResendFailed(ackError: 5, timestamp: 1, conditions: before)
-		#expect(SendConditions(of: message) == before)
+	@Test("Resending a message from before attempts were stored starts at attempt 2")
+	func resendOldMessage() {
+		let message = makeMessage(sentAt: nil)
+		#expect(message.addAttempt(isResend: true, in: context).number == 2)
+	}
+
+	private func makeDefaults() throws -> UserDefaults {
+		try #require(UserDefaults(suiteName: "DeliveryResultTests.\(UUID().uuidString)"))
 	}
 }

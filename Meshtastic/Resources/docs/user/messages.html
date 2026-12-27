@@ -160,7 +160,8 @@ Send channel broadcasts and direct messages. Long press any message for actions 
 <p>Tap a message you sent, or its status, to open <strong>Delivery Details</strong>. It says why the message failed as far as the app can tell, lists what happened to it step by step, and shows the error code and your radio's settings. <strong>Copy Details</strong> copies all of that without the text of the message.</p>
 <p>It also shows:</p>
 <ul>
-<li><strong>Final Status</strong> — the error code in plain words, when the result came in, how long it took, and which node reported it. <strong>This radio</strong> means the radio you are connected to.</li>
+<li><strong>Final Status</strong> — the error code in plain words, when the result came in, how long it took, and which node reported it. <strong>This radio</strong> means the radio you are connected to. If it confirms a channel message, it heard another node repeat it, but not which one.</li>
+<li><strong>Attempts</strong> — each time the message was sent, with its packet ID, start time, result and how long that took. <strong>Try Again</strong> starts another attempt with the same packet ID. A radio can ignore a packet it has already seen, so an attempt can end with no result.</li>
 <li><strong>Signal and Relay</strong> — how your radio heard the result, and every node that may have relayed it. A relay is known only by the last two digits of its ID, so the app never says for certain which node it was. For channel messages your radio needs firmware 2.8 or later to send these.</li>
 <li><strong>When It Was Sent</strong> — the connected node, preset, hop limit, channel utilization, airtime and battery level at the time, and how old those readings were.</li>
 </ul>

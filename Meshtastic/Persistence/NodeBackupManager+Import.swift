@@ -319,21 +319,6 @@ extension NodeBackupManager {
 			dst.showTranslatedMessage = src.showTranslatedMessage
 			dst.snr = src.snr
 			dst.xeddsaSigned = src.xeddsaSigned
-			dst.sentAt = src.sentAt
-			dst.resultReceivedAt = src.resultReceivedAt
-			dst.resultReporter = src.resultReporter
-			dst.resultFromConnectedNode = src.resultFromConnectedNode
-			dst.resultRSSI = src.resultRSSI
-			dst.resultHops = src.resultHops
-			dst.sentFromNode = src.sentFromNode
-			dst.sentHopLimit = src.sentHopLimit
-			dst.sentWithPreset = src.sentWithPreset
-			dst.sentModemPreset = src.sentModemPreset
-			dst.sentMetricsTime = src.sentMetricsTime
-			dst.sentChannelUtilization = src.sentChannelUtilization
-			dst.sentAirUtilTx = src.sentAirUtilTx
-			dst.sentBatteryLevel = src.sentBatteryLevel
-			dst.testLabel = src.testLabel
 			if let fromNum = src.fromUser?.num, let liveUser = usersByNum[fromNum] {
 				dst.fromUser = liveUser
 			}
@@ -341,6 +326,11 @@ extension NodeBackupManager {
 				dst.toUser = liveUser
 			}
 			liveContext.insert(dst)
+			for attempt in src.attempts {
+				let copy = attempt.copy()
+				liveContext.insert(copy)
+				copy.message = dst
+			}
 		}
 	}
 

@@ -510,7 +510,8 @@ extension AccessoryManager {
 						meshPacket.decoded.replyID = UInt32(replyID)
 					}
 					meshPacket.wantAck = true
-					SendConditions(node: fromUserNum, packetHopLimit: meshPacket.hopLimit, context: context).store(on: newMessage)
+					newMessage.addAttempt(isResend: false, in: context)
+						.recordConditions(node: fromUserNum, packetHopLimit: meshPacket.hopLimit, context: context)
 
 					var toRadio: ToRadio!
 					toRadio = ToRadio()
@@ -542,6 +543,7 @@ extension AccessoryManager {
 								// The message may have been deleted while the send was failing.
 								guard newMessage.modelContext != nil, !newMessage.isDeleted else { return }
 								newMessage.markSendFailed()
+								newMessage.orderedAttempts.last?.handoffFailed = true
 								do {
 									try context.save()
 								} catch {
@@ -581,9 +583,9 @@ extension AccessoryManager {
 	/// found — the original was already gone and nothing replaced it, so the text was lost.
 	///
 	/// Reusing the entity keeps the message where it is, keeps replies pointing at it, and means
-	/// a failed retry leaves the message exactly as it was. The delivery state is reset first so
-	/// the row shows "Sending…" again: `messageTimestamp` has to move with it, because the status
-	/// is derived from how long ago the message was sent.
+	/// a failed retry leaves the message as it was, with the attempt added to it. The delivery
+	/// state is reset first so the row shows "Sending…" again: `messageTimestamp` has to move with
+	/// it, because the status is derived from how long ago the message was sent.
 	public func resendMessage(_ message: MessageEntity) async throws {
 		guard let fromUserNum = self.activeConnection?.device.num else {
 			Logger.services.error("Error while resending a message. No active device.")
@@ -610,13 +612,13 @@ extension AccessoryManager {
 		// "Not delivered", which is five minutes of looking like it is still on its way.
 		let previousAckError = message.ackError
 		let previousTimestamp = message.messageTimestamp
-		let previousConditions = SendConditions(of: message)
 
 		// The row goes back to "Sending…" and stays in place. Saved before the transmit for the
 		// same reason the first send is: the mesh echoes the packet back within seconds and the
 		// ingest actor's duplicate guard reads the store, so a transmit that beats the save can
 		// re-insert the echo under this same id.
 		message.markResending()
+		let attempt = message.addAttempt(isResend: true, in: context)
 		do {
 			try context.save()
 		} catch {
@@ -654,11 +656,11 @@ extension AccessoryManager {
 		meshPacket.channel = UInt32(message.channel)
 		meshPacket.decoded = dataMessage
 		meshPacket.wantAck = true
-		SendConditions(node: fromUserNum, packetHopLimit: meshPacket.hopLimit, context: context).store(on: message)
+		attempt.recordConditions(node: fromUserNum, packetHopLimit: meshPacket.hopLimit, context: context)
 		do {
 			try context.save()
 		} catch {
-			// They only feed Delivery Details, so the message still goes out.
+			// These only feed Delivery Details, so the message still goes out.
 			Logger.data.error("💥 Could not save the send conditions of \(messageId, privacy: .public): \(error.localizedDescription, privacy: .public)")
 		}
 
@@ -672,7 +674,8 @@ extension AccessoryManager {
 			MessageSendLog.shared.add(.handedOver, to: messageId)
 		} catch {
 			MessageSendLog.shared.add(.sendFailed(error: error.localizedDescription), to: messageId)
-			message.markResendFailed(ackError: previousAckError, timestamp: previousTimestamp, conditions: previousConditions)
+			attempt.handoffFailed = true
+			message.markResendFailed(ackError: previousAckError, timestamp: previousTimestamp)
 			try? context.save()
 			Logger.mesh.error("💥 Could not resend \(messageId, privacy: .public): \(error.localizedDescription, privacy: .public)")
 			throw error

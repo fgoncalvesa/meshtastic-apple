@@ -1,58 +1,94 @@
 import Foundation
 import SwiftData
 
-enum DeliveryOutcome: String {
-	case delivered
-	case failed
-	case pending
+/// One try at sending a message, as Delivery Stats counts it.
+struct DeliveryAttempt {
+	/// Nil for a message sent before attempts were stored.
+	var number: Int32?
+	var startedAt: Date
+	var outcome: AttemptOutcome
+	/// The radio that was connected when it was sent.
+	var node: Int64?
+	var testLabel: String?
+	var errorCode: Int32?
+	var reporter: Int64?
+	var resultAt: Date?
+	var duration: TimeInterval?
+	var snr: Float?
+	var rssi: Int32?
+	var hops: Int32?
+	var relay: RelayByte?
+	var usesPreset: Bool?
+	var modemPreset: Int32?
+	var hopLimit: Int32?
+	var metricsTime: Date?
+	var channelUtilization: Float?
+	var airUtilTx: Float?
+	var batteryLevel: Int32?
+
+	init(_ attempt: MessageAttemptEntity, of message: MessageEntity, now: Date) {
+		number = attempt.number
+		startedAt = attempt.startedAt ?? message.timestamp
+		outcome = attempt.outcome(isDirect: message.toUser != nil, now: now)
+		node = attempt.connectedNode
+		testLabel = attempt.testLabel
+		errorCode = attempt.errorCode
+		reporter = attempt.reporter
+		resultAt = attempt.resultAt
+		duration = attempt.duration
+		snr = attempt.snr
+		rssi = attempt.rssi
+		hops = attempt.hops
+		relay = attempt.relayByte.flatMap { RelayByte(Int64($0)) }
+		usesPreset = attempt.usesPreset
+		modemPreset = attempt.modemPreset
+		hopLimit = attempt.hopLimit
+		metricsTime = attempt.metricsTime
+		channelUtilization = attempt.channelUtilization
+		airUtilTx = attempt.airUtilTx
+		batteryLevel = attempt.batteryLevel
+	}
+
+	/// The last attempt at a message sent before attempts were stored. Only its result was kept.
+	init(lastOf message: MessageEntity, now: Date) {
+		let hasResult = message.receivedACK || message.ackError != 0
+		startedAt = message.timestamp
+		outcome = message.deliveryOutcome(now: now)
+		// A message is always sent as the connected radio.
+		node = message.fromUser?.num
+		errorCode = hasResult ? message.ackError : nil
+		snr = hasResult && message.ackSNR != 0 ? message.ackSNR : nil
+		relay = hasResult ? RelayByte(message.relayNode) : nil
+	}
 }
 
 /// One sent message as Delivery Stats counts it. It never holds the text of the message.
 struct DeliveryRecord {
 	var messageId: Int64
-	var date: Date
 	var isDirect: Bool
 	var channel: Int32
 	var recipient: Int64?
-	/// The radio that was connected when it was sent.
-	var node: Int64?
-	var outcome: DeliveryOutcome
-	/// Nil when no result came back.
-	var errorCode: Int?
-	var reporter: Int64?
-	var timeToResult: TimeInterval?
-	var snr: Float?
-	var rssi: Int32?
-	var hops: Int32?
-	var relay: RelayByte?
-	var conditions: SendConditions
+	var outcome: AttemptOutcome
+	/// Never empty.
+	var attempts: [DeliveryAttempt]
 
 	init(_ message: MessageEntity, now: Date = Date()) {
-		let hasResult = message.hasResult
 		messageId = message.messageId
-		date = message.timestamp
 		isDirect = message.toUser != nil
 		channel = message.channel
 		recipient = message.toUser?.num
-		conditions = SendConditions(of: message)
-		// A message is always sent as the connected radio, so older messages have it too.
-		node = conditions.node ?? message.fromUser?.num
 		outcome = message.deliveryOutcome(now: now)
-		errorCode = hasResult ? Int(message.ackError) : nil
-		reporter = hasResult ? message.resultReporter : nil
-		timeToResult = hasResult ? message.timeToResult : nil
-		snr = hasResult && message.ackSNR != 0 ? message.ackSNR : nil
-		rssi = hasResult ? message.resultRSSI : nil
-		hops = hasResult ? message.resultHops : nil
-		relay = hasResult ? RelayByte(message.relayNode) : nil
+		attempts = message.orderedAttempts.map { DeliveryAttempt($0, of: message, now: now) }
+		if attempts.isEmpty { attempts = [DeliveryAttempt(lastOf: message, now: now)] }
 	}
 
 	/// Every message sent from this app, newest first. Reactions and admin messages are left out.
 	static func fetchAll(in context: ModelContext, now: Date = Date()) throws -> [DeliveryRecord] {
 		// Only received messages store the port they came in on.
-		let descriptor = FetchDescriptor<MessageEntity>(
+		var descriptor = FetchDescriptor<MessageEntity>(
 			predicate: #Predicate { $0.portNum == 0 && !$0.admin && !$0.isEmoji },
 			sortBy: [SortDescriptor(\.messageTimestamp, order: .reverse)])
+		descriptor.relationshipKeyPathsForPrefetching = [\.attempts]
 		return try context.fetch(descriptor).map { DeliveryRecord($0, now: now) }
 	}
 }
@@ -83,27 +119,45 @@ enum DeliveryPeriod: CaseIterable, Identifiable {
 	}
 }
 
+/// A count of messages, or of attempts at sending them.
 struct DeliveryStats: Equatable {
 	private(set) var sent = 0
 	private(set) var delivered = 0
 	private(set) var failed = 0
 	private(set) var pending = 0
 
-	init(_ records: some Sequence<DeliveryRecord>) {
-		for record in records {
+	init(_ outcomes: some Sequence<AttemptOutcome>) {
+		for outcome in outcomes {
 			sent += 1
-			switch record.outcome {
+			switch outcome {
 			case .delivered: delivered += 1
-			case .failed: failed += 1
-			case .pending: pending += 1
+			case .failed, .notHandedOver, .noResult: failed += 1
+			case .relayed, .waiting: pending += 1
 			}
 		}
 	}
 
-	/// The share of finished messages that were delivered. Nil when none have finished.
+	init(messages records: [DeliveryRecord]) {
+		self.init(records.map(\.outcome))
+	}
+
+	init(attempts records: [DeliveryRecord]) {
+		self.init(records.flatMap(\.attempts).map(\.outcome))
+	}
+
+	/// The share of finished messages or attempts that were delivered. Nil when none have finished.
 	var successRate: Double? {
 		let finished = delivered + failed
 		return finished == 0 ? nil : Double(delivered) / Double(finished)
+	}
+
+	/// The attempts that match, and the messages they belong to.
+	static func filter(_ records: [DeliveryRecord], where matches: (DeliveryAttempt) -> Bool) -> [DeliveryRecord] {
+		records.compactMap { record in
+			var record = record
+			record.attempts = record.attempts.filter(matches)
+			return record.attempts.isEmpty ? nil : record
+		}
 	}
 
 	static func filter(
@@ -111,61 +165,75 @@ struct DeliveryStats: Equatable {
 		now: Date = Date(), calendar: Calendar = .current
 	) -> [DeliveryRecord] {
 		let start = period.start(now: now, calendar: calendar)
-		return records.filter { record in
-			(start.map { record.date >= $0 } ?? true)
-				&& (testLabel == nil || record.conditions.testLabel == testLabel)
+		return filter(records) { attempt in
+			(start.map { attempt.startedAt >= $0 } ?? true)
+				&& (testLabel == nil || attempt.testLabel == testLabel)
 		}
 	}
 
-	/// How many messages failed with each error code, most common first. Nil counts the ones no
-	/// result came back for.
-	static func failures(in records: [DeliveryRecord]) -> [(code: Int?, count: Int)] {
-		Dictionary(grouping: records.filter { $0.outcome == .failed }, by: \.errorCode)
-			.map { (code: $0.key, count: $0.value.count) }
-			.sorted { ($1.count, $0.code ?? .max) < ($0.count, $1.code ?? .max) }
+	/// How many attempts failed in each way, most common first.
+	static func failures(in records: [DeliveryRecord]) -> [(outcome: AttemptOutcome, count: Int)] {
+		func code(_ outcome: AttemptOutcome) -> Int {
+			if case .failed(let code) = outcome { return code }
+			return outcome == .notHandedOver ? .max - 1 : .max
+		}
+		let failed = records.flatMap(\.attempts).map(\.outcome).filter { DeliveryStats([$0]).failed == 1 }
+		return Dictionary(grouping: failed) { $0 }
+			.map { (outcome: $0.key, count: $0.value.count) }
+			.sorted { ($1.count, code($0.outcome)) < ($0.count, code($1.outcome)) }
 	}
 
 	// MARK: - Export
 
-	/// One row for each message. Anything the radio didn't report is empty, and the text of the
-	/// message is left out.
+	/// One row for each attempt, with times in UTC. Anything the radio didn't report is empty, and
+	/// the text of the message is left out.
 	static func csv(_ records: [DeliveryRecord]) -> String {
 		let header = [
-			"Message ID", "Sent", "Type", "Channel", "To", "Connected Node", "Status", "Error Code", "Error Name",
-			"Reported By", "Seconds to Result", "SNR", "RSSI", "Hops", "Relay Byte", "Modem Preset", "Hop Limit",
-			"Channel Utilization", "Airtime", "Battery", "Readings Taken", "Test Label"
+			"Message ID", "Attempt", "Started (UTC)", "Result At (UTC)", "Seconds to Result", "Type", "Channel", "To",
+			"Connected Node", "Message Status", "Attempt Status", "Error Code", "Error Name", "Reported By",
+			"SNR", "RSSI", "Hops", "Relay Byte", "Modem Preset", "Hop Limit",
+			"Channel Utilization", "Airtime", "Battery", "Readings Taken (UTC)", "Test Label"
 		]
-		let rows = records.map { record -> [String] in
-			let conditions = record.conditions
-			let preset = conditions.usesPreset == false ? "custom" : conditions.modemPreset.map { preset in
-				ModemPresets(rawValue: Int(preset)).map { String(describing: $0) } ?? String(preset)
+		let rows = records.flatMap { record in
+			record.attempts.map { attempt -> [String] in
+				let preset = attempt.usesPreset == false ? "custom" : attempt.modemPreset.map { preset in
+					ModemPresets(rawValue: Int(preset)).map { String(describing: $0) } ?? String(preset)
+				}
+				return [
+					String(record.messageId),
+					text(attempt.number),
+					attempt.startedAt.formatted(.iso8601),
+					attempt.resultAt?.formatted(.iso8601) ?? "",
+					attempt.duration.map { String(format: "%.1f", $0) } ?? "",
+					record.isDirect ? "direct" : "channel",
+					record.isDirect ? "" : String(record.channel),
+					record.recipient?.toHex() ?? "",
+					attempt.node?.toHex() ?? "",
+					status(record.outcome),
+					status(attempt.outcome),
+					text(attempt.errorCode),
+					attempt.errorCode.map { MessageDetails.errorCode(Int($0)).name } ?? "",
+					attempt.reporter?.toHex() ?? "",
+					text(attempt.snr),
+					text(attempt.rssi),
+					text(attempt.hops),
+					attempt.relay?.description ?? "",
+					preset ?? "",
+					text(attempt.hopLimit),
+					text(attempt.channelUtilization),
+					text(attempt.airUtilTx),
+					text(attempt.batteryLevel),
+					attempt.metricsTime?.formatted(.iso8601) ?? "",
+					field(attempt.testLabel ?? "")
+				]
 			}
-			return [
-				String(record.messageId),
-				record.date.formatted(.iso8601),
-				record.isDirect ? "direct" : "channel",
-				record.isDirect ? "" : String(record.channel),
-				record.recipient?.toHex() ?? "",
-				record.node?.toHex() ?? "",
-				record.outcome.rawValue,
-				text(record.errorCode),
-				record.errorCode.map { MessageDetails.errorCode($0).name } ?? "",
-				record.reporter?.toHex() ?? "",
-				record.timeToResult.map { String(format: "%.1f", $0) } ?? "",
-				text(record.snr),
-				text(record.rssi),
-				text(record.hops),
-				record.relay?.description ?? "",
-				preset ?? "",
-				text(conditions.hopLimit),
-				text(conditions.channelUtilization),
-				text(conditions.airUtilTx),
-				text(conditions.batteryLevel),
-				conditions.metricsTime?.formatted(.iso8601) ?? "",
-				field(conditions.testLabel ?? "")
-			]
 		}
 		return ([header] + rows).map { $0.joined(separator: ",") }.joined(separator: "\n")
+	}
+
+	private static func status(_ outcome: AttemptOutcome) -> String {
+		let stats = DeliveryStats([outcome])
+		return stats.delivered == 1 ? "delivered" : stats.failed == 1 ? "failed" : "pending"
 	}
 
 	private static func text(_ value: (some CustomStringConvertible)?) -> String {

@@ -454,6 +454,10 @@ actor SequentialSteps {
 		self.isRunning = true
 		defer { isRunning = false }
 		retryLoop: for attempt in 0..<maxRetries {
+			// One pause before each new attempt, not before each of its steps.
+			if attempt > 0 {
+				try await Task.sleep(for: retryDelay)
+			}
 			// An error reported during the previous attempt belongs to that attempt's connection.
 			if !cancelled {
 				externalError = nil
@@ -463,10 +467,6 @@ actor SequentialSteps {
 					throw externalError ?? CancellationError()
 				}
 				let currentStep = steps[stepNumber]
-				let isRetry = (attempt > 0)
-				if isRetry {
-					try await Task.sleep(for: retryDelay)
-				}
 				do {
 					let stepRetries = if case let .retryStep(attempts) = currentStep.failureBehavior, attempts > 0 { attempts } else { 1 }
 					stepRetryLoop: for stepRetryAttempt in 0..<stepRetries {

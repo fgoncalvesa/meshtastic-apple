@@ -327,18 +327,18 @@
             "radio",
             "fill",
             "circle",
+            "tap",
             "direct",
             "conversation",
-            "tap",
             "sent",
             "name",
+            "list",
             "formatting",
             "available",
             "app",
             "public",
             "orange",
             "markdown",
-            "list",
             "delimiters",
             "retry",
             "from",
@@ -348,7 +348,7 @@
             "see",
             "recipient"
         ],
-        "charCount": 17664
+        "charCount": 17782
     },
     {
         "id": "mqtt",
@@ -795,19 +795,19 @@
             "settings",
             "apple",
             "node",
+            "messages",
             "vision",
             "pro",
             "firmware",
-            "messages",
-            "app",
             "dec",
+            "app",
             "nodes",
             "update",
             "new",
             "screen",
             "bluetooth",
-            "now",
             "updates",
+            "now",
             "one",
             "shows",
             "mesh",
@@ -819,7 +819,7 @@
             "message",
             "jun"
         ],
-        "charCount": 22820
+        "charCount": 22952
     },
     {
         "id": "adding-features",

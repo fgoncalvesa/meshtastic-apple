@@ -98,7 +98,9 @@ private struct FilteredUserList: View {
 	@State private var isPresentingDeleteUserMessagesConfirm: Bool = false
 	@State private var userToDeleteMessages: UserEntity?
 	@State private var directMessageSummaries: [Int64: DirectMessageSummary] = [:]
-	private var filters: NodeFilterParameters
+	/// Observed here too: the parent passes the same object each time, so SwiftUI wouldn't redraw
+	/// this list when a filter changes.
+	@ObservedObject private var filters: NodeFilterParameters
 
 	init(withFilters: NodeFilterParameters, node: Binding<NodeInfoEntity?>, userSelection: Binding<UserEntity?>) {
 		self.filters = withFilters
@@ -160,6 +162,9 @@ private struct FilteredUserList: View {
 			)
 		}
 		.listStyle(.plain)
+		.overlay {
+			if visibleUsers.isEmpty { noMatches }
+		}
 		.hostedConfirmation(
 			"This conversation will be deleted.",
 			isPresented: $isPresentingDeleteUserMessagesConfirm,
@@ -184,6 +189,32 @@ private struct FilteredUserList: View {
 				for: summaryUserNums,
 				containerGeneration: containerGeneration
 			)
+		}
+	}
+
+	/// Shown when the search or the filters leave nobody in the list. The filters are shared with the
+	/// Nodes screen, so they can be on without having been set here.
+	@ViewBuilder
+	private var noMatches: some View {
+		if filters.isFiltering || !filters.searchText.isEmpty {
+			ContentUnavailableView {
+				Label("No Matching Contacts", systemImage: "magnifyingglass")
+			} description: {
+				Text(filters.isFiltering
+					? "Your filters may be hiding conversations. Nodes and Direct Messages share the same filters."
+					: "Check the spelling or try another name.")
+			} actions: {
+				Group {
+					if filters.isFiltering {
+						// This clears the search too.
+						Button("Clear Filters") { withAnimation { filters.reset() } }
+					} else {
+						Button("Clear Search") { filters.searchText = "" }
+					}
+				}
+				.buttonStyle(.bordered)
+				.controlSize(.large)
+			}
 		}
 	}
 

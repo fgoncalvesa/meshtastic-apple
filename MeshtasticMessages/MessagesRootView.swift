@@ -132,7 +132,7 @@ private struct ChannelShareView: View {
 							}
 							.pickerStyle(.segmented)
 							Text(mode == .replace
-								 ? "Replace matches the Meshtastic app default and includes the radio's LoRa settings."
+								 ? "Replace swaps out the recipient's channels and includes the radio's LoRa settings."
 								 : "Add keeps the recipient's LoRa settings and adds the selected channels.")
 								.font(.caption)
 								.foregroundStyle(.secondary)

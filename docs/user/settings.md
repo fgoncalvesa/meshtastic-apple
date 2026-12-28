@@ -47,7 +47,7 @@ Radio configuration requires a connected node. Select your node from the **Confi
 
 ### Unsaved changes
 
-Going back from a radio settings page, or closing the channel editor, with changes you haven't saved asks first. **Discard** leaves without saving and **Keep Editing** stays on the page.
+Going back from a radio settings page, tapping the **Settings** tab again, or closing the channel editor, with changes you haven't saved asks first. **Discard** leaves without saving and **Keep Editing** stays on the page.
 
 ### Node selection
 

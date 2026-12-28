@@ -134,6 +134,7 @@ struct NodeDetail: View {
 	}
 	@State var showingCompassSheet = false
 	@State private var showingMeshView = false
+	@State private var showingLinkCheck = false
 	@State private var nodeForDisplayNameEdit: NodeInfoEntity?
 	@State private var nodeForStatusMessageEdit: NodeInfoEntity?
 	/// Bumped whenever a local display name is set/cleared to force this view to re-render —
@@ -150,6 +151,10 @@ struct NodeDetail: View {
 					nodeDetailList
 						.hostedSheet(isPresented: $showingCompassSheet) {
 							CompassView(waypointLocation: latestPosition?.nodeCoordinate ?? nil, waypointLongName: currentUser?.displayLongName, waypointShortName: currentUser?.shortName, color: Color(UIColor(hex: UInt32(nodeNum))), showsCloseButton: true)
+						}
+						.hostedSheet(isPresented: $showingLinkCheck) {
+							LinkCheckView(node: node)
+								.trackScreen(.linkCheck)
 						}
 						#if os(iOS) && !targetEnvironment(macCatalyst)
 						.fullScreenCover(isPresented: $showingMeshView) {
@@ -919,6 +924,15 @@ struct NodeDetail: View {
 					}
 				}
 				if hasPositions {
+					Button {
+						showingLinkCheck = true
+					} label: {
+						Label {
+							Text("Check Link")
+						} icon: {
+							Image(systemName: "point.topleft.down.to.point.bottomright.curvepath")
+						}
+					}
 					NavigationLink {
 						PositionLog(node: node)
 					} label: {

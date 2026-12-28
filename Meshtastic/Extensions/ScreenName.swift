@@ -122,6 +122,7 @@ enum ScreenName: String, CaseIterable {
 	case waypoint = "Waypoint"
 	case mapLegend = "Map Legend"
 	case coverageEstimate = "Coverage Estimate"
+	case linkCheck = "Link Check"
 	case positionDetail = "Position Detail"
 	case spatialMap = "Spatial Map"
 	case showcase = "Hardware Showcase"

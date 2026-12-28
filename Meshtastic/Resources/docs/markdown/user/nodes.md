@@ -197,6 +197,8 @@ Linux nodes running `meshtasticd` also have a **Host Metrics Log** (`server.rack
 
 When a node has a known position, the Logs section also offers **Estimate Coverage** (`cellularbars`). It switches to the Map tab and opens the Site Planner coverage-estimate form prefilled from that node. See [Coverage Estimate (Site Planner)](map.md) on the Map page for the full flow.
 
+**Check Link** shows whether hills block the way between that node and your radio. See [Check a link between two radios](map.md#check-a-link-between-two-radios).
+
 ## Local Stats and Noise Floor
 
 Local Stats show radio diagnostics reported by a node, including packets received, packets transmitted, duplicate packets, relayed packets, bad receives, canceled packets, online node count, total node count, and noise floor.

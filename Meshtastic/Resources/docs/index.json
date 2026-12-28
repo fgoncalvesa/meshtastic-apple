@@ -283,33 +283,33 @@
             "from",
             "nodes",
             "spatial",
-            "only",
             "terrain",
             "tap",
+            "only",
             "show",
             "offline",
-            "apple",
             "one",
+            "line",
+            "apple",
             "each",
             "mesh",
-            "maps",
-            "line",
-            "file",
-            "vision",
             "shows",
+            "position",
+            "maps",
+            "file",
+            "downloaded",
+            "vision",
+            "signal",
             "same",
             "pro",
-            "position",
-            "route",
-            "out",
-            "downloaded",
-            "coverage",
             "area",
+            "route",
+            "radio",
+            "out",
             "open",
-            "zoom",
-            "signal"
+            "coverage"
         ],
-        "charCount": 25180
+        "charCount": 26694
     },
     {
         "id": "messages",
@@ -426,7 +426,7 @@
             "view",
             "messages"
         ],
-        "charCount": 32972
+        "charCount": 33088
     },
     {
         "id": "settings",
@@ -808,18 +808,18 @@
             "bluetooth",
             "updates",
             "now",
-            "one",
             "shows",
-            "mesh",
+            "one",
             "from",
+            "mesh",
             "set",
+            "radios",
             "channel",
             "real",
-            "radios",
             "message",
             "jun"
         ],
-        "charCount": 22952
+        "charCount": 23135
     },
     {
         "id": "adding-features",

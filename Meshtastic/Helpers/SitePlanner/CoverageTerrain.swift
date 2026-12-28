@@ -8,6 +8,7 @@
 //  from an immutable snapshot.
 //
 
+import CoreLocation
 import Foundation
 import OSLog
 
@@ -35,6 +36,43 @@ struct CoverageTerrain: Sendable {
 		let px = min(max(Int(pixel.px.rounded()), 0), tile.size - 1)
 		let py = min(max(Int(pixel.py.rounded()), 0), tile.size - 1)
 		return Double(tile.elevations[py * tile.size + px])
+	}
+
+	/// Ground height at a coordinate, meters, blended from the four samples around it. The nearest sample
+	/// climbs a slope in steps taller than a handheld antenna, which would block a short link on its own.
+	func blendedElevation(latitude: Double, longitude: Double) -> Double {
+		let longitude = Self.wrapped(longitude)
+		let probe = TerrainStore.tilePixel(latitude: latitude, longitude: longitude, z: zoom, size: 256)
+		guard let entry = tiles[TileKey(x: probe.x, y: probe.y)] else { return 0 }
+		let size = entry?.size ?? 256
+		let pixel = size == 256 ? probe : TerrainStore.tilePixel(latitude: latitude, longitude: longitude, z: zoom, size: size)
+		let column = Int(pixel.px.rounded(.down))
+		let row = Int(pixel.py.rounded(.down))
+		let across = pixel.px - Double(column)
+		let down = pixel.py - Double(row)
+		func sample(_ x: Int, _ y: Int) -> Double { self.sample(tileX: probe.x, tileY: probe.y, size: size, column: x, row: y) }
+		let top = sample(column, row) * (1 - across) + sample(column + 1, row) * across
+		let bottom = sample(column, row + 1) * (1 - across) + sample(column + 1, row + 1) * across
+		return top * (1 - down) + bottom * down
+	}
+
+	/// One sample, where a column or row just outside the tile comes from its neighbor. A neighbor that
+	/// wasn't loaded repeats the tile's own edge.
+	private func sample(tileX: Int, tileY: Int, size: Int, column: Int, row: Int) -> Double {
+		let stepX = column < 0 ? -1 : (column >= size ? 1 : 0)
+		let stepY = row < 0 ? -1 : (row >= size ? 1 : 0)
+		if stepX != 0 || stepY != 0 {
+			let count = 1 << zoom
+			let key = TileKey(x: (tileX + stepX + count) % count, y: tileY + stepY)
+			if let neighbor = tiles[key] {
+				guard let neighbor else { return 0 }
+				if neighbor.size == size {
+					return Double(neighbor.elevations[(row - stepY * size) * size + column - stepX * size])
+				}
+			}
+		}
+		guard let entry = tiles[TileKey(x: tileX, y: tileY)], let tile = entry else { return 0 }
+		return Double(tile.elevations[min(max(row, 0), size - 1) * size + min(max(column, 0), size - 1)])
 	}
 
 	/// A longitude in -180...180. A radial that crosses the antimeridian walks past ±180, which
@@ -122,6 +160,38 @@ enum CoverageTerrainLoader {
 	) async throws -> CoverageTerrain {
 		let zoom = zoom(latitude: latitude, longitude: longitude, radiusKm: radiusKm)
 		let keys = tileKeys(latitude: latitude, longitude: longitude, radiusKm: radiusKm, zoom: zoom)
+		return try await load(keys: keys, zoom: zoom, offlineSources: offlineSources, session: session)
+	}
+
+	/// The tiles under each coordinate at `zoom`, without repeats.
+	static func tileKeys(along coordinates: [CLLocationCoordinate2D], zoom: Int) -> [CoverageTerrain.TileKey] {
+		var seen: Set<CoverageTerrain.TileKey> = []
+		return coordinates.compactMap { coordinate in
+			let pixel = TerrainStore.tilePixel(latitude: coordinate.latitude, longitude: CoverageTerrain.wrapped(coordinate.longitude), z: zoom, size: 256)
+			let key = CoverageTerrain.TileKey(x: pixel.x, y: pixel.y)
+			return seen.insert(key).inserted ? key : nil
+		}
+	}
+
+	/// Like `load(latitude:longitude:radiusKm:)`, but only the tiles a path passes over.
+	static func load(
+		along coordinates: [CLLocationCoordinate2D],
+		offlineSources: [TerrainSource] = [],
+		session: URLSession = tileSession
+	) async throws -> CoverageTerrain {
+		var zoom = preferredZoom
+		while zoom > 0, tileKeys(along: coordinates, zoom: zoom).count > maxTiles {
+			zoom -= 1
+		}
+		return try await load(keys: tileKeys(along: coordinates, zoom: zoom), zoom: zoom, offlineSources: offlineSources, session: session)
+	}
+
+	private static func load(
+		keys: [CoverageTerrain.TileKey],
+		zoom: Int,
+		offlineSources: [TerrainSource],
+		session: URLSession
+	) async throws -> CoverageTerrain {
 		let cache = cacheDirectory(zoom: zoom)
 		var offline: TerrainStore?
 		if !offlineSources.isEmpty {

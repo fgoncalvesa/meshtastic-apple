@@ -168,6 +168,24 @@ On Apple Vision Pro, estimates also show on the 3D spatial map, laid over the te
 
 Showing or hiding an estimate here does the same as its switch in **Map Options**.
 
+## Check a link between two radios
+
+**Check Link** shows whether the ground gets in the way between two radios. Open a node that has shared a position, scroll to the **Logs** section, and tap **Check Link**. It starts with your connected radio at one end and that node at the other.
+
+| Result | Meaning |
+|---------|--------|
+| Clear | At least 60% of the space the signal needs around the straight line is free of ground. |
+| Partly blocked | The antennas can see each other, but the ground is close enough to weaken the signal. |
+| Blocked | The ground is higher than the line between the antennas. |
+
+The side view draws the ground, the line between the antennas and a shaded band for the space the signal needs. When a link isn't clear, the app says where the ground is in the way and how much higher one antenna, or both, would have to be to clear it.
+
+- **Location** changes an end to another node or **My Location**.
+- **Pick on Map** sets the exact spot on a satellite map. Use it when a radio shares an approximate location, which can be off by hundreds of meters or more.
+- **Antenna height** is measured from the ground, up to 50 m. Routers and base stations start at 10 m and other nodes at 2 m. The result changes as you move the slider.
+
+The check covers hills and the earth's curve, not buildings or trees, so a clear result means the ground isn't the problem. It works for links from 50 m to 300 km. It sends nothing over the mesh. Terrain is downloaded the first time you check an area, unless an offline map you downloaded already has it. Terrain data © [Mapterhorn](https://mapterhorn.com/attribution).
+
 ## Waypoints
 
 Waypoints are named points of interest you can share across the mesh.

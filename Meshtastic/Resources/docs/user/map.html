@@ -229,6 +229,37 @@ The first estimate in an area downloads its terrain tiles, so it needs an intern
 <li>The <strong>Coverage</strong> menu on a node's card shows or hides that node's estimate, or opens the estimate form for it in the main window.</li>
 </ul>
 <p>Showing or hiding an estimate here does the same as its switch in <strong>Map Options</strong>.</p>
+<h2 id="check-a-link-between-two-radios">Check a link between two radios</h2>
+<p><strong>Check Link</strong> shows whether the ground gets in the way between two radios. Open a node that has shared a position, scroll to the <strong>Logs</strong> section, and tap <strong>Check Link</strong>. It starts with your connected radio at one end and that node at the other.</p>
+<table>
+<thead>
+<tr>
+<th>Result</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Clear</td>
+<td>At least 60% of the space the signal needs around the straight line is free of ground.</td>
+</tr>
+<tr>
+<td>Partly blocked</td>
+<td>The antennas can see each other, but the ground is close enough to weaken the signal.</td>
+</tr>
+<tr>
+<td>Blocked</td>
+<td>The ground is higher than the line between the antennas.</td>
+</tr>
+</tbody>
+</table>
+<p>The side view draws the ground, the line between the antennas and a shaded band for the space the signal needs. When a link isn't clear, the app says where the ground is in the way and how much higher one antenna, or both, would have to be to clear it.</p>
+<ul>
+<li><strong>Location</strong> changes an end to another node or <strong>My Location</strong>.</li>
+<li><strong>Pick on Map</strong> sets the exact spot on a satellite map. Use it when a radio shares an approximate location, which can be off by hundreds of meters or more.</li>
+<li><strong>Antenna height</strong> is measured from the ground, up to 50 m. Routers and base stations start at 10 m and other nodes at 2 m. The result changes as you move the slider.</li>
+</ul>
+<p>The check covers hills and the earth's curve, not buildings or trees, so a clear result means the ground isn't the problem. It works for links from 50 m to 300 km. It sends nothing over the mesh. Terrain is downloaded the first time you check an area, unless an offline map you downloaded already has it. Terrain data © <a href="https://mapterhorn.com/attribution">Mapterhorn</a>.</p>
 <h2 id="waypoints">Waypoints</h2>
 <p>Waypoints are named points of interest you can share across the mesh.</p>
 <p>When a node on the mesh shares a new waypoint, your device raises a notification you can tap to open it on the map. To turn that off, switch off <strong>New Waypoints</strong> under <strong>Settings → Meshtastic → Notifications</strong> in the iOS Settings app — waypoints still arrive and still appear on the map.</p>

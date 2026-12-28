@@ -73,26 +73,30 @@ struct NearbyNodesListView: View {
 
 	@ViewBuilder
 	private var emptyState: some View {
-		VStack(spacing: 8) {
-			Image(systemName: "antenna.radiowaves.left.and.right")
-				.font(.title2)
-				.foregroundStyle(.secondary)
-				.accessibilityHidden(true)
-			Text("No nearby nodes")
-				.font(.headline)
-			Text("Nodes within ½ mile with a known position will appear here.")
-				.font(.caption2)
-				.foregroundStyle(.secondary)
-				.multilineTextAlignment(.center)
-				.padding(.horizontal)
-
-			if !phoneManager.hasReceivedData {
-				Text("Open Offgrid Chat on your iPhone to sync.")
+		// Scrolls so that the text isn't cut off on the smaller watches.
+		ScrollView {
+			VStack(spacing: 8) {
+				Image(systemName: "antenna.radiowaves.left.and.right")
+					.font(.title2)
+					.foregroundStyle(.secondary)
+					.accessibilityHidden(true)
+				Text("No nearby nodes")
+					.font(.headline)
+				Text("Nodes within ½ mile with a known position will appear here.")
 					.font(.caption2)
-					.foregroundStyle(.orange)
+					.foregroundStyle(.secondary)
+					.multilineTextAlignment(.center)
+					.padding(.horizontal)
+
+				if !phoneManager.hasReceivedData {
+					Text("Open Offgrid Chat on your iPhone to sync.")
+						.font(.caption2)
+						.foregroundStyle(.orange)
+						.multilineTextAlignment(.center)
+				}
 			}
+			.padding()
 		}
-		.padding()
 	}
 
 	@ViewBuilder

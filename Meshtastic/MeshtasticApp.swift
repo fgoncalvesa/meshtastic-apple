@@ -55,9 +55,21 @@ struct MeshtasticAppleApp: App {
 #endif
 
 		// The unread count on the Messages tab, in the same amber as the conversation list.
-		UITabBarItem.appearance().badgeColor = UIColor(Color.amber)
-		UITabBarItem.appearance().setBadgeTextAttributes([.foregroundColor: UIColor(Color.onAmber)], for: .normal)
-		UITabBarItem.appearance().setBadgeTextAttributes([.foregroundColor: UIColor(Color.onAmber)], for: .selected)
+		// The iOS 27 tab bar ignores `UITabBarItem.appearance()`, so this goes through the bar's appearance.
+		// At the end of a list the bar keeps its usual clear background (iOS 17 and 18).
+		let tabBarAppearance = UITabBarAppearance()
+		let tabBarEdgeAppearance = UITabBarAppearance()
+		tabBarEdgeAppearance.configureWithTransparentBackground()
+		for appearance in [tabBarAppearance, tabBarEdgeAppearance] {
+			for item in [appearance.stackedLayoutAppearance, appearance.inlineLayoutAppearance, appearance.compactInlineLayoutAppearance] {
+				for state in [item.normal, item.selected] {
+					state.badgeBackgroundColor = UIColor(Color.amber)
+					state.badgeTextAttributes = [.foregroundColor: UIColor(Color.onAmber)]
+				}
+			}
+		}
+		UITabBar.appearance().standardAppearance = tabBarAppearance
+		UITabBar.appearance().scrollEdgeAppearance = tabBarEdgeAppearance
 
 		let appState = AppState()
 #if os(visionOS)

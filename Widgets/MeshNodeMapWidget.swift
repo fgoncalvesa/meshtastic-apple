@@ -220,7 +220,7 @@ private struct MapSmallView<Map: View>: View {
 						// Disconnected, the online count is stale; say why instead.
 						if summary.connectionState == .connected {
 							Text("\(summary.online) online")
-								.foregroundStyle(Style.brand)
+								.foregroundStyle(Color.green)
 						} else {
 							Text(stateText(summary.connectionState))
 								.foregroundStyle(Style.secondaryText)
@@ -258,7 +258,7 @@ private struct MapMediumView<Map: View>: View {
 					// says why.
 					if summary.connectionState == .connected {
 						Text("\(summary.online) online")
-							.foregroundStyle(Style.brand)
+							.foregroundStyle(Color.green)
 					}
 				}
 				.font(.caption2.weight(.semibold))

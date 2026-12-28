@@ -21,7 +21,7 @@ struct DeviceConnectionView: View {
 				unreachableView
 			}
 		}
-		.padding()
+		.padding(.horizontal)
 		.navigationTitle("Phone")
 	}
 
@@ -58,25 +58,28 @@ struct DeviceConnectionView: View {
 
 	@ViewBuilder
 	private var unreachableView: some View {
-		VStack(spacing: 12) {
-			Image(systemName: "iphone.slash")
-				.font(.title2)
-				.foregroundStyle(.secondary)
-				.accessibilityHidden(true)
-			Text("Phone Not Reachable")
-				.font(.headline)
+		// Scrolls so that the text isn't cut off on the smaller watches.
+		ScrollView {
+			VStack(spacing: 6) {
+				Image(systemName: "iphone.slash")
+					.font(.title2)
+					.foregroundStyle(.secondary)
+					.accessibilityHidden(true)
+				Text("Phone Not Reachable")
+					.font(.headline)
 
-			if phoneManager.hasReceivedData {
-				Text("\(phoneManager.nodes.count) cached nodes")
-					.font(.caption2)
-					.foregroundStyle(.secondary)
-			} else {
-				Text("Open Offgrid Chat on your iPhone to sync node data.")
-					.font(.caption2)
-					.foregroundStyle(.secondary)
-					.multilineTextAlignment(.center)
+				if phoneManager.hasReceivedData {
+					Text("\(phoneManager.nodes.count) cached nodes")
+						.font(.caption2)
+						.foregroundStyle(.secondary)
+				} else {
+					Text("Open Offgrid Chat on your iPhone to sync node data.")
+						.font(.caption2)
+						.foregroundStyle(.secondary)
+						.multilineTextAlignment(.center)
+				}
 			}
+			.accessibilityElement(children: .combine)
 		}
-		.accessibilityElement(children: .combine)
 	}
 }

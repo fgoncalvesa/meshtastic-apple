@@ -40,7 +40,7 @@ enum TraceRouteShareStyle {
 	static var chainColumnWidth: CGFloat { contentWidth - mapWidth - columnSpacing }
 }
 
-/// The trace route share image: the Meshtastic wordmark, the route and its date, then the map with
+/// The trace route share image: the app's mark and name, the route and its date, then the map with
 /// the stats under it on the left and both hop chains on the right. Without a map the stats run
 /// across the top and the chains sit side by side under them.
 struct TraceRouteShareCard: View {
@@ -99,16 +99,21 @@ struct TraceRouteShareCard: View {
 
 	// MARK: Header
 
-	/// The wordmark as the title, "Trace Route" under it, then origin → destination. The date sits
+	/// The app's mark and name as the title, "Trace Route" under it, then origin → destination. The date sits
 	/// on the right.
 	private var header: some View {
 		HStack(alignment: .top, spacing: 16) {
 			VStack(alignment: .leading, spacing: 0) {
-				Image(decorative: "meshtastic-wordmark-white")
-					.resizable()
-					.scaledToFit()
-					.frame(height: 28)
-					.padding(.bottom, 12)
+				HStack(spacing: 10) {
+					Image(decorative: "logo-white")
+						.resizable()
+						.scaledToFit()
+						.frame(height: 32)
+					Text(verbatim: "Offgrid Chat")
+						.font(.system(size: 26, weight: .bold, design: .rounded))
+						.foregroundStyle(Style.primaryText)
+				}
+				.padding(.bottom, 12)
 				Text("Trace Route")
 					.font(.system(size: 16, weight: .semibold))
 					.foregroundStyle(Style.brand)
@@ -164,7 +169,7 @@ struct TraceRouteShareCard: View {
 			Rectangle()
 				.fill(Style.panelBorder)
 				.frame(height: 1)
-			// The wordmark at the top already names the app, so the footer only carries the site.
+			// The title at the top already names the app, so the footer only carries the site.
 			Text(verbatim: "meshtastic.org")
 				.font(.system(size: 15, weight: .semibold))
 				.foregroundStyle(Style.brand)

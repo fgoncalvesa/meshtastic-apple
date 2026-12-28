@@ -207,6 +207,7 @@ struct MeshBeaconConfig: View {
 			}
 		}
 		.dismissesKeyboardOnScroll(.interactively)
+		.confirmsLeavingUnsaved(hasChanges)
 		.disabled(!accessoryManager.isConnected || node?.meshBeaconConfig == nil)
 		.onFirstAppear {
 			requestRemoteConfig(

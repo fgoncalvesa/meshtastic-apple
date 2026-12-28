@@ -114,7 +114,7 @@ private func bundledImage(named name: String) -> UIImage {
 private struct ChannelShareView: View {
 	@ObservedObject var viewModel: MessagesViewModel
 	@State private var selected: Set<Int32> = []
-	@State private var mode: MeshChannelImportMode = .replace
+	@State private var mode: MeshChannelImportMode = .add
 	@State private var initializedSnapshot: Date?
 
 	var body: some View {
@@ -132,7 +132,7 @@ private struct ChannelShareView: View {
 							}
 							.pickerStyle(.segmented)
 							Text(mode == .replace
-								 ? "Replace matches the Meshtastic app default and includes the radio's LoRa settings."
+								 ? "Replace swaps out the recipient's channels and includes the radio's LoRa settings."
 								 : "Add keeps the recipient's LoRa settings and adds the selected channels.")
 								.font(.caption)
 								.foregroundStyle(.secondary)
@@ -202,7 +202,7 @@ private struct ChannelShareView: View {
 			return
 		}
 		selected = MeshChannelSelection(snapshot: snapshot).defaultSelectedIndexes
-		mode = .replace
+		mode = .add
 		initializedSnapshot = snapshot.refreshedAt
 	}
 }

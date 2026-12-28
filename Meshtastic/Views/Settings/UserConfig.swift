@@ -253,6 +253,7 @@ struct UserConfig: View {
 			}
 		}
 		.navigationTitle("User Config")
+		.confirmsLeavingUnsaved(hasChanges)
 		.toolbar {
 			ToolbarItem(placement: .topBarTrailing) {
 				ConnectedDevice(deviceConnected: accessoryManager.isConnected, name: accessoryManager.activeConnection?.device.shortName ?? "?")
@@ -295,10 +296,11 @@ struct UserConfig: View {
 			}
 		}
 		.onChange(of: overrideFrequency) {
-			if isLicensed { hasChanges = true }
+			// Loading the stored value also lands here, and isn't an edit.
+			if isLicensed && overrideFrequency != node?.loRaConfig?.overrideFrequency ?? 0 { hasChanges = true }
 		}
 		.onChange(of: txPower) {
-			if isLicensed { hasChanges = true }
+			if isLicensed && txPower != Int(node?.loRaConfig?.txPower ?? 0) { hasChanges = true }
 		}
 	}
 }

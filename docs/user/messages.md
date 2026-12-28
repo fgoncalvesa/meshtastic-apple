@@ -41,7 +41,7 @@ The channel form lets you configure the channel name, encryption key, role, posi
 
 ### Channel QR Codes
 
-Use **Share QR Code** from Settings to choose which configured channels to share. The generated Meshtastic channel link includes the selected channel settings and the LoRa config needed for another radio to communicate on the same mesh.
+Use **Share QR Code** from Settings to choose which configured channels to share. The generated Meshtastic channel link includes the selected channel settings and the LoRa config needed for another radio to communicate on the same mesh. The link starts on **Add Channels**, so whoever scans it keeps the channels they have. Tap the button to switch it to **Replace Channels**.
 
 When you open or scan a Meshtastic channel link, review the listed channels and choose whether to **Replace Channels** or **Add Channels**. Replace mode overwrites the current radio channel set, while add mode appends the incoming channels when there are free slots and no duplicate channel names.
 

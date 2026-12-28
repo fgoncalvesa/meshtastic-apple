@@ -40,9 +40,9 @@ Legacy contact links without the query remain supported.
 
 ## Channel behavior
 
-All active channels start selected and can be deselected. Replace is the
-default and includes the sender's LoRa configuration. Add mode uses the
-existing `?add=true` URL behavior and omits LoRa configuration. Encrypted
+All active channels start selected and can be deselected. Add is the
+default: it uses the existing `?add=true` URL behavior and omits LoRa
+configuration. Replace mode includes the sender's LoRa configuration. Encrypted
 channel PSKs are preserved, and the extension warns the sender before sharing.
 
 ## Security notes

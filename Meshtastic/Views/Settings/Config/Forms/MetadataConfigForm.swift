@@ -188,6 +188,7 @@ struct MetadataConfigForm<M: ConfigFormMessage, Leading: View, Trailing: View>: 
 								name: accessoryManager.activeConnection?.device.shortName ?? "?")
 			}
 		}
+		.confirmsLeavingUnsaved(hasChanges.wrappedValue && inFlight == nil)
 		.onFirstAppear {
 			requestRemoteConfig(node: node, context: context, accessoryManager: accessoryManager,
 								configIsNil: { $0[keyPath: M.entityKeyPath] == nil }, request: request)

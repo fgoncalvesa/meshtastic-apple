@@ -69,7 +69,7 @@ final class MessagesViewController: MSMessagesAppViewController {
 		guard let conversation = activeConversation,
 			  let snapshot = viewModel?.snapshot,
 			  let url = URL(string: snapshot.contactURL) else {
-			viewModel?.errorMessage = "Open Meshtastic once after connecting to a radio."
+			viewModel?.errorMessage = "Open Offgrid Chat once after connecting to a radio."
 			return
 		}
 		let message = card(
@@ -89,7 +89,7 @@ final class MessagesViewController: MSMessagesAppViewController {
 	private func insertChannels(indexes: Set<Int32>, mode: MeshChannelImportMode) {
 		guard let conversation = activeConversation,
 			  let snapshot = viewModel?.snapshot else {
-			viewModel?.errorMessage = "Open Meshtastic once after connecting to a radio."
+			viewModel?.errorMessage = "Open Offgrid Chat once after connecting to a radio."
 			return
 		}
 		do {
@@ -120,7 +120,7 @@ final class MessagesViewController: MSMessagesAppViewController {
 		guard let conversation = activeConversation,
 			  let snapshot = viewModel?.snapshot,
 			  let replyURL = URL(string: snapshot.contactReplyURL) else {
-			viewModel?.errorMessage = "Connect in Meshtastic once before exchanging contacts."
+			viewModel?.errorMessage = "Connect in Offgrid Chat once before exchanging contacts."
 			return
 		}
 		let reply = card(
@@ -146,7 +146,7 @@ final class MessagesViewController: MSMessagesAppViewController {
 		extensionContext?.open(destination) { [weak self] success in
 			if !success {
 				Task { @MainActor [weak self] in
-					self?.viewModel?.errorMessage = "Open the Meshtastic app to import this share."
+					self?.viewModel?.errorMessage = "Open Offgrid Chat to import this share."
 				}
 			}
 		}

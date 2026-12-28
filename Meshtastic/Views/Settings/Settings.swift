@@ -737,7 +737,7 @@ struct Settings: View {
 				}
 				NavigationLink(value: SettingsNavigationState.about) {
 					Label {
-						Text("About Meshtastic")
+						Text("About Offgrid Chat")
 					} icon: {
 						Image(systemName: "questionmark.app")
 					}

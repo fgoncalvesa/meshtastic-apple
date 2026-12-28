@@ -19,10 +19,10 @@ struct MeshLogo: View {
 	@Environment(\.colorScheme) private var colorScheme
 	let height: CGFloat
 
-	/// Brand accent, #67EA94.
-	private static let green = Color(red: 0x67 / 255, green: 0xEA / 255, blue: 0x94 / 255)
-	/// Brand primary, #2C2D3C.
-	private static let darkGray = Color(red: 0x2C / 255, green: 0x2D / 255, blue: 0x3C / 255)
+	/// Sky, #A9B8FF.
+	private static let sky = Color(red: 0xA9 / 255, green: 0xB8 / 255, blue: 0xFF / 255)
+	/// Deep blue, #25348F.
+	private static let deepBlue = Color(red: 0x25 / 255, green: 0x34 / 255, blue: 0x8F / 255)
 
 	var body: some View {
 		Image("m-logo-white")
@@ -30,7 +30,7 @@ struct MeshLogo: View {
 			.resizable()
 			.aspectRatio(contentMode: .fit)
 			.frame(height: height)
-			.foregroundStyle(colorScheme == .dark ? Self.green : Self.darkGray)
+			.foregroundStyle(colorScheme == .dark ? Self.sky : Self.deepBlue)
 	}
 }
 

@@ -201,7 +201,7 @@ extension AccessoryManager {
 								id: UUID().uuidString,
 								title: "Route Received",
 								subtitle: routeName,
-								content: "Saved to Files → Meshtastic → TAK Routes. Open in iTAK to import."
+								content: "Saved to Files → Offgrid Chat → TAK Routes. Open in iTAK to import."
 							))
 							mgr.schedule()
 						}

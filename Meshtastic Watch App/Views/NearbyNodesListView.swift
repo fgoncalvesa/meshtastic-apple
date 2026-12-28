@@ -87,7 +87,7 @@ struct NearbyNodesListView: View {
 				.padding(.horizontal)
 
 			if !phoneManager.hasReceivedData {
-				Text("Open Meshtastic on your iPhone to sync.")
+				Text("Open Offgrid Chat on your iPhone to sync.")
 					.font(.caption2)
 					.foregroundStyle(.orange)
 			}

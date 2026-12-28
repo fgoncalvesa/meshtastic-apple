@@ -40,7 +40,7 @@ enum OfflineMapImportError: LocalizedError {
 		case .invalidHeader:
 			return String(localized: "This file is not a valid PMTiles or MBTiles map.")
 		case .unsupportedTileType:
-			return String(localized: "This map uses a tile format that Meshtastic cannot display.")
+			return String(localized: "This map uses a tile format that Offgrid Chat cannot display.")
 		case .invalidBounds:
 			return String(localized: "This map has invalid geographic bounds.")
 		case .invalidZoomRange:

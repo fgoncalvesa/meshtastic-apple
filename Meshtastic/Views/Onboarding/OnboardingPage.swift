@@ -183,8 +183,8 @@ struct OnboardingCompactReader<Content: View>: View {
 
 #Preview("Welcome") {
 	OnboardingPage(
-		title: "Welcome to Meshtastic",
-		footer: "Meshtastic does not collect any personal information. We do anonymously collect usage and crash data to improve the app.",
+		title: "Welcome to Offgrid Chat",
+		footer: "Offgrid Chat does not collect any personal information. We do anonymously collect usage and crash data to improve the app.",
 		buttonTitle: "Get started",
 		action: {}
 	) {

@@ -39,8 +39,8 @@ enum MeshScreen: String, AppEnum {
 }
 
 struct OpenMeshScreenIntent: AppIntent {
-	static let title: LocalizedStringResource = "Open Meshtastic Screen"
-	static let description = IntentDescription("Opens Meshtastic on a screen.")
+	static let title: LocalizedStringResource = "Open Offgrid Chat Screen"
+	static let description = IntentDescription("Opens Offgrid Chat on a screen.")
 	static let openAppWhenRun = true
 	/// Only for the controls; Shortcuts users have the app's own actions.
 	static let isDiscoverable = false

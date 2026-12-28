@@ -9,8 +9,8 @@
 			<string>INSendMessageIntent</string>
 			<key>IntentExamples</key>
 			<array>
-				<string>Send en besked på Meshtastic</string>
-				<string>Send en Meshtastic-besked til Lars</string>
+				<string>Send en besked på Offgrid Chat</string>
+				<string>Send en Offgrid Chat-besked til Lars</string>
 			</array>
 		</dict>
 		<dict>
@@ -18,8 +18,8 @@
 			<string>INSearchForMessagesIntent</string>
 			<key>IntentExamples</key>
 			<array>
-				<string>Søg efter Meshtastic-beskeder</string>
-				<string>Find beskeder på Meshtastic</string>
+				<string>Søg efter Offgrid Chat-beskeder</string>
+				<string>Find beskeder på Offgrid Chat</string>
 			</array>
 		</dict>
 		<dict>
@@ -27,8 +27,8 @@
 			<string>INSetMessageAttributeIntent</string>
 			<key>IntentExamples</key>
 			<array>
-				<string>Markér Meshtastic-besked som læst</string>
-				<string>Markér Meshtastic-beskeder som læst</string>
+				<string>Markér Offgrid Chat-besked som læst</string>
+				<string>Markér Offgrid Chat-beskeder som læst</string>
 			</array>
 		</dict>
 	</array>

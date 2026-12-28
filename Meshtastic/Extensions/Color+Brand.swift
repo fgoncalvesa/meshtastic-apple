@@ -3,8 +3,8 @@
 //  Color+Brand.swift
 //  Meshtastic
 //
-//  Meshtastic brand color tokens derived from the official design standards.
-//  https://raw.githubusercontent.com/meshtastic/design/refs/heads/master/standards/meshtastic_design_standards_latest.md
+//  Offgrid Chat color tokens, taken from the app icon: blue #3B5BDB, deep blue #25348F,
+//  sky #A9B8FF and amber #FFB224. Status colors follow the Meshtastic design standards.
 //
 //  System color shadows (.primary, .secondary) ensure every existing
 //  call-site picks up the branded palette with no per-file changes.
@@ -15,28 +15,33 @@ import SwiftUI
 
 extension Color {
 
-	/// Branded accent — shadows SwiftUI `Color.accentColor`. The `AccentColor` asset: Cobalt
-	/// #2855A8 light / Blue 300 #B0BFF0 dark.
+	/// Branded accent — shadows SwiftUI `Color.accentColor`. The `AccentColor` asset: blue
+	/// #3B5BDB light / sky #A9B8FF dark.
 	///
 	/// This is the accent for text and glyphs, and it is the app-wide tint, so plain buttons,
-	/// toolbar items, links and tab labels all use it. Cobalt on a dark surface is about 1.8:1,
+	/// toolbar items, links and tab labels all use it. Blue on a dark surface is under 4.5:1,
 	/// so dark mode needs the light blue.
 	static var accentColor: Color { Color("AccentColor") }
 
 	/// The accent as a fill under white text: prominent buttons, message bubbles, badges.
-	/// Cobalt #2855A8 in both modes, because white on Blue 300 is about 1.8:1.
+	/// Blue #3B5BDB in both modes, because white on sky is about 1.9:1.
 	static let accentFill = Color("Colors/MeshtasticAccent")
 
+	/// Amber #FFB224 in both modes, only for things that want attention, such as unread counts.
+	/// Text on it is `onAmber`; white would be about 1.8:1.
+	static let amber = Color("Colors/MeshtasticAmber")
+	static let onAmber = Color(red: 0x2B / 255, green: 0x1C / 255, blue: 0)
+
 	/// Branded primary text — shadows SwiftUI `Color.primary`
-	/// Neutral 700 #3D3E50 light / Neutral 50 #F5F6FA dark
+	/// #1A2145 light / #ECEFFC dark
 	static let primary = Color("Colors/MeshtasticPrimary")
 
 	/// Branded secondary — shadows SwiftUI `Color.secondary`
-	/// Neutral 600 #555668 light / Neutral 300 #B8BAC8 dark, the standard's secondary text
+	/// #545B80 light / #B9C0E2 dark
 	static let secondary = Color("Colors/MeshtasticSecondary")
 
 	/// On-surface variant for descriptive/secondary text (timestamps, previews)
-	/// NV 600 #5C5E78 light / NV 300 #BDBFCF dark — WCAG AA compliant
+	/// #545B80 light / #B9C0E2 dark — WCAG AA compliant
 	static let onSurfaceVariant = Color("Colors/MeshtasticOnSurfaceVariant")
 
 	/// Branded success green — shadows SwiftUI `Color.green`
@@ -59,7 +64,7 @@ extension Color {
 	static let errorText = Color("Colors/MeshtasticErrorText")
 
 	/// Branded blue — shadows SwiftUI `Color.blue`
-	/// Info #5C6BC0 both modes
+	/// #3B5BDB light / #7C93F5 dark
 	static let blue = Color("Colors/MeshtasticInfo")
 
 	/// Hardware rung colors, one per rung, shared by the section heading and the item's mark
@@ -72,8 +77,8 @@ extension Color {
 	/// Community: #A16207 light / #E8A33E dark.
 	static let tierCommunity = Color("Colors/MeshtasticTierCommunity")
 
-	/// Message search/jump highlight wash — warning amber #E8A33E with baked
-	/// per-mode alpha (0.20 light / 0.32 dark) so it composites to a warm cream
+	/// Message search/jump highlight wash — amber #FFB224 with baked
+	/// per-mode alpha (0.25 light / 0.32 dark) so it composites to a warm cream
 	/// on light lists and a readable gold on dark, instead of the muddy olive
 	/// that translucent system yellow produced over black.
 	static let messageHighlight = Color("Colors/MeshtasticHighlight")

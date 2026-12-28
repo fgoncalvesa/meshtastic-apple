@@ -3,7 +3,7 @@
 <plist version="1.0">
 <dict>
 	<key>CFBundleDisplayName</key>
-	<string>Meshtastic</string>
+	<string>Offgrid Chat</string>
 	<key>MeshtasticMessageSharingAccessGroup</key>
 	<string>$(AppIdentifierPrefix)$(MESHTASTIC_BUNDLE_ID_PREFIX).MessagesSharing</string>
 	<key>NSExtension</key>

@@ -28,7 +28,7 @@ struct MeshMessagesControl: ControlWidget {
 			.tint(controlTint)
 		}
 		.displayName("Mesh Messages")
-		.description("Open your Meshtastic messages.")
+		.description("Open your messages.")
 	}
 }
 
@@ -42,7 +42,7 @@ struct MeshConnectControl: ControlWidget {
 			.tint(controlTint)
 		}
 		.displayName("Connect Radio")
-		.description("Open Meshtastic to connect to your radio.")
+		.description("Open Offgrid Chat to connect to your radio.")
 	}
 }
 
@@ -56,7 +56,7 @@ struct MeshMapControl: ControlWidget {
 			.tint(controlTint)
 		}
 		.displayName("Mesh Map")
-		.description("Open the Meshtastic node map.")
+		.description("Open the node map.")
 	}
 }
 #endif

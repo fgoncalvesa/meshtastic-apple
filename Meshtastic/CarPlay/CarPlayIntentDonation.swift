@@ -34,7 +34,7 @@ enum CarPlayIntentDonation {
 				content: message.messagePayload,
 				speakableGroupName: nil,
 				conversationIdentifier: "dm-\(fromUser.num)",
-				serviceName: "Meshtastic",
+				serviceName: "Offgrid Chat",
 				sender: sender,
 				attachments: nil
 			)
@@ -48,7 +48,7 @@ enum CarPlayIntentDonation {
 				content: message.messagePayload,
 				speakableGroupName: groupName,
 				conversationIdentifier: "channel-\(message.channel)",
-				serviceName: "Meshtastic",
+				serviceName: "Offgrid Chat",
 				sender: sender,
 				attachments: nil
 			)
@@ -91,7 +91,7 @@ enum CarPlayIntentDonation {
 				content: content,
 				speakableGroupName: nil,
 				conversationIdentifier: "dm-\(toUserNum)",
-				serviceName: "Meshtastic",
+				serviceName: "Offgrid Chat",
 				sender: me,
 				attachments: nil
 			)
@@ -104,7 +104,7 @@ enum CarPlayIntentDonation {
 				content: content,
 				speakableGroupName: groupName,
 				conversationIdentifier: "channel-\(channel)",
-				serviceName: "Meshtastic",
+				serviceName: "Offgrid Chat",
 				sender: me,
 				attachments: nil
 			)
@@ -138,7 +138,7 @@ enum CarPlayIntentDonation {
 				content: message.messagePayload,
 				speakableGroupName: nil,
 				conversationIdentifier: "dm-\(fromUser.num)",
-				serviceName: "Meshtastic",
+				serviceName: "Offgrid Chat",
 				sender: sender,
 				attachments: nil
 			)
@@ -152,7 +152,7 @@ enum CarPlayIntentDonation {
 				content: message.messagePayload,
 				speakableGroupName: groupName,
 				conversationIdentifier: "channel-\(message.channel)",
-				serviceName: "Meshtastic",
+				serviceName: "Offgrid Chat",
 				sender: sender,
 				attachments: nil
 			)

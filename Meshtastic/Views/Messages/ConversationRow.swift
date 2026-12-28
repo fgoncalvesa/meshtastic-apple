@@ -83,10 +83,10 @@ struct ConversationRow<Avatar: View, Accessories: View>: View {
 		Text(unreadCount, format: .number)
 			.font(.caption.weight(.semibold))
 			.monospacedDigit()
-			.foregroundStyle(.white)
+			.foregroundStyle(Color.onAmber)
 			.padding(.horizontal, 7)
 			.padding(.vertical, 2)
-			.background(Color.accentFill, in: Capsule())
+			.background(Color.amber, in: Capsule())
 			.accessibilityLabel(unreadLabel)
 	}
 }

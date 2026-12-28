@@ -140,7 +140,7 @@ struct MeshNodeMapWidgetView: View {
 		} else if entry.meta?.nodeCount == 0 {
 			placeholder(icon: "mappin.slash", text: "No node positions yet")
 		} else {
-			placeholder(icon: "map", text: "Open Meshtastic to render the map")
+			placeholder(icon: "map", text: "Open Offgrid Chat to render the map")
 		}
 	}
 

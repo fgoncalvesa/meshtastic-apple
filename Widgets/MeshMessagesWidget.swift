@@ -155,7 +155,7 @@ struct MeshMessagesWidgetView: View {
 		switch family {
 		#if os(iOS)
 		case .accessoryInline:
-			Text("Open Meshtastic")
+			Text("Open Offgrid Chat")
 		#endif
 		default:
 			VStack(spacing: 6) {
@@ -163,7 +163,7 @@ struct MeshMessagesWidgetView: View {
 					.font(.title2)
 					.foregroundStyle(.secondary)
 					.widgetAccentable()
-				Text("Open Meshtastic to load messages")
+				Text("Open Offgrid Chat to load messages")
 					.font(.caption2)
 					.multilineTextAlignment(.center)
 					.foregroundStyle(.secondary)

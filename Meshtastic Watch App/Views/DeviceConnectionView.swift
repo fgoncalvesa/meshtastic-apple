@@ -71,7 +71,7 @@ struct DeviceConnectionView: View {
 					.font(.caption2)
 					.foregroundStyle(.secondary)
 			} else {
-				Text("Open Meshtastic on your iPhone to sync node data.")
+				Text("Open Offgrid Chat on your iPhone to sync node data.")
 					.font(.caption2)
 					.foregroundStyle(.secondary)
 					.multilineTextAlignment(.center)

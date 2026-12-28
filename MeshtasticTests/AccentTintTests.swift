@@ -41,7 +41,7 @@ struct AccentTintTests {
 	@Test("the fill accent stays dark in both appearances")
 	func fillAccentDoesNotLighten() {
 		// Reads Color.accentFill itself. Message bubbles and prominent buttons paint white text on
-		// it, so it has to stay dark in dark mode; white on the light blue is about 1.8:1.
+		// it, so it has to stay dark in dark mode; white on the light blue is about 1.9:1.
 		let light = luminance(resolved(.accentFill, dark: false))
 		let dark = luminance(resolved(.accentFill, dark: true))
 		#expect(abs(light - dark) < 0.01)
@@ -50,7 +50,7 @@ struct AccentTintTests {
 
 	@Test("the text accent lightens in dark so tinted labels stay readable")
 	func textAccentLightensInDark() {
-		// The app-wide tint. Cobalt on a dark sheet measures about 1.8:1, which made every plain
+		// The app-wide tint. Blue on a dark sheet is under 4.5:1, which made every plain
 		// button, menu row and map control hard to read in dark mode.
 		guard let light = resolved(asset: Self.textAccentAsset, dark: false),
 			  let dark = resolved(asset: Self.textAccentAsset, dark: true) else {

@@ -1,3 +1,5 @@
+> **Offgrid Chat** is a modified version of [Meshtastic-Apple](https://github.com/meshtastic/Meshtastic-Apple), changed since December 2026: a new name, icon and colors, a redesign and bug fixes. It works with Meshtastic® radios. Meshtastic® is a registered trademark of Meshtastic LLC. This app is not affiliated with or endorsed by the Meshtastic project. What follows is the original README.
+
 <h1 align="center">Meshtastic Apple</h1>
 
 <p align="center">

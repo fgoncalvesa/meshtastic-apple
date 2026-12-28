@@ -191,7 +191,7 @@ class CarPlaySceneDelegate: UIResponder, CPTemplateApplicationSceneDelegate, CPI
 		guard connected else {
 			let statusItem = CPListItem(
 				text: "Not Connected",
-				detailText: "Open Meshtastic to connect",
+				detailText: "Open Offgrid Chat to connect",
 				image: UIImage(systemName: "antenna.radiowaves.left.and.right.slash")
 			)
 			statusItem.isEnabled = false
@@ -211,7 +211,7 @@ class CarPlaySceneDelegate: UIResponder, CPTemplateApplicationSceneDelegate, CPI
 		guard connected else {
 			let statusItem = CPListItem(
 				text: "Not Connected",
-				detailText: "Open Meshtastic to connect",
+				detailText: "Open Offgrid Chat to connect",
 				image: UIImage(systemName: "antenna.radiowaves.left.and.right.slash")
 			)
 			statusItem.isEnabled = false
@@ -521,7 +521,7 @@ class CarPlaySceneDelegate: UIResponder, CPTemplateApplicationSceneDelegate, CPI
 			content: nil,
 			speakableGroupName: nil,
 			conversationIdentifier: conversationId,
-			serviceName: "Meshtastic",
+			serviceName: "Offgrid Chat",
 			sender: nil,
 			attachments: nil
 		)
@@ -554,7 +554,7 @@ class CarPlaySceneDelegate: UIResponder, CPTemplateApplicationSceneDelegate, CPI
 			content: nil,
 			speakableGroupName: groupName,
 			conversationIdentifier: conversationId,
-			serviceName: "Meshtastic",
+			serviceName: "Offgrid Chat",
 			sender: nil,
 			attachments: nil
 		)
@@ -645,7 +645,7 @@ class CarPlaySceneDelegate: UIResponder, CPTemplateApplicationSceneDelegate, CPI
 				content: message.messagePayload,
 				speakableGroupName: groupName,
 				conversationIdentifier: conversationId,
-				serviceName: "Meshtastic",
+				serviceName: "Offgrid Chat",
 				sender: sender,
 				attachments: nil
 			)
@@ -656,7 +656,7 @@ class CarPlaySceneDelegate: UIResponder, CPTemplateApplicationSceneDelegate, CPI
 				content: message.messagePayload,
 				speakableGroupName: nil,
 				conversationIdentifier: conversationId,
-				serviceName: "Meshtastic",
+				serviceName: "Offgrid Chat",
 				sender: sender,
 				attachments: nil
 			)
@@ -728,7 +728,7 @@ class CarPlaySceneDelegate: UIResponder, CPTemplateApplicationSceneDelegate, CPI
 						content: message.messagePayload,
 						speakableGroupName: nil,
 						conversationIdentifier: conversationId,
-						serviceName: "Meshtastic",
+						serviceName: "Offgrid Chat",
 						sender: sender,
 						attachments: nil
 					)
@@ -743,7 +743,7 @@ class CarPlaySceneDelegate: UIResponder, CPTemplateApplicationSceneDelegate, CPI
 						content: message.messagePayload,
 						speakableGroupName: groupName,
 						conversationIdentifier: conversationId,
-						serviceName: "Meshtastic",
+						serviceName: "Offgrid Chat",
 						sender: sender,
 						attachments: nil
 					)

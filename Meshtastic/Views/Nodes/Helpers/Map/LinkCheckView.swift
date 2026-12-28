@@ -162,6 +162,8 @@ struct LinkCheckView: View {
 					let result = profile.check(startHeight: start.antennaHeight, endHeight: end.antennaHeight)
 					LinkVerdictRow(verdict: result.verdict, distance: profile.distance)
 					LinkProfileChart(result: result, startName: start.name, endName: end.name)
+					AntennaHeightSlider(place: start.name, meters: antennaHeight($start))
+					AntennaHeightSlider(place: end.name, meters: antennaHeight($end))
 					if result.verdict != .clear {
 						Text(problem(result, start: start, end: end))
 						Text(advice(profile, start: start, end: end))
@@ -189,16 +191,34 @@ struct LinkCheckView: View {
 		return String(localized: "The antennas can see each other, but the ground \(place) from \(start.name) is close enough to weaken the signal.")
 	}
 
-	/// The smaller of the two raises that would clear the path, when one is within the slider's reach.
+	/// What would clear the path: raising the end that needs less, raising both, or neither.
 	private func advice(_ profile: LinkProfile, start: LinkEnd, end: LinkEnd) -> String {
-		let options = [
-			(start.name, start.antennaHeight, profile.startHeightToClear(startHeight: start.antennaHeight, endHeight: end.antennaHeight)),
-			(end.name, end.antennaHeight, profile.endHeightToClear(startHeight: start.antennaHeight, endHeight: end.antennaHeight))
-		].filter { $0.2 <= AntennaHeightSlider.maximumMeters }
-		guard let best = options.min(by: { $0.2 - $0.1 < $1.2 - $1.1 }) else {
-			return String(localized: "Raising one antenna to \(LinkText.height(AntennaHeightSlider.maximumMeters)) wouldn't clear it. Another radio in between could carry messages across.")
+		let maximum = AntennaHeightSlider.maximumMeters
+		let one = [
+			(name: start.name, now: start.antennaHeight, needed: profile.startHeightToClear(startHeight: start.antennaHeight, endHeight: end.antennaHeight)),
+			(name: end.name, now: end.antennaHeight, needed: profile.endHeightToClear(startHeight: start.antennaHeight, endHeight: end.antennaHeight))
+		]
+			.filter { $0.needed <= maximum }
+			.min { $0.needed - $0.now < $1.needed - $1.now }
+		let raise = profile.raiseOfBothToClear(startHeight: start.antennaHeight, endHeight: end.antennaHeight)
+		let both = max(start.antennaHeight, end.antennaHeight) + raise <= maximum ? AntennaHeightSlider.roundedUp(raise) : nil
+		switch (one, both) {
+		case let (one?, both?):
+			return String(localized: "Raising the antenna at \(one.name) to \(AntennaHeightSlider.roundedUp(one.needed)), or both antennas by \(both), would clear the path.")
+		case let (one?, nil):
+			return String(localized: "Raising the antenna at \(one.name) to \(AntennaHeightSlider.roundedUp(one.needed)) would clear the path.")
+		case let (nil, both?):
+			return String(localized: "Raising both antennas by \(both) would clear the path.")
+		case (nil, nil):
+			return String(localized: "Raising the antennas to \(LinkText.height(maximum)) wouldn't clear the path. Another radio in between could carry messages across.")
 		}
-		return String(localized: "Raising the antenna at \(best.0) to \(AntennaHeightSlider.roundedUp(best.2)) would clear the path.")
+	}
+
+	private func antennaHeight(_ end: Binding<LinkEnd?>) -> Binding<Double> {
+		Binding(
+			get: { end.wrappedValue?.antennaHeight ?? LinkEnd.handheldHeight },
+			set: { end.wrappedValue?.antennaHeight = $0 }
+		)
 	}
 
 	// MARK: - Ends
@@ -218,12 +238,6 @@ struct LinkCheckView: View {
 				}
 			} label: {
 				Label("Pick on Map", systemImage: "mappin.and.ellipse")
-			}
-			if end.wrappedValue != nil {
-				AntennaHeightSlider(meters: Binding(
-					get: { end.wrappedValue?.antennaHeight ?? LinkEnd.handheldHeight },
-					set: { end.wrappedValue?.antennaHeight = $0 }
-				))
 			}
 		} header: {
 			Text(title)
@@ -306,13 +320,18 @@ private enum LinkText {
 	static func distance(_ meters: Double) -> String {
 		let formatter = MKDistanceFormatter()
 		formatter.unitStyle = .abbreviated
-		return formatter.string(fromDistance: meters)
+		return unbroken(formatter.string(fromDistance: meters))
 	}
 
 	/// A height in whole meters, or feet where distances are in miles.
 	static func height(_ meters: Double) -> String {
-		Measurement(value: meters, unit: UnitLength.meters).converted(to: heightUnit)
-			.formatted(.measurement(width: .abbreviated, usage: .asProvided, numberFormatStyle: .number.precision(.fractionLength(0))))
+		unbroken(Measurement(value: meters, unit: UnitLength.meters).converted(to: heightUnit)
+			.formatted(.measurement(width: .abbreviated, usage: .asProvided, numberFormatStyle: .number.precision(.fractionLength(0)))))
+	}
+
+	/// Keeps a number and its unit on one line.
+	private static func unbroken(_ text: String) -> String {
+		text.replacingOccurrences(of: " ", with: "\u{00A0}")
 	}
 
 	static var heightUnit: UnitLength { Locale.current.measurementSystem == .metric ? .meters : .feet }
@@ -394,7 +413,7 @@ struct LinkProfileChart: View {
 						yEnd: .value("Zone top", length(point.line + point.zone, in: heightUnit)),
 						series: .value("Part", "zone")
 					)
-					.foregroundStyle(Color.blue.opacity(0.2))
+					.foregroundStyle(Color.blue.opacity(0.35))
 				}
 				ForEach(points, id: \.distance) { point in
 					AreaMark(
@@ -415,10 +434,13 @@ struct LinkProfileChart: View {
 					.lineStyle(StrokeStyle(lineWidth: 2))
 				}
 			}
+			.chartXScale(domain: 0...length(points.last?.distance ?? 1, in: distanceUnit))
 			.chartYScale(domain: (bottom - margin)...(top + margin))
 			.chartXAxisLabel(distanceUnit.symbol)
 			.chartYAxisLabel(heightUnit.symbol)
 			.frame(height: 200)
+			// Larger axis numbers run into each other in a chart this tall.
+			.dynamicTypeSize(...DynamicTypeSize.xxLarge)
 			HStack(alignment: .firstTextBaseline) {
 				Text(startName)
 				Spacer()
@@ -451,6 +473,7 @@ struct LinkProfileChart: View {
 // MARK: - Antenna height
 
 struct AntennaHeightSlider: View {
+	let place: String
 	@Binding var meters: Double
 
 	static let maximumMeters = 50.0
@@ -459,27 +482,42 @@ struct AntennaHeightSlider: View {
 
 	/// The next whole meter or foot up, so the slider can be set to what the advice says.
 	static func roundedUp(_ meters: Double) -> String {
-		let shown = Measurement(value: meters, unit: UnitLength.meters).converted(to: unit).value.rounded(.up)
-		return LinkText.height(Measurement(value: shown, unit: unit).converted(to: .meters).value)
+		LinkText.height(Self.meters(shown(meters).rounded(.up)))
+	}
+
+	private static func shown(_ meters: Double) -> Double {
+		Measurement(value: meters, unit: UnitLength.meters).converted(to: unit).value
+	}
+
+	private static func meters(_ shown: Double) -> Double {
+		Measurement(value: shown, unit: unit).converted(to: .meters).value
 	}
 
 	var body: some View {
-		let shown = Binding<Double>(
-			get: { Measurement(value: meters, unit: UnitLength.meters).converted(to: Self.unit).value.rounded() },
-			set: { meters = Measurement(value: $0, unit: Self.unit).converted(to: .meters).value }
-		)
 		// Rounded up, so any height the advice offers is on the slider.
-		let maximum = Measurement(value: Self.maximumMeters, unit: UnitLength.meters).converted(to: Self.unit).value.rounded(.up)
+		let range = 1...Self.shown(Self.maximumMeters).rounded(.up)
+		// Rounded here rather than with the slider's own steps, which draw a mark for every foot.
+		let shown = Binding<Double>(
+			get: { Self.shown(meters).rounded() },
+			set: { meters = Self.meters($0.rounded()) }
+		)
 		VStack(alignment: .leading) {
-			LabeledContent("Antenna height") {
+			LabeledContent("Antenna height at \(place)") {
 				Text(LinkText.height(meters))
 					.monospacedDigit()
 			}
 			.accessibilityHidden(true)
-			Slider(value: shown, in: 1...maximum, step: 1) {
-				Text("Antenna height")
+			Slider(value: shown, in: range) {
+				Text("Antenna height at \(place)")
 			}
 			.accessibilityValue(LinkText.height(meters))
+			.accessibilityAdjustableAction { direction in
+				switch direction {
+				case .increment: shown.wrappedValue = min(shown.wrappedValue + 1, range.upperBound)
+				case .decrement: shown.wrappedValue = max(shown.wrappedValue - 1, range.lowerBound)
+				@unknown default: break
+				}
+			}
 		}
 	}
 }

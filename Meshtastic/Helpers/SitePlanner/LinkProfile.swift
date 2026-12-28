@@ -87,6 +87,11 @@ struct LinkProfile: Equatable, Sendable {
 		endHeight + raise(startHeight: startHeight, endHeight: endHeight) { $0 / distance }
 	}
 
+	/// How much both antennas have to go up together for a clear link.
+	func raiseOfBothToClear(startHeight: Double, endHeight: Double) -> Double {
+		raise(startHeight: startHeight, endHeight: endHeight) { _ in 1 }
+	}
+
 	/// Raising one end by a meter raises the line by `share` of a meter at each distance.
 	private func raise(startHeight: Double, endHeight: Double, share: (Double) -> Double) -> Double {
 		points(startHeight: startHeight, endHeight: endHeight).dropFirst().dropLast()

@@ -54,6 +54,14 @@ struct LinkProfileTests {
 		#expect(link.check(startHeight: start - 1, endHeight: 10).verdict != .clear)
 	}
 
+	@Test func raisingBothNeedsLessThanRaisingOne() {
+		let link = hill(110)
+		let both = link.raiseOfBothToClear(startHeight: 10, endHeight: 10)
+		#expect(both > 0)
+		#expect(both < link.startHeightToClear(startHeight: 10, endHeight: 10) - 10)
+		#expect(link.check(startHeight: 10 + both, endHeight: 10 + both).verdict == .clear)
+	}
+
 	@Test func aClearLinkNeedsNoRaise() {
 		#expect(profile { _ in 100 }.startHeightToClear(startHeight: 30, endHeight: 30) == 30)
 	}

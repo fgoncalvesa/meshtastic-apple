@@ -178,7 +178,7 @@ Showing or hiding an estimate here does the same as its switch in **Map Options*
 | Partly blocked | The antennas can see each other, but the ground is close enough to weaken the signal. |
 | Blocked | The ground is higher than the line between the antennas. |
 
-The side view draws the ground, the line between the antennas and a shaded band for the space the signal needs. When a link isn't clear, the app says where the ground is in the way and how high one antenna would have to be to clear it.
+The side view draws the ground, the line between the antennas and a shaded band for the space the signal needs. When a link isn't clear, the app says where the ground is in the way and how much higher one antenna, or both, would have to be to clear it.
 
 - **Location** changes an end to another node or **My Location**.
 - **Pick on Map** sets the exact spot on a satellite map. Use it when a radio shares an approximate location, which can be off by hundreds of meters or more.

@@ -635,6 +635,12 @@ struct MeshMapMK: View {
 							.accessibilityHint(String(localized: "Shows the mesh on a terrain model in a volume.", comment: "VoiceOver hint for the button that opens the spatial map volume"))
 						}
 						#endif
+						Button(action: showAllNodes) {
+							Image(systemName: "dot.viewfinder")
+						}
+						.disabled(allLatestPositions.isEmpty)
+						.accessibilityLabel(String(localized: "Show all nodes", comment: "VoiceOver label for the map button that fits every node on screen"))
+						.accessibilityHint(String(localized: "Zooms the map so every node fits.", comment: "VoiceOver hint for the map button that fits every node on screen"))
 						Button(action: {
 							presentCoverageEstimateFromMap()
 						}) {
@@ -1181,6 +1187,16 @@ struct MeshMapMK: View {
 		// one-shot command that actually moves the map (the only programmatic camera move we make).
 		visibleRegion = region
 		cameraCommand = ClusterMapCameraCommand(id: UUID(), region: region)
+	}
+
+	/// Zooms out, or in, to fit every node that passes the map's filters.
+	private func showAllNodes() {
+		let coordinates = filteredPositions(from: mapEligiblePositions)
+			.compactMap { $0.nodeCoordinate ?? $0.fuzzedNodeCoordinate }
+		guard let region = MKCoordinateRegion.fitting(coordinates) else { return }
+		didInitialFrame = true
+		visibleRegion = region
+		cameraCommand = ClusterMapCameraCommand(id: UUID(), region: region, animated: true)
 	}
 
 	/// The persisted last-viewed camera region, or `nil` when nothing valid has been saved yet

@@ -46,7 +46,7 @@ struct ShareChannels: View {
 	@State var includeChannel5 = true
 	@State var includeChannel6 = true
 	@State var includeChannel7 = true
-	@State var replaceChannels = true
+	@State var replaceChannels = false
 	var node: NodeInfoEntity?
 	@State private var channelsUrl =  "https://meshtastic.org/e/#"
 	@State private var isPrintingLabel = false

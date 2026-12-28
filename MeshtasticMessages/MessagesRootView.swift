@@ -114,7 +114,7 @@ private func bundledImage(named name: String) -> UIImage {
 private struct ChannelShareView: View {
 	@ObservedObject var viewModel: MessagesViewModel
 	@State private var selected: Set<Int32> = []
-	@State private var mode: MeshChannelImportMode = .replace
+	@State private var mode: MeshChannelImportMode = .add
 	@State private var initializedSnapshot: Date?
 
 	var body: some View {
@@ -202,7 +202,7 @@ private struct ChannelShareView: View {
 			return
 		}
 		selected = MeshChannelSelection(snapshot: snapshot).defaultSelectedIndexes
-		mode = .replace
+		mode = .add
 		initializedSnapshot = snapshot.refreshedAt
 	}
 }

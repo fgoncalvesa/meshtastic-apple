@@ -64,6 +64,7 @@ struct RtttlConfig: View {
 			}
 		}
 		.navigationTitle("Ringtone Config")
+		.confirmsLeavingUnsaved(hasChanges)
 		.toolbar {
 			ToolbarItem(placement: .topBarTrailing) {
 				ConnectedDevice(deviceConnected: accessoryManager.isConnected, name: accessoryManager.activeConnection?.device.shortName ?? "?")
@@ -79,7 +80,7 @@ struct RtttlConfig: View {
 			)
 		}
 		.onChange(of: ringtone) { _, newRingtone in
-			if newRingtone != node?.rtttlConfig?.ringtone ?? "" { hasChanges = true }
+			hasChanges = newRingtone != node?.rtttlConfig?.ringtone ?? ""
 		}
 		
 	}

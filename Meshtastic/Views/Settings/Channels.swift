@@ -108,11 +108,38 @@ struct Channels: View {
 	@State var supportedVersion = true
 	@State var selectedChannel: ChannelEntity?
 	@State private var isSavingChannel = false
+	/// What the editor opened with. Unsaved changes are measured against it.
+	@State private var openedDraft: ChannelDraft?
+	@State private var isAskingToDiscard = false
 	@State private var saveError: String?
 
 	/// Minimum Version for granular position configuration
 	@State var minimumVersion = "2.2.24"
 	@State private var showingHelp = false
+
+	private struct ChannelDraft: Equatable {
+		let name: String
+		let keySize: Int
+		let key: String
+		let role: Int
+		let uplink: Bool
+		let downlink: Bool
+		let positionPrecision: Double
+		let preciseLocation: Bool
+		let positionsEnabled: Bool
+	}
+
+	private var currentDraft: ChannelDraft {
+		ChannelDraft(
+			name: channelName, keySize: channelKeySize, key: channelKey, role: channelRole,
+			uplink: uplink, downlink: downlink, positionPrecision: positionPrecision,
+			preciseLocation: preciseLocation, positionsEnabled: positionsEnabled
+		)
+	}
+
+	private var hasUnsavedEdits: Bool {
+		selectedChannel != nil && openedDraft != currentDraft
+	}
 
 	private var displayChannels: [ChannelEntity] {
 		guard let channels = node.myInfo?.channels else { return [] }
@@ -224,6 +251,7 @@ struct Channels: View {
 								}
 							}
 							hasChanges = false
+							openedDraft = currentDraft
 							selectedChannel = channel
 						}) {
 							ChannelRow(channel: channel, sharesLocation: channel.index == locationSharingChannelIndex)
@@ -254,6 +282,7 @@ struct Channels: View {
 						newChannel.role = Int32(channelRole)
 						newChannel.psk = Data(base64Encoded: channelKey) ?? Data()
 						newChannel.positionPrecision = Int32(positionPrecision)
+						openedDraft = currentDraft
 						selectedChannel = newChannel
 						hasChanges = true
 
@@ -295,8 +324,12 @@ struct Channels: View {
 					.navigationTitle("Channel")
 					.navigationBarTitleDisplayMode(.inline)
 					// Closing mid-save would hide a failure alert.
-					.sheetCloseButton(action: { if !isSavingChannel { selectedChannel = nil } })
-					.interactiveDismissDisabled(isSavingChannel)
+					.sheetCloseButton(action: {
+						guard !isSavingChannel else { return }
+						if hasUnsavedEdits { isAskingToDiscard = true } else { selectedChannel = nil }
+					})
+					.interactiveDismissDisabled(isSavingChannel || hasUnsavedEdits)
+					.discardChangesAlert(isPresented: $isAskingToDiscard) { selectedChannel = nil }
 					.hostedAlert(String(localized: "Save failed", comment: "Config save error title"),
 						   isPresented: Binding(get: { saveError != nil }, set: { if !$0 { saveError = nil } })) {
 						Button(String(localized: "OK", comment: "Dismiss")) { saveError = nil }

@@ -45,6 +45,10 @@ Turning a toggle off suppresses only the alert — messages, reactions, waypoint
 
 Radio configuration requires a connected node. Select your node from the **Configure** section if you have multiple nodes.
 
+### Unsaved changes
+
+Going back from a radio settings page, or closing the channel editor, with changes you haven't saved asks first. **Discard** leaves without saving and **Keep Editing** stays on the page.
+
 ### Node selection
 
 The Configure picker lists live nodes from the current node database, with favorites first. If the node database is reset or the selected node disappears, Settings clears that selection instead of opening configuration for a stale node. Reconnect to a radio or choose a currently listed node to continue configuring it.

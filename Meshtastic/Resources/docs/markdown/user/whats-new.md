@@ -9,6 +9,8 @@ nav_order: 0
 Recent user-facing changes from roughly the last 12 months. Newest at the top.
 
 <!-- INDEX_WHATS_NEW_START -->
+**Dec 2026** — [Map & Waypoints](map.md#check-a-link-between-two-radios) — Check Link shows the ground between two radios from the side, whether it blocks the signal, and how high an antenna would have to be to clear it.
+
 **Dec 2026** — [Messages](messages.md#direct-messages) — Direct Messages updates as soon as a filter changes, and says when filters are hiding every conversation.
 
 **Dec 2026** — [Messages](messages.md#message-status) — **Try Again** sends a message in a new packet, so your radio no longer ignores it as a repeat.

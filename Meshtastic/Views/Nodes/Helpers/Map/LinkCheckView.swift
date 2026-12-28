@@ -57,6 +57,7 @@ struct LinkEnd: Equatable {
 		)
 	}
 
+	@MainActor
 	static var myLocation: LinkEnd? {
 		guard let coordinate = LocationsHandler.currentLocation else { return nil }
 		return LinkEnd(

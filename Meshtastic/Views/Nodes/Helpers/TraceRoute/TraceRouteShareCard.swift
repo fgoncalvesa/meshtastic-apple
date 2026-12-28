@@ -8,13 +8,13 @@
 import MapKit
 import SwiftUI
 
-/// Colors and sizes for the share image. It always uses the dark Meshtastic look so it reads the
+/// Colors and sizes for the share image. It always uses the dark look so it reads the
 /// same in whatever app it's posted to, whatever the sender's appearance setting.
 enum TraceRouteShareStyle {
-	/// Meshtastic brand green.
-	static let brand = Color(red: 0x67 / 255, green: 0xEA / 255, blue: 0x94 / 255)
-	static let backgroundTop = Color(red: 0.13, green: 0.14, blue: 0.19)
-	static let backgroundBottom = Color(red: 0.07, green: 0.08, blue: 0.10)
+	/// Sky, #A9B8FF.
+	static let brand = Color(red: 0xA9 / 255, green: 0xB8 / 255, blue: 0xFF / 255)
+	static let backgroundTop = Color(red: 0.11, green: 0.13, blue: 0.28)
+	static let backgroundBottom = Color(red: 0.06, green: 0.08, blue: 0.19)
 	static let panel = Color.white.opacity(0.06)
 	static let panelBorder = Color.white.opacity(0.08)
 	static let primaryText = Color.white

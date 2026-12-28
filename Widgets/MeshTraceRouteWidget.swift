@@ -345,7 +345,7 @@ private struct RouteMapFill: View {
 	}
 }
 
-/// The Meshtastic mark, "Trace Route" in brand green and, for a route seen on
+/// The app mark, "Trace Route" in the brand color and, for a route seen on
 /// the mesh, an "Observed" tag.
 private struct RouteHeader: View {
 	let route: WidgetTraceRoute

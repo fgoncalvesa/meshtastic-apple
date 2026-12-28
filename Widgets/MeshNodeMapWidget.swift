@@ -32,7 +32,7 @@ struct NodeMapSummary {
 
 	init(meta: WidgetMapMeta, snapshot: WidgetSnapshot?) {
 		let stats = WidgetMapStats(meta: meta, snapshot: snapshot)
-		title = snapshot?.radioLongName ?? String(localized: "Meshtastic")
+		title = snapshot?.radioLongName ?? String(localized: "Offgrid Chat")
 		onMap = stats.onMap
 		online = stats.online
 		favorites = stats.favorites
@@ -296,7 +296,7 @@ private struct MapLargeView<Map: View>: View {
 				ShareStatTile(
 					title: "Online",
 					value: summary.connectionState == .connected ? "\(summary.online)" : "—",
-					color: summary.connectionState == .connected ? Style.brand : Style.secondaryText
+					color: summary.connectionState == .connected ? Color.green : Style.secondaryText
 				)
 				ShareStatTile(title: "Farthest", value: summary.farthest.map(shareDistanceText) ?? "—")
 				ShareStatTile(title: "Favorites", value: "\(summary.favorites)", color: .yellow)
@@ -328,7 +328,7 @@ private struct MapTallView<Map: View>: View {
 				ShareStatTile(
 					title: "Online",
 					value: summary.connectionState == .connected ? "\(summary.online)" : "—",
-					color: summary.connectionState == .connected ? Style.brand : Style.secondaryText
+					color: summary.connectionState == .connected ? Color.green : Style.secondaryText
 				)
 				ShareStatTile(title: "Farthest", value: summary.farthest.map(shareDistanceText) ?? "—")
 				ShareStatTile(title: "Favorites", value: "\(summary.favorites)", color: .yellow)
@@ -341,7 +341,7 @@ private struct MapTallView<Map: View>: View {
 
 // MARK: Pieces
 
-/// The Meshtastic mark, "Node Map" in brand green and, when the radio isn't
+/// The app mark, "Node Map" in the brand color and, when the radio isn't
 /// connected, a tag saying so.
 private struct MapHeader: View {
 	let summary: NodeMapSummary

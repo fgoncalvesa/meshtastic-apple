@@ -54,6 +54,11 @@ struct MeshtasticAppleApp: App {
 		let performanceSeedDisablesDiscovery = false
 #endif
 
+		// The unread count on the Messages tab, in the same amber as the conversation list.
+		UITabBarItem.appearance().badgeColor = UIColor(Color.amber)
+		UITabBarItem.appearance().setBadgeTextAttributes([.foregroundColor: UIColor(Color.onAmber)], for: .normal)
+		UITabBarItem.appearance().setBadgeTextAttributes([.foregroundColor: UIColor(Color.onAmber)], for: .selected)
+
 		let appState = AppState()
 #if os(visionOS)
 		SpatialLookout.migrateEighthTurns()

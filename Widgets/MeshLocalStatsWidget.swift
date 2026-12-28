@@ -449,7 +449,7 @@ private struct RectangularView: View {
 		VStack(alignment: .leading, spacing: 1) {
 			HStack(spacing: 4) {
 				MeshLogo(height: 9)
-				Text(snapshot.radioLongName ?? "Meshtastic")
+				Text(snapshot.radioLongName ?? "Offgrid Chat")
 					.font(.headline)
 					.lineLimit(1)
 			}
@@ -487,7 +487,7 @@ private struct HeaderRow: View {
 		HStack(spacing: 8) {
 			MeshLogo(height: 13)
 			NodeChip(shortName: snapshot.radioShortName ?? "?", colorSeed: UInt32(truncatingIfNeeded: snapshot.radioNodeNum ?? 0), size: 26)
-			Text(snapshot.radioLongName ?? "Meshtastic")
+			Text(snapshot.radioLongName ?? "Offgrid Chat")
 				.font(.headline)
 				.lineLimit(1)
 				.minimumScaleFactor(0.6)

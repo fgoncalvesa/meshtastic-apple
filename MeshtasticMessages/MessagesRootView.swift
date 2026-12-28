@@ -93,7 +93,7 @@ private struct ContactShareView: View {
 					ContentUnavailableView(
 						"No Recent Radio",
 						systemImage: "antenna.radiowaves.left.and.right.slash",
-						description: Text("Open Meshtastic and connect once. You can share later while disconnected.")
+						description: Text("Open Offgrid Chat and connect once. You can share later while disconnected.")
 					)
 					.padding(.top, 30)
 				}
@@ -188,7 +188,7 @@ private struct ChannelShareView: View {
 					ContentUnavailableView(
 						"No Recent Radio",
 						systemImage: "antenna.radiowaves.left.and.right.slash",
-						description: Text("Open Meshtastic and connect once. You can share later while disconnected.")
+						description: Text("Open Offgrid Chat and connect once. You can share later while disconnected.")
 					)
 				}
 			}
@@ -212,7 +212,7 @@ private struct StickerShareView: View {
 
 	private let stickers = [
 		("chirpy", "Chirpy"),
-		("mesh-logo", "Meshtastic logo"),
+		("mesh-logo", "Offgrid Chat logo"),
 		("mesh-powered", "Meshtastic Powered")
 	]
 
@@ -288,7 +288,7 @@ private struct ReceivedShareView: View {
 				Button {
 					viewModel.openInApp(url)
 				} label: {
-					Label("Review in Meshtastic", systemImage: "square.and.arrow.down")
+					Label("Review in Offgrid Chat", systemImage: "square.and.arrow.down")
 						.frame(maxWidth: .infinity)
 				}
 				.buttonStyle(.borderedProminent)
@@ -324,7 +324,7 @@ private struct ReceivedShareView: View {
 			}
 			return "Add their public identity to your radio."
 		case .channels:
-			return "Review the selected encrypted channels and choose whether to replace or add them in Meshtastic."
+			return "Review the selected encrypted channels and choose whether to replace or add them in Offgrid Chat."
 		}
 	}
 }

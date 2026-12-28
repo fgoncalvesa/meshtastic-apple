@@ -9,8 +9,8 @@
 			<string>INSendMessageIntent</string>
 			<key>IntentExamples</key>
 			<array>
-				<string>Sende eine Nachricht über Meshtastic</string>
-				<string>Sende eine Meshtastic-Nachricht an Hans</string>
+				<string>Sende eine Nachricht über Offgrid Chat</string>
+				<string>Sende eine Offgrid Chat-Nachricht an Hans</string>
 			</array>
 		</dict>
 		<dict>
@@ -18,8 +18,8 @@
 			<string>INSearchForMessagesIntent</string>
 			<key>IntentExamples</key>
 			<array>
-				<string>Suche Meshtastic-Nachrichten</string>
-				<string>Finde Nachrichten auf Meshtastic</string>
+				<string>Suche Offgrid Chat-Nachrichten</string>
+				<string>Finde Nachrichten auf Offgrid Chat</string>
 			</array>
 		</dict>
 		<dict>
@@ -27,8 +27,8 @@
 			<string>INSetMessageAttributeIntent</string>
 			<key>IntentExamples</key>
 			<array>
-				<string>Markiere Meshtastic-Nachricht als gelesen</string>
-				<string>Markiere Meshtastic-Nachrichten als gelesen</string>
+				<string>Markiere Offgrid Chat-Nachricht als gelesen</string>
+				<string>Markiere Offgrid Chat-Nachrichten als gelesen</string>
 			</array>
 		</dict>
 	</array>

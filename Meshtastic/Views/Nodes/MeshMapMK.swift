@@ -2356,7 +2356,7 @@ private struct TraceRouteHopBadge: View {
 }
 
 /// A trace route's origin or destination: the node's short name in a circle of its color, with the
-/// green (origin) or white (destination) ring used on the share image and in the hop chains.
+/// light blue (origin) or white (destination) ring used on the share image and in the hop chains.
 private struct TraceRouteEndpointMarker: View {
 	let stop: TraceRouteStop
 	let ring: Color

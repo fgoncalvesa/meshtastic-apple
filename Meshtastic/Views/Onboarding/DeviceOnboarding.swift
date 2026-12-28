@@ -55,8 +55,8 @@ struct DeviceOnboarding: View {
 
 	var welcomeView: some View {
 		OnboardingPage(
-			title: String(localized: "Welcome to Meshtastic"),
-			footer: String(localized: "Meshtastic does not collect any personal information. We do anonymously collect usage and crash data to improve the app."),
+			title: String(localized: "Welcome to Offgrid Chat"),
+			footer: String(localized: "Offgrid Chat does not collect any personal information. We do anonymously collect usage and crash data to improve the app."),
 			buttonTitle: String(localized: "Get started"),
 			action: { await goToNextStep(after: .welcome) }
 		) {
@@ -191,7 +191,7 @@ struct DeviceOnboarding: View {
 				symbol: "network",
 				color: .green,
 				title: "Network-based Nodes".localized,
-				text: "The Meshtastic App can connect to and manage network-enabled nodes.".localized
+				text: "Offgrid Chat can connect to and manage network-enabled nodes.".localized
 			)
 			OnboardingFeatureRow(
 				symbol: "person.and.background.dotted",
@@ -250,25 +250,25 @@ struct DeviceOnboarding: View {
 			OnboardingFeatureRow(
 				symbol: "message",
 				title: String(localized: "Send a Group Message"),
-				text: String(localized: "\"Send a Meshtastic group message\" — send a message to a mesh channel.")
+				text: String(localized: "\"Send an Offgrid Chat group message\" — send a message to a mesh channel.")
 			)
 			OnboardingFeatureRow(
 				symbol: "bubble",
 				color: .indigo,
 				title: String(localized: "Send a Direct Message"),
-				text: String(localized: "\"Send a Meshtastic direct message\" — send a private message to a node.")
+				text: String(localized: "\"Send an Offgrid Chat direct message\" — send a private message to a node.")
 			)
 			OnboardingFeatureRow(
 				symbol: "power",
 				color: .orange,
 				title: String(localized: "Shut Down / Restart Node"),
-				text: String(localized: "\"Shut down my Meshtastic node\" or \"Restart my Meshtastic node\".")
+				text: String(localized: "\"Shut down my Offgrid Chat node\" or \"Restart my Offgrid Chat node\".")
 			)
 			OnboardingFeatureRow(
 				symbol: "antenna.radiowaves.left.and.right.slash",
 				color: .green,
 				title: String(localized: "Disconnect Node"),
-				text: String(localized: "\"Disconnect Meshtastic\" — disconnect from the connected BLE node.")
+				text: String(localized: "\"Disconnect Offgrid Chat\" — disconnect from the connected BLE node.")
 			)
 		}
 	}
@@ -373,7 +373,7 @@ extension DeviceOnboarding {
 	}
 
 	func createNotificationsString() -> AttributedString {
-		linkingSettings(AttributedString(localized: "Allow Meshtastic to send you notifications for messages, node events, and critical alerts. You can update notification permissions at any time from settings."))
+		linkingSettings(AttributedString(localized: "Allow Offgrid Chat to send you notifications for messages, node events, and critical alerts. You can update notification permissions at any time from settings."))
 	}
 
 	func createLocationString() -> AttributedString {
@@ -381,15 +381,15 @@ extension DeviceOnboarding {
 	}
 
 	func createLocalNetworkString() -> AttributedString {
-		linkingSettings(AttributedString(localized: "Meshtastic accesses your local network to connect to TCP-based accessories.  You can update the local network permissions at any time from settings."))
+		linkingSettings(AttributedString(localized: "Offgrid Chat accesses your local network to connect to TCP-based accessories.  You can update the local network permissions at any time from settings."))
 	}
 
 	func createBluetoothString() -> AttributedString {
-		linkingSettings(AttributedString(localized: "Meshtastic uses Bluetooth to connect to BLE-based accessories.  You can update the permissions at any time from settings."))
+		linkingSettings(AttributedString(localized: "Offgrid Chat uses Bluetooth to connect to BLE-based accessories.  You can update the permissions at any time from settings."))
 	}
 
 	func createSiriString() -> AttributedString {
-		linkingSettings(AttributedString(localized: "Meshtastic supports Siri, Shortcuts, and CarPlay so you can send and receive messages hands-free. You can update Siri permissions at any time from settings."))
+		linkingSettings(AttributedString(localized: "Offgrid Chat supports Siri, Shortcuts, and CarPlay so you can send and receive messages hands-free. You can update Siri permissions at any time from settings."))
 	}
 }
 

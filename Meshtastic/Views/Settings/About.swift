@@ -27,7 +27,7 @@ struct AboutMeshtastic: View {
 						VStack(alignment: .leading) {
 							Link("Need Hardware?", destination: URL(string: "https://meshtastic.org/hardware/")!)
 								.font(.title2)
-							Text("Meshtastic requires a compatible device. Our backers and partners offer ready-to-use hardware. Here are some of the most popular options.")
+							Text("Offgrid Chat needs a Meshtastic radio. The project's backers and partners offer ready-to-use hardware. Here are some of the most popular options.")
 								.font(.callout)
 						}
 					}
@@ -54,8 +54,12 @@ struct AboutMeshtastic: View {
 					Link("Documentation", destination: URL(string: "https://meshtastic.org/docs/getting-started")!)
 						.font(.title2)
 				}
-				Text("Meshtastic® Copyright Meshtastic LLC")
-					.font(.caption)
+				VStack(alignment: .leading, spacing: 8) {
+					Text("Offgrid Chat is a modified version of the Meshtastic app, changed since December 2026.")
+					Text("Meshtastic® Copyright Meshtastic LLC")
+					Text("Meshtastic® is a registered trademark of Meshtastic LLC. Offgrid Chat is not affiliated with or endorsed by the Meshtastic project.")
+				}
+				.font(.caption)
 			}
 		}
 		.navigationTitle("About")

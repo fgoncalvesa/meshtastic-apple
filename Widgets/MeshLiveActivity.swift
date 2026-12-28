@@ -65,8 +65,8 @@ private extension WidgetConfiguration {
 
 /// Everything the views read, with the stale and connection rules applied once.
 struct LiveActivityValues {
-	/// Meshtastic brand green.
-	static let brand = Color(red: 0x67 / 255, green: 0xEA / 255, blue: 0x94 / 255)
+	/// Sky, #A9B8FF.
+	static let brand = Color(red: 0xA9 / 255, green: 0xB8 / 255, blue: 0xFF / 255)
 
 	let attributes: MeshLiveActivityAttributes
 	let state: MeshLiveActivityAttributes.ContentState

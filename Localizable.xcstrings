@@ -29476,121 +29476,121 @@
         }
       }
     },
-    "This printer doesn't support printing from Meshtastic." : {
+    "This printer doesn't support printing from Offgrid Chat." : {
       "comment" : "Label printer error",
       "localizations" : {
         "da" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Denne printer understøtter ikke udskrivning fra Meshtastic."
+            "value" : "Denne printer understøtter ikke udskrivning fra Offgrid Chat."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Dieser Drucker unterstützt das Drucken aus Meshtastic nicht."
+            "value" : "Dieser Drucker unterstützt das Drucken aus Offgrid Chat nicht."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Esta impresora no admite la impresión desde Meshtastic."
+            "value" : "Esta impresora no admite la impresión desde Offgrid Chat."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Cette imprimante ne prend pas en charge l’impression depuis Meshtastic."
+            "value" : "Cette imprimante ne prend pas en charge l’impression depuis Offgrid Chat."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Questa stampante non supporta la stampa da Meshtastic."
+            "value" : "Questa stampante non supporta la stampa da Offgrid Chat."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "このプリンタはMeshtasticからのプリントに対応していません。"
+            "value" : "このプリンタはOffgrid Chatからのプリントに対応していません。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "이 프린터는 Meshtastic에서의 프린트를 지원하지 않습니다."
+            "value" : "이 프린터는 Offgrid Chat에서의 프린트를 지원하지 않습니다."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Deze printer ondersteunt geen afdrukken vanuit Meshtastic."
+            "value" : "Deze printer ondersteunt geen afdrukken vanuit Offgrid Chat."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ta drukarka nie obsługuje drukowania z Meshtastic."
+            "value" : "Ta drukarka nie obsługuje drukowania z Offgrid Chat."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Esta impressora não é compatível com a impressão pelo Meshtastic."
+            "value" : "Esta impressora não é compatível com a impressão pelo Offgrid Chat."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Esta impressora não suporta a impressão a partir do Meshtastic."
+            "value" : "Esta impressora não suporta a impressão a partir do Offgrid Chat."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Этот принтер не поддерживает печать из Meshtastic."
+            "value" : "Этот принтер не поддерживает печать из Offgrid Chat."
           }
         },
         "sr" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Овај штампач не подржава штампање из апликације Meshtastic."
+            "value" : "Овај штампач не подржава штампање из апликације Offgrid Chat."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Bu yazıcı, Meshtastic’ten yazdırmayı desteklemiyor."
+            "value" : "Bu yazıcı, Offgrid Chat’ten yazdırmayı desteklemiyor."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Цей принтер не підтримує друк із Meshtastic."
+            "value" : "Цей принтер не підтримує друк із Offgrid Chat."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "此打印机不支持从 Meshtastic 打印。"
+            "value" : "此打印机不支持从 Offgrid Chat 打印。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "此印表機不支援從Meshtastic列印。"
+            "value" : "此印表機不支援從Offgrid Chat列印。"
           }
         },
         "zh-Hant-TW" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "此印表機不支援從 Meshtastic 列印。"
+            "value" : "此印表機不支援從 Offgrid Chat 列印。"
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Tämä tulostin ei tue tulostamista Meshtasticista."
+            "value" : "Tämä tulostin ei tue tulostamista Offgrid Chatista."
           }
         }
       }
@@ -33060,31 +33060,31 @@
         }
       }
     },
-    "Version %@ of Meshtastic is on the App Store." : {
+    "Version %@ of Offgrid Chat is on the App Store." : {
       "comment" : "App update sheet; the value is the new app version",
       "localizations" : {
         "nl" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Versie %@ van Meshtastic staat in de App Store."
+            "value" : "Versie %@ van Offgrid Chat staat in de App Store."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "A versão %@ do Meshtastic está disponível na App Store."
+            "value" : "A versão %@ do Offgrid Chat está disponível na App Store."
           }
         },
         "zh-Hant-TW" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "App Store 已推出 Meshtastic %@ 版。"
+            "value" : "App Store 已推出 Offgrid Chat %@ 版。"
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Meshtasticin versio %@ on saatavilla App Storessa."
+            "value" : "Offgrid Chatin versio %@ on saatavilla App Storessa."
           }
         }
       }
@@ -58514,121 +58514,121 @@
         }
       }
     },
-    "Allow Meshtastic to send you notifications for messages, node events, and critical alerts. You can update notification permissions at any time from settings." : {
+    "Allow Offgrid Chat to send you notifications for messages, node events, and critical alerts. You can update notification permissions at any time from settings." : {
       "extractionState" : "manual",
       "localizations" : {
         "da" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Tillad Meshtastic at sende dig notifikationer om beskeder, nodehændelser og kritiske advarsler. Du kan til enhver tid ændre tilladelserne til notifikationer i Indstillinger."
+            "value" : "Tillad Offgrid Chat at sende dig notifikationer om beskeder, nodehændelser og kritiske advarsler. Du kan til enhver tid ændre tilladelserne til notifikationer i Indstillinger."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Erlaube Meshtastic, dir Mitteilungen zu Nachrichten, Knotenereignissen und kritischen Hinweisen zu senden. Du kannst deine Mitteilungsberechtigungen jederzeit in den Einstellungen aktualisieren."
+            "value" : "Erlaube Offgrid Chat, dir Mitteilungen zu Nachrichten, Knotenereignissen und kritischen Hinweisen zu senden. Du kannst deine Mitteilungsberechtigungen jederzeit in den Einstellungen aktualisieren."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Permite que Meshtastic te envíe notificaciones de mensajes, eventos de nodos y alertas críticas. Puedes actualizar los permisos de notificaciones en cualquier momento desde Ajustes."
+            "value" : "Permite que Offgrid Chat te envíe notificaciones de mensajes, eventos de nodos y alertas críticas. Puedes actualizar los permisos de notificaciones en cualquier momento desde Ajustes."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Autorisez Meshtastic à vous envoyer des notifications pour les messages, les évènements des nœuds et les alertes critiques. Vous pouvez modifier les autorisations de notification à tout moment dans Réglages."
+            "value" : "Autorisez Offgrid Chat à vous envoyer des notifications pour les messages, les évènements des nœuds et les alertes critiques. Vous pouvez modifier les autorisations de notification à tout moment dans Réglages."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Consenti a Meshtastic di inviarti notifiche per messaggi, eventi dei nodi e avvisi critici. Puoi modificare i permessi delle notifiche in qualsiasi momento dalle impostazioni."
+            "value" : "Consenti a Offgrid Chat di inviarti notifiche per messaggi, eventi dei nodi e avvisi critici. Puoi modificare i permessi delle notifiche in qualsiasi momento dalle impostazioni."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "メッセージ、ノードのイベント、重要なアラートの通知をMeshtasticから受け取れるようにします。通知の許可は設定からいつでも変更できます。"
+            "value" : "メッセージ、ノードのイベント、重要なアラートの通知をOffgrid Chatから受け取れるようにします。通知の許可は設定からいつでも変更できます。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Meshtastic이 메시지, 노드 이벤트 및 긴급 알림에 대한 알림을 보낼 수 있도록 허용하십시오. 알림 권한은 언제든지 설정에서 변경할 수 있습니다."
+            "value" : "Offgrid Chat이 메시지, 노드 이벤트 및 긴급 알림에 대한 알림을 보낼 수 있도록 허용하십시오. 알림 권한은 언제든지 설정에서 변경할 수 있습니다."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Sta toe dat Meshtastic je meldingen stuurt over berichten, gebeurtenissen van nodes en kritieke meldingen. Je kunt de toestemming voor meldingen altijd wijzigen in Instellingen."
+            "value" : "Sta toe dat Offgrid Chat je meldingen stuurt over berichten, gebeurtenissen van nodes en kritieke meldingen. Je kunt de toestemming voor meldingen altijd wijzigen in Instellingen."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pozwól aplikacji Meshtastic wysyłać powiadomienia o wiadomościach, zdarzeniach węzłów i alertach krytycznych. Uprawnienia do powiadomień możesz w każdej chwili zmienić w ustawieniach."
+            "value" : "Pozwól aplikacji Offgrid Chat wysyłać powiadomienia o wiadomościach, zdarzeniach węzłów i alertach krytycznych. Uprawnienia do powiadomień możesz w każdej chwili zmienić w ustawieniach."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Permita que o Meshtastic envie notificações de mensagens, eventos de nós e alertas críticos. Você pode atualizar as permissões de notificação a qualquer momento nos Ajustes."
+            "value" : "Permita que o Offgrid Chat envie notificações de mensagens, eventos de nós e alertas críticos. Você pode atualizar as permissões de notificação a qualquer momento nos Ajustes."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Permita que o Meshtastic lhe envie notificações de mensagens, eventos de nós e alertas críticos. Pode atualizar as permissões de notificação a qualquer momento nas Definições."
+            "value" : "Permita que o Offgrid Chat lhe envie notificações de mensagens, eventos de nós e alertas críticos. Pode atualizar as permissões de notificação a qualquer momento nas Definições."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Разрешите Meshtastic отправлять уведомления о сообщениях, событиях нод и критические оповещения. Вы можете изменить разрешения на уведомления в любое время в настройках."
+            "value" : "Разрешите Offgrid Chat отправлять уведомления о сообщениях, событиях нод и критические оповещения. Вы можете изменить разрешения на уведомления в любое время в настройках."
           }
         },
         "sr" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Дозволи апликацији Meshtastic да ти шаље обавештења о порукама, догађајима чворова и хитна упозорења. Дозволе за обавештења можеш променити у подешавањима кад год пожелиш."
+            "value" : "Дозволи апликацији Offgrid Chat да ти шаље обавештења о порукама, догађајима чворова и хитна упозорења. Дозволе за обавештења можеш променити у подешавањима кад год пожелиш."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Meshtastic’in mesajlar, düğüm olayları ve kritik uyarılar için size bildirim göndermesine izin verin. Bildirim izinlerini istediğiniz zaman Ayarlar’dan değiştirebilirsiniz."
+            "value" : "Offgrid Chat’in mesajlar, düğüm olayları ve kritik uyarılar için size bildirim göndermesine izin verin. Bildirim izinlerini istediğiniz zaman Ayarlar’dan değiştirebilirsiniz."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Дозвольте Meshtastic надсилати вам сповіщення про повідомлення, події вузлів і критичні сповіщення. Ви можете будь-коли змінити дозволи сповіщень у налаштуваннях."
+            "value" : "Дозвольте Offgrid Chat надсилати вам сповіщення про повідомлення, події вузлів і критичні сповіщення. Ви можете будь-коли змінити дозволи сповіщень у налаштуваннях."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "允许 Meshtastic 向您发送消息、节点事件和紧急警报通知。您可以在设置中随时更新通知权限。"
+            "value" : "允许 Offgrid Chat 向您发送消息、节点事件和紧急警报通知。您可以在设置中随时更新通知权限。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "允許Meshtastic傳送訊息、節點事件與關鍵警報的通知。隨時可在「設定」中更新通知權限。"
+            "value" : "允許Offgrid Chat傳送訊息、節點事件與關鍵警報的通知。隨時可在「設定」中更新通知權限。"
           }
         },
         "zh-Hant-TW" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "允許 Meshtastic 傳送訊息、節點事件和重要警報的通知給您。您可以隨時從設定更新通知權限。"
+            "value" : "允許 Offgrid Chat 傳送訊息、節點事件和重要警報的通知給您。您可以隨時從設定更新通知權限。"
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Salli Meshtasticin lähettää sinulle ilmoituksia viesteistä, solmujen tapahtumista ja kriittisistä hälytyksistä. Voit muuttaa ilmoitusten lupia milloin tahansa asetuksissa."
+            "value" : "Salli Offgrid Chatin lähettää sinulle ilmoituksia viesteistä, solmujen tapahtumista ja kriittisistä hälytyksistä. Voit muuttaa ilmoitusten lupia milloin tahansa asetuksissa."
           }
         }
       }
@@ -74343,359 +74343,359 @@
         }
       }
     },
-    "Meshtastic accesses your local network to connect to TCP-based accessories.  You can update the local network permissions at any time from settings." : {
+    "Offgrid Chat accesses your local network to connect to TCP-based accessories.  You can update the local network permissions at any time from settings." : {
       "extractionState" : "manual",
       "localizations" : {
         "da" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Meshtastic bruger dit lokale netværk til at oprette forbindelse til TCP-baseret tilbehør. Du kan til enhver tid ændre tilladelserne til lokalt netværk i Indstillinger."
+            "value" : "Offgrid Chat bruger dit lokale netværk til at oprette forbindelse til TCP-baseret tilbehør. Du kan til enhver tid ændre tilladelserne til lokalt netværk i Indstillinger."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Meshtastic greift auf dein lokales Netzwerk zu, um sich mit TCP-basiertem Zubehör zu verbinden. Du kannst die Berechtigungen für das lokale Netzwerk jederzeit in den Einstellungen aktualisieren."
+            "value" : "Offgrid Chat greift auf dein lokales Netzwerk zu, um sich mit TCP-basiertem Zubehör zu verbinden. Du kannst die Berechtigungen für das lokale Netzwerk jederzeit in den Einstellungen aktualisieren."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Meshtastic accede a la red local para conectarse a accesorios TCP. Puedes actualizar los permisos de red local en cualquier momento desde Ajustes."
+            "value" : "Offgrid Chat accede a la red local para conectarse a accesorios TCP. Puedes actualizar los permisos de red local en cualquier momento desde Ajustes."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Meshtastic accède à votre réseau local pour se connecter aux accessoires TCP. Vous pouvez modifier les autorisations du réseau local à tout moment dans Réglages."
+            "value" : "Offgrid Chat accède à votre réseau local pour se connecter aux accessoires TCP. Vous pouvez modifier les autorisations du réseau local à tout moment dans Réglages."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Meshtastic accede alla rete locale per connettersi agli accessori basati su TCP. Puoi modificare i permessi della rete locale in qualsiasi momento dalle impostazioni."
+            "value" : "Offgrid Chat accede alla rete locale per connettersi agli accessori basati su TCP. Puoi modificare i permessi della rete locale in qualsiasi momento dalle impostazioni."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Meshtasticは、TCPベースのアクセサリに接続するためにローカルネットワークにアクセスします。ローカルネットワークの許可は設定からいつでも変更できます。"
+            "value" : "Offgrid Chatは、TCPベースのアクセサリに接続するためにローカルネットワークにアクセスします。ローカルネットワークの許可は設定からいつでも変更できます。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Meshtastic은 TCP 기반 액세서리에 연결하기 위해 로컬 네트워크에 접근합니다. 로컬 네트워크 권한은 언제든지 설정에서 변경할 수 있습니다."
+            "value" : "Offgrid Chat은 TCP 기반 액세서리에 연결하기 위해 로컬 네트워크에 접근합니다. 로컬 네트워크 권한은 언제든지 설정에서 변경할 수 있습니다."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Meshtastic gebruikt je lokale netwerk om verbinding te maken met accessoires via TCP. Je kunt de toestemming voor het lokale netwerk altijd wijzigen in Instellingen."
+            "value" : "Offgrid Chat gebruikt je lokale netwerk om verbinding te maken met accessoires via TCP. Je kunt de toestemming voor het lokale netwerk altijd wijzigen in Instellingen."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Meshtastic korzysta z sieci lokalnej, aby łączyć się z akcesoriami przez TCP. Uprawnienia do sieci lokalnej możesz w każdej chwili zmienić w ustawieniach."
+            "value" : "Offgrid Chat korzysta z sieci lokalnej, aby łączyć się z akcesoriami przez TCP. Uprawnienia do sieci lokalnej możesz w każdej chwili zmienić w ustawieniach."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "O Meshtastic acessa a rede local para se conectar a acessórios via TCP. Você pode atualizar as permissões de rede local a qualquer momento nos Ajustes."
+            "value" : "O Offgrid Chat acessa a rede local para se conectar a acessórios via TCP. Você pode atualizar as permissões de rede local a qualquer momento nos Ajustes."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "O Meshtastic acede à rede local para se ligar a acessórios baseados em TCP. Pode atualizar as permissões de rede local a qualquer momento nas Definições."
+            "value" : "O Offgrid Chat acede à rede local para se ligar a acessórios baseados em TCP. Pode atualizar as permissões de rede local a qualquer momento nas Definições."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Meshtastic использует локальную сеть для подключения к аксессуарам по TCP. Вы можете изменить разрешения на доступ к локальной сети в любое время в настройках."
+            "value" : "Offgrid Chat использует локальную сеть для подключения к аксессуарам по TCP. Вы можете изменить разрешения на доступ к локальной сети в любое время в настройках."
           }
         },
         "sr" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Meshtastic приступа твојој локалној мрежи да би се повезао са додацима преко TCP-а. Дозволе за локалну мрежу можеш променити у подешавањима кад год пожелиш."
+            "value" : "Offgrid Chat приступа твојој локалној мрежи да би се повезао са додацима преко TCP-а. Дозволе за локалну мрежу можеш променити у подешавањима кад год пожелиш."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Meshtastic, TCP tabanlı aksesuarlara bağlanmak için yerel ağınıza erişir. Yerel ağ izinlerini istediğiniz zaman Ayarlar’dan değiştirebilirsiniz."
+            "value" : "Offgrid Chat, TCP tabanlı aksesuarlara bağlanmak için yerel ağınıza erişir. Yerel ağ izinlerini istediğiniz zaman Ayarlar’dan değiştirebilirsiniz."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Meshtastic використовує вашу локальну мережу для підключення до TCP-аксесуарів. Ви можете будь-коли змінити дозволи локальної мережі в налаштуваннях."
+            "value" : "Offgrid Chat використовує вашу локальну мережу для підключення до TCP-аксесуарів. Ви можете будь-коли змінити дозволи локальної мережі в налаштуваннях."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Meshtastic 会访问您的本地网络，以连接基于 TCP 的配件。您可以在设置中随时更新本地网络权限。"
+            "value" : "Offgrid Chat 会访问您的本地网络，以连接基于 TCP 的配件。您可以在设置中随时更新本地网络权限。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Meshtastic會存取您的本地網絡，以連接基於TCP的配件。隨時可在「設定」中更新本地網絡權限。"
+            "value" : "Offgrid Chat會存取您的本地網絡，以連接基於TCP的配件。隨時可在「設定」中更新本地網絡權限。"
           }
         },
         "zh-Hant-TW" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Meshtastic 存取您的區域網路以連線 TCP 配件。您可以隨時從設定更新區域網路權限。"
+            "value" : "Offgrid Chat 存取您的區域網路以連線 TCP 配件。您可以隨時從設定更新區域網路權限。"
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Meshtastic käyttää paikallisverkkoa yhteyden muodostamiseen TCP-pohjaisiin lisälaitteisiin. Voit muuttaa paikallisverkon lupia milloin tahansa asetuksissa."
+            "value" : "Offgrid Chat käyttää paikallisverkkoa yhteyden muodostamiseen TCP-pohjaisiin lisälaitteisiin. Voit muuttaa paikallisverkon lupia milloin tahansa asetuksissa."
           }
         }
       }
     },
-    "Meshtastic supports Siri, Shortcuts, and CarPlay so you can send and receive messages hands-free. You can update Siri permissions at any time from settings." : {
+    "Offgrid Chat supports Siri, Shortcuts, and CarPlay so you can send and receive messages hands-free. You can update Siri permissions at any time from settings." : {
       "extractionState" : "manual",
       "localizations" : {
         "da" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Meshtastic understøtter Siri, Genveje og CarPlay, så du kan sende og modtage beskeder håndfrit. Du kan til enhver tid ændre tilladelserne til Siri i Indstillinger."
+            "value" : "Offgrid Chat understøtter Siri, Genveje og CarPlay, så du kan sende og modtage beskeder håndfrit. Du kan til enhver tid ændre tilladelserne til Siri i Indstillinger."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Meshtastic unterstützt Siri, Kurzbefehle und CarPlay, damit du Nachrichten freihändig senden und empfangen kannst. Du kannst deine Siri-Berechtigungen jederzeit in den Einstellungen aktualisieren."
+            "value" : "Offgrid Chat unterstützt Siri, Kurzbefehle und CarPlay, damit du Nachrichten freihändig senden und empfangen kannst. Du kannst deine Siri-Berechtigungen jederzeit in den Einstellungen aktualisieren."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Meshtastic es compatible con Siri, Atajos y CarPlay para que puedas enviar y recibir mensajes en modo manos libres. Puedes actualizar los permisos de Siri en cualquier momento desde Ajustes."
+            "value" : "Offgrid Chat es compatible con Siri, Atajos y CarPlay para que puedas enviar y recibir mensajes en modo manos libres. Puedes actualizar los permisos de Siri en cualquier momento desde Ajustes."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Meshtastic prend en charge Siri, Raccourcis et CarPlay pour vous permettre d’envoyer et de recevoir des messages en mains libres. Vous pouvez modifier les autorisations de Siri à tout moment dans Réglages."
+            "value" : "Offgrid Chat prend en charge Siri, Raccourcis et CarPlay pour vous permettre d’envoyer et de recevoir des messages en mains libres. Vous pouvez modifier les autorisations de Siri à tout moment dans Réglages."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Meshtastic supporta Siri, Comandi Rapidi e CarPlay, così puoi inviare e ricevere messaggi in modalità vivavoce. Puoi modificare i permessi di Siri in qualsiasi momento dalle impostazioni."
+            "value" : "Offgrid Chat supporta Siri, Comandi Rapidi e CarPlay, così puoi inviare e ricevere messaggi in modalità vivavoce. Puoi modificare i permessi di Siri in qualsiasi momento dalle impostazioni."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "MeshtasticはSiri、ショートカット、CarPlayに対応しているため、ハンズフリーでメッセージを送受信できます。Siriの許可は設定からいつでも変更できます。"
+            "value" : "Offgrid ChatはSiri、ショートカット、CarPlayに対応しているため、ハンズフリーでメッセージを送受信できます。Siriの許可は設定からいつでも変更できます。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Meshtastic은 Siri, 단축어 및 CarPlay를 지원하므로 핸즈프리로 메시지를 보내고 받을 수 있습니다. Siri 권한은 언제든지 설정에서 변경할 수 있습니다."
+            "value" : "Offgrid Chat은 Siri, 단축어 및 CarPlay를 지원하므로 핸즈프리로 메시지를 보내고 받을 수 있습니다. Siri 권한은 언제든지 설정에서 변경할 수 있습니다."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Meshtastic ondersteunt Siri, Opdrachten en CarPlay, zodat je handsfree berichten kunt versturen en ontvangen. Je kunt de toestemming voor Siri altijd wijzigen in Instellingen."
+            "value" : "Offgrid Chat ondersteunt Siri, Opdrachten en CarPlay, zodat je handsfree berichten kunt versturen en ontvangen. Je kunt de toestemming voor Siri altijd wijzigen in Instellingen."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Meshtastic obsługuje Siri, Skróty i CarPlay, dzięki czemu możesz wysyłać i odbierać wiadomości bez użycia rąk. Uprawnienia Siri możesz w każdej chwili zmienić w ustawieniach."
+            "value" : "Offgrid Chat obsługuje Siri, Skróty i CarPlay, dzięki czemu możesz wysyłać i odbierać wiadomości bez użycia rąk. Uprawnienia Siri możesz w każdej chwili zmienić w ustawieniach."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "O Meshtastic é compatível com Siri, Atalhos e CarPlay para que você possa enviar e receber mensagens sem usar as mãos. Você pode atualizar as permissões da Siri a qualquer momento nos Ajustes."
+            "value" : "O Offgrid Chat é compatível com Siri, Atalhos e CarPlay para que você possa enviar e receber mensagens sem usar as mãos. Você pode atualizar as permissões da Siri a qualquer momento nos Ajustes."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "O Meshtastic é compatível com Siri, Atalhos e CarPlay para que possa enviar e receber mensagens em mãos-livres. Pode atualizar as permissões de Siri a qualquer momento nas Definições."
+            "value" : "O Offgrid Chat é compatível com Siri, Atalhos e CarPlay para que possa enviar e receber mensagens em mãos-livres. Pode atualizar as permissões de Siri a qualquer momento nas Definições."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Meshtastic поддерживает Siri, «Команды» и CarPlay, поэтому вы можете отправлять и получать сообщения, не используя руки. Вы можете изменить разрешения Siri в любое время в настройках."
+            "value" : "Offgrid Chat поддерживает Siri, «Команды» и CarPlay, поэтому вы можете отправлять и получать сообщения, не используя руки. Вы можете изменить разрешения Siri в любое время в настройках."
           }
         },
         "sr" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Meshtastic подржава Siri, Пречице и CarPlay, па можеш да шаљеш и примаш поруке без коришћења руку. Дозволе за Siri можеш променити у подешавањима кад год пожелиш."
+            "value" : "Offgrid Chat подржава Siri, Пречице и CarPlay, па можеш да шаљеш и примаш поруке без коришћења руку. Дозволе за Siri можеш променити у подешавањима кад год пожелиш."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Meshtastic, mesajları eller serbest gönderip alabilmeniz için Siri’yi, Kestirmeler’i ve CarPlay’i destekler. Siri izinlerini istediğiniz zaman Ayarlar’dan değiştirebilirsiniz."
+            "value" : "Offgrid Chat, mesajları eller serbest gönderip alabilmeniz için Siri’yi, Kestirmeler’i ve CarPlay’i destekler. Siri izinlerini istediğiniz zaman Ayarlar’dan değiştirebilirsiniz."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Meshtastic підтримує Siri, Shortcuts і CarPlay, тож ви можете надсилати й отримувати повідомлення без рук. Ви можете будь-коли змінити дозволи Siri в налаштуваннях."
+            "value" : "Offgrid Chat підтримує Siri, Shortcuts і CarPlay, тож ви можете надсилати й отримувати повідомлення без рук. Ви можете будь-коли змінити дозволи Siri в налаштуваннях."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Meshtastic 支持 Siri、快捷指令和 CarPlay，让您无需动手即可发送和接收消息。您可以在设置中随时更新 Siri 权限。"
+            "value" : "Offgrid Chat 支持 Siri、快捷指令和 CarPlay，让您无需动手即可发送和接收消息。您可以在设置中随时更新 Siri 权限。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Meshtastic支援Siri、捷徑和CarPlay，讓您免持傳送和接收訊息。隨時可在「設定」中更新Siri權限。"
+            "value" : "Offgrid Chat支援Siri、捷徑和CarPlay，讓您免持傳送和接收訊息。隨時可在「設定」中更新Siri權限。"
           }
         },
         "zh-Hant-TW" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Meshtastic 支援 Siri、捷徑和 CarPlay，讓您可以免持傳送和接收訊息。您可以隨時從設定更新 Siri 權限。"
+            "value" : "Offgrid Chat 支援 Siri、捷徑和 CarPlay，讓您可以免持傳送和接收訊息。您可以隨時從設定更新 Siri 權限。"
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Meshtastic tukee Siriä, Oikoteitä ja CarPlayta, joten voit lähettää ja vastaanottaa viestejä käsiä käyttämättä. Voit muuttaa Sirin lupia milloin tahansa asetuksissa."
+            "value" : "Offgrid Chat tukee Siriä, Oikoteitä ja CarPlayta, joten voit lähettää ja vastaanottaa viestejä käsiä käyttämättä. Voit muuttaa Sirin lupia milloin tahansa asetuksissa."
           }
         }
       }
     },
-    "Meshtastic uses Bluetooth to connect to BLE-based accessories.  You can update the permissions at any time from settings." : {
+    "Offgrid Chat uses Bluetooth to connect to BLE-based accessories.  You can update the permissions at any time from settings." : {
       "extractionState" : "manual",
       "localizations" : {
         "da" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Meshtastic bruger Bluetooth til at oprette forbindelse til BLE-tilbehør. Du kan til enhver tid ændre tilladelserne i Indstillinger."
+            "value" : "Offgrid Chat bruger Bluetooth til at oprette forbindelse til BLE-tilbehør. Du kan til enhver tid ændre tilladelserne i Indstillinger."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Meshtastic verwendet Bluetooth, um sich mit BLE-basiertem Zubehör zu verbinden. Du kannst die Berechtigungen jederzeit in den Einstellungen aktualisieren."
+            "value" : "Offgrid Chat verwendet Bluetooth, um sich mit BLE-basiertem Zubehör zu verbinden. Du kannst die Berechtigungen jederzeit in den Einstellungen aktualisieren."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Meshtastic utiliza Bluetooth para conectarse a accesorios BLE. Puedes actualizar los permisos en cualquier momento desde Ajustes."
+            "value" : "Offgrid Chat utiliza Bluetooth para conectarse a accesorios BLE. Puedes actualizar los permisos en cualquier momento desde Ajustes."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Meshtastic utilise le Bluetooth pour se connecter aux accessoires BLE. Vous pouvez modifier les autorisations à tout moment dans Réglages."
+            "value" : "Offgrid Chat utilise le Bluetooth pour se connecter aux accessoires BLE. Vous pouvez modifier les autorisations à tout moment dans Réglages."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Meshtastic usa il Bluetooth per connettersi agli accessori basati su BLE. Puoi modificare i permessi in qualsiasi momento dalle impostazioni."
+            "value" : "Offgrid Chat usa il Bluetooth per connettersi agli accessori basati su BLE. Puoi modificare i permessi in qualsiasi momento dalle impostazioni."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Meshtasticは、BLEベースのアクセサリに接続するためにBluetoothを使用します。許可は設定からいつでも変更できます。"
+            "value" : "Offgrid Chatは、BLEベースのアクセサリに接続するためにBluetoothを使用します。許可は設定からいつでも変更できます。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Meshtastic은 BLE 기반 액세서리에 연결하기 위해 Bluetooth를 사용합니다. 권한은 언제든지 설정에서 변경할 수 있습니다."
+            "value" : "Offgrid Chat은 BLE 기반 액세서리에 연결하기 위해 Bluetooth를 사용합니다. 권한은 언제든지 설정에서 변경할 수 있습니다."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Meshtastic gebruikt Bluetooth om verbinding te maken met accessoires via BLE. Je kunt de toestemming altijd wijzigen in Instellingen."
+            "value" : "Offgrid Chat gebruikt Bluetooth om verbinding te maken met accessoires via BLE. Je kunt de toestemming altijd wijzigen in Instellingen."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Meshtastic używa Bluetooth do łączenia się z akcesoriami BLE. Uprawnienia możesz w każdej chwili zmienić w ustawieniach."
+            "value" : "Offgrid Chat używa Bluetooth do łączenia się z akcesoriami BLE. Uprawnienia możesz w każdej chwili zmienić w ustawieniach."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "O Meshtastic usa o Bluetooth para se conectar a acessórios BLE. Você pode atualizar as permissões a qualquer momento nos Ajustes."
+            "value" : "O Offgrid Chat usa o Bluetooth para se conectar a acessórios BLE. Você pode atualizar as permissões a qualquer momento nos Ajustes."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "O Meshtastic utiliza o Bluetooth para se ligar a acessórios baseados em BLE. Pode atualizar as permissões a qualquer momento nas Definições."
+            "value" : "O Offgrid Chat utiliza o Bluetooth para se ligar a acessórios baseados em BLE. Pode atualizar as permissões a qualquer momento nas Definições."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Meshtastic использует Bluetooth для подключения к аксессуарам BLE. Вы можете изменить разрешения в любое время в настройках."
+            "value" : "Offgrid Chat использует Bluetooth для подключения к аксессуарам BLE. Вы можете изменить разрешения в любое время в настройках."
           }
         },
         "sr" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Meshtastic користи Bluetooth за повезивање са BLE додацима. Дозволе можеш променити у подешавањима кад год пожелиш."
+            "value" : "Offgrid Chat користи Bluetooth за повезивање са BLE додацима. Дозволе можеш променити у подешавањима кад год пожелиш."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Meshtastic, BLE tabanlı aksesuarlara bağlanmak için Bluetooth kullanır. İzinleri istediğiniz zaman Ayarlar’dan değiştirebilirsiniz."
+            "value" : "Offgrid Chat, BLE tabanlı aksesuarlara bağlanmak için Bluetooth kullanır. İzinleri istediğiniz zaman Ayarlar’dan değiştirebilirsiniz."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Meshtastic використовує Bluetooth для підключення до BLE-аксесуарів. Ви можете будь-коли змінити дозволи в налаштуваннях."
+            "value" : "Offgrid Chat використовує Bluetooth для підключення до BLE-аксесуарів. Ви можете будь-коли змінити дозволи в налаштуваннях."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Meshtastic 使用 Bluetooth 连接基于 BLE 的配件。您可以在设置中随时更新权限。"
+            "value" : "Offgrid Chat 使用 Bluetooth 连接基于 BLE 的配件。您可以在设置中随时更新权限。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Meshtastic使用Bluetooth連接基於BLE的配件。隨時可在「設定」中更新權限。"
+            "value" : "Offgrid Chat使用Bluetooth連接基於BLE的配件。隨時可在「設定」中更新權限。"
           }
         },
         "zh-Hant-TW" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Meshtastic 使用藍牙連線 BLE 配件。您可以隨時從設定更新權限。"
+            "value" : "Offgrid Chat 使用藍牙連線 BLE 配件。您可以隨時從設定更新權限。"
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Meshtastic käyttää Bluetoothia yhteyden muodostamiseen BLE-pohjaisiin lisälaitteisiin. Voit muuttaa lupia milloin tahansa asetuksissa."
+            "value" : "Offgrid Chat käyttää Bluetoothia yhteyden muodostamiseen BLE-pohjaisiin lisälaitteisiin. Voit muuttaa lupia milloin tahansa asetuksissa."
           }
         }
       }
@@ -112179,121 +112179,121 @@
         }
       }
     },
-    "The Meshtastic App can connect to and manage network-enabled nodes." : {
+    "Offgrid Chat can connect to and manage network-enabled nodes." : {
       "extractionState" : "manual",
       "localizations" : {
         "da" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Meshtastic-appen kan oprette forbindelse til og administrere netværksforbundne noder."
+            "value" : "Offgrid Chat-appen kan oprette forbindelse til og administrere netværksforbundne noder."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Die Meshtastic-App kann sich mit netzwerkfähigen Knoten verbinden und sie verwalten."
+            "value" : "Die Offgrid Chat-App kann sich mit netzwerkfähigen Knoten verbinden und sie verwalten."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "La app Meshtastic puede conectarse a nodos con conexión de red y administrarlos."
+            "value" : "La app Offgrid Chat puede conectarse a nodos con conexión de red y administrarlos."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "L’app Meshtastic peut se connecter aux nœuds disposant d’une connexion réseau et les gérer."
+            "value" : "L’app Offgrid Chat peut se connecter aux nœuds disposant d’une connexion réseau et les gérer."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "L’app Meshtastic può connettersi ai nodi abilitati alla rete e gestirli."
+            "value" : "L’app Offgrid Chat può connettersi ai nodi abilitati alla rete e gestirli."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Meshtasticアプリでは、ネットワーク対応のノードに接続して管理できます。"
+            "value" : "Offgrid Chatアプリでは、ネットワーク対応のノードに接続して管理できます。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Meshtastic 앱은 네트워크를 지원하는 노드에 연결하고 관리할 수 있습니다."
+            "value" : "Offgrid Chat 앱은 네트워크를 지원하는 노드에 연결하고 관리할 수 있습니다."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "De Meshtastic-app kan verbinding maken met nodes die netwerktoegang hebben en deze beheren."
+            "value" : "De Offgrid Chat-app kan verbinding maken met nodes die netwerktoegang hebben en deze beheren."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Aplikacja Meshtastic może łączyć się z węzłami sieciowymi i nimi zarządzać."
+            "value" : "Aplikacja Offgrid Chat może łączyć się z węzłami sieciowymi i nimi zarządzać."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "O app Meshtastic pode se conectar a nós com acesso à rede e gerenciá-los."
+            "value" : "O app Offgrid Chat pode se conectar a nós com acesso à rede e gerenciá-los."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "A app Meshtastic pode ligar-se a nós com ligação de rede e geri-los."
+            "value" : "A app Offgrid Chat pode ligar-se a nós com ligação de rede e geri-los."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Приложение Meshtastic может подключаться к сетевым нодам и управлять ими."
+            "value" : "Приложение Offgrid Chat может подключаться к сетевым нодам и управлять ими."
           }
         },
         "sr" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Апликација Meshtastic може да се повеже са чворовима који имају мрежну везу и да њима управља."
+            "value" : "Апликација Offgrid Chat може да се повеже са чворовима који имају мрежну везу и да њима управља."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Meshtastic uygulaması, ağ özellikli düğümlere bağlanabilir ve bunları yönetebilir."
+            "value" : "Offgrid Chat uygulaması, ağ özellikli düğümlere bağlanabilir ve bunları yönetebilir."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Застосунок Meshtastic може підключатися до вузлів із мережевим доступом і керувати ними."
+            "value" : "Застосунок Offgrid Chat може підключатися до вузлів із мережевим доступом і керувати ними."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Meshtastic App 可以连接并管理支持网络的节点。"
+            "value" : "Offgrid Chat App 可以连接并管理支持网络的节点。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Meshtastic App可以連線並管理支援網路功能的節點。"
+            "value" : "Offgrid Chat App可以連線並管理支援網路功能的節點。"
           }
         },
         "zh-Hant-TW" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Meshtastic 應用程式可以連線和管理啟用網路功能的節點。"
+            "value" : "Offgrid Chat 應用程式可以連線和管理啟用網路功能的節點。"
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Meshtastic-appi voi muodostaa yhteyden verkkoyhteydellisiin solmuihin ja hallita niitä."
+            "value" : "Offgrid Chat-appi voi muodostaa yhteyden verkkoyhteydellisiin solmuihin ja hallita niitä."
           }
         }
       }
@@ -115175,482 +115175,482 @@
         }
       }
     },
-    "\"Disconnect Meshtastic\" — disconnect from the connected BLE node." : {
+    "\"Disconnect Offgrid Chat\" — disconnect from the connected BLE node." : {
       "comment" : "A description of how to use the \"Disconnect Node\" Siri shortcut.",
       "isCommentAutoGenerated" : true,
       "localizations" : {
         "da" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "„Disconnect Meshtastic“ – afbryder forbindelsen til den tilsluttede BLE-node."
+            "value" : "„Disconnect Offgrid Chat“ – afbryder forbindelsen til den tilsluttede BLE-node."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "„Disconnect Meshtastic“ – trennt die Verbindung zum verbundenen BLE-Knoten."
+            "value" : "„Disconnect Offgrid Chat“ – trennt die Verbindung zum verbundenen BLE-Knoten."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "“Desconectar Meshtastic” — desconectar el nodo conectado por BLE"
+            "value" : "“Desconectar Offgrid Chat” — desconectar el nodo conectado por BLE"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Déconnectez Meshtastic"
+            "value" : "Déconnectez Offgrid Chat"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Disconnetta Meshtastic"
+            "value" : "Disconnetta Offgrid Chat"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Meshtasticから離れる - 接続されているBLEノードから離れる"
+            "value" : "Offgrid Chatから離れる - 接続されているBLEノードから離れる"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "“Meshtastic 연결 해제” — 연결된 BLE 노드와의 연결을 해제합니다."
+            "value" : "“Offgrid Chat 연결 해제” — 연결된 BLE 노드와의 연결을 해제합니다."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "“Disconnect Meshtastic” – verbreekt de verbinding met de verbonden BLE-node."
+            "value" : "“Disconnect Offgrid Chat” – verbreekt de verbinding met de verbonden BLE-node."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "„Disconnect Meshtastic” — rozłącza połączony węzeł BLE."
+            "value" : "„Disconnect Offgrid Chat” — rozłącza połączony węzeł BLE."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Desconecte o Meshtastic"
+            "value" : "Desconecte o Offgrid Chat"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "«Disconnect Meshtastic» – desliga do nó BLE ligado."
+            "value" : "«Disconnect Offgrid Chat» – desliga do nó BLE ligado."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "«Отключить Meshtastic» — отключиться от подключенной ноды BLE."
+            "value" : "«Отключить Offgrid Chat» — отключиться от подключенной ноды BLE."
           }
         },
         "sr" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "„Disconnect Meshtastic“ — прекида везу са повезаним BLE чвором."
+            "value" : "„Disconnect Offgrid Chat“ — прекида везу са повезаним BLE чвором."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "“Disconnect Meshtastic” — bağlı BLE düğümüyle bağlantıyı keser."
+            "value" : "“Disconnect Offgrid Chat” — bağlı BLE düğümüyle bağlantıyı keser."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "«Від’єднати Meshtastic» — від’єднатися від підключеного BLE-вузла."
+            "value" : "«Від’єднати Offgrid Chat» — від’єднатися від підключеного BLE-вузла."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "断开Meshtastic连接"
+            "value" : "断开Offgrid Chat连接"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "從連接的 BLE 節點中斷連接 Meshtastic"
+            "value" : "從連接的 BLE 節點中斷連接 Offgrid Chat"
           }
         },
         "zh-Hant-TW" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "「中斷 Meshtastic 連線」— 與已連線的 BLE 節點中斷連線。"
+            "value" : "「中斷 Offgrid Chat 連線」— 與已連線的 BLE 節點中斷連線。"
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "”Disconnect Meshtastic” – katkaisee yhteyden yhdistettyyn BLE-solmuun."
+            "value" : "”Disconnect Offgrid Chat” – katkaisee yhteyden yhdistettyyn BLE-solmuun."
           }
         }
       }
     },
-    "\"Send a Meshtastic direct message\" — send a private message to a node." : {
+    "\"Send an Offgrid Chat direct message\" — send a private message to a node." : {
       "comment" : "A description of how to send a direct message to a node using Siri.",
       "isCommentAutoGenerated" : true,
       "localizations" : {
         "da" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "„Send a Meshtastic direct message“ – sender en privat besked til en node."
+            "value" : "„Send an Offgrid Chat direct message“ – sender en privat besked til en node."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sende eine private Nachricht an einen Meshtastic-Knoten."
+            "value" : "Sende eine private Nachricht an einen Offgrid Chat-Knoten."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Enviar un mensaje directo de Meshtastic - envía un mensaje privado a un nodo."
+            "value" : "Enviar un mensaje directo de Offgrid Chat - envía un mensaje privado a un nodo."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Envoyer un message direct Meshtastic - envoyer un message privé à un nœud."
+            "value" : "Envoyer un message direct Offgrid Chat - envoyer un message privé à un nœud."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Invia un messaggio diretto a Meshtastic - invia un messaggio privato a un nodo."
+            "value" : "Invia un messaggio diretto a Offgrid Chat - invia un messaggio privato a un nodo."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Meshtasticの直接メッセージを送信する"
+            "value" : "Offgrid Chatの直接メッセージを送信する"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "“Meshtastic 개인 메시지 보내기” — 노드에 개인 메시지를 보냅니다."
+            "value" : "“Offgrid Chat 개인 메시지 보내기” — 노드에 개인 메시지를 보냅니다."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "“Send a Meshtastic direct message” – stuurt een privébericht naar een node."
+            "value" : "“Send an Offgrid Chat direct message” – stuurt een privébericht naar een node."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "„Send a Meshtastic direct message” — wysyła prywatną wiadomość do węzła."
+            "value" : "„Send an Offgrid Chat direct message” — wysyła prywatną wiadomość do węzła."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Enviar uma mensagem direta do Meshtastic - enviar uma mensagem privada para um nó"
+            "value" : "Enviar uma mensagem direta do Offgrid Chat - enviar uma mensagem privada para um nó"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "«Send a Meshtastic direct message» – envia uma mensagem privada a um nó."
+            "value" : "«Send an Offgrid Chat direct message» – envia uma mensagem privada a um nó."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "«Отправить личное сообщение Meshtastic» — отправить личное сообщение ноде."
+            "value" : "«Отправить личное сообщение Offgrid Chat» — отправить личное сообщение ноде."
           }
         },
         "sr" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "„Send a Meshtastic direct message“ — шаље приватну поруку чвору."
+            "value" : "„Send an Offgrid Chat direct message“ — шаље приватну поруку чвору."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "“Send a Meshtastic direct message” — bir düğüme özel mesaj gönderir."
+            "value" : "“Send an Offgrid Chat direct message” — bir düğüme özel mesaj gönderir."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "«Надіслати пряме повідомлення Meshtastic» — надіслати приватне повідомлення вузлу."
+            "value" : "«Надіслати пряме повідомлення Offgrid Chat» — надіслати приватне повідомлення вузлу."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "发送Meshtastic直接消息 - 私信一个节点"
+            "value" : "发送Offgrid Chat直接消息 - 私信一个节点"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "使用 Siri 發送 Meshtastic 直接訊息，將訊息發送到特定節點。"
+            "value" : "使用 Siri 發送 Offgrid Chat 直接訊息，將訊息發送到特定節點。"
           }
         },
         "zh-Hant-TW" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "「傳送 Meshtastic 私訊」— 將私人訊息傳送至節點。"
+            "value" : "「傳送 Offgrid Chat 私訊」— 將私人訊息傳送至節點。"
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "”Send a Meshtastic direct message” – lähettää yksityisviestin solmulle."
+            "value" : "”Send an Offgrid Chat direct message” – lähettää yksityisviestin solmulle."
           }
         }
       }
     },
-    "\"Send a Meshtastic group message\" — send a message to a mesh channel." : {
+    "\"Send an Offgrid Chat group message\" — send a message to a mesh channel." : {
       "comment" : "A description of how to send a group message using Siri.",
       "isCommentAutoGenerated" : true,
       "localizations" : {
         "da" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "„Send a Meshtastic group message“ – sender en besked til en mesh-kanal."
+            "value" : "„Send an Offgrid Chat group message“ – sender en besked til en mesh-kanal."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sende eine Meshtastic-Gruppennachricht - sende eine Nachricht an einen Mesh-Kanal"
+            "value" : "Sende eine Offgrid Chat-Gruppennachricht - sende eine Nachricht an einen Mesh-Kanal"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Enviar un mensaje de grupo Meshtastic - enviar un mensaje a un canal de la malla"
+            "value" : "Enviar un mensaje de grupo Offgrid Chat - enviar un mensaje a un canal de la malla"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Envoyer un message de groupe Meshtastic - envoyer un message vers un canal de réseau Mesh"
+            "value" : "Envoyer un message de groupe Offgrid Chat - envoyer un message vers un canal de réseau Mesh"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Invia un messaggio di gruppo Meshtastic"
+            "value" : "Invia un messaggio di gruppo Offgrid Chat"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Meshtasticグループメッセージを送信する - メッシュチャンネルにメッセージを送信する"
+            "value" : "Offgrid Chatグループメッセージを送信する - メッシュチャンネルにメッセージを送信する"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "“Meshtastic 그룹 메시지 보내기” — 메시 채널에 메시지를 보냅니다."
+            "value" : "“Offgrid Chat 그룹 메시지 보내기” — 메시 채널에 메시지를 보냅니다."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "“Send a Meshtastic group message” – stuurt een bericht naar een meshkanaal."
+            "value" : "“Send an Offgrid Chat group message” – stuurt een bericht naar een meshkanaal."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "„Send a Meshtastic group message” — wysyła wiadomość na kanał sieci."
+            "value" : "„Send an Offgrid Chat group message” — wysyła wiadomość na kanał sieci."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Enviar um grupo de mensagem Meshtastic - enviar uma mensagem para um canal de rede mesh"
+            "value" : "Enviar um grupo de mensagem Offgrid Chat - enviar uma mensagem para um canal de rede mesh"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "«Send a Meshtastic group message» – envia uma mensagem para um canal da rede mesh."
+            "value" : "«Send an Offgrid Chat group message» – envia uma mensagem para um canal da rede mesh."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "«Отправить групповое сообщение Meshtastic» — отправить сообщение в канал сети."
+            "value" : "«Отправить групповое сообщение Offgrid Chat» — отправить сообщение в канал сети."
           }
         },
         "sr" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "„Send a Meshtastic group message“ — шаље поруку на канал мреже."
+            "value" : "„Send an Offgrid Chat group message“ — шаље поруку на канал мреже."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "“Send a Meshtastic group message” — bir mesh kanalına mesaj gönderir."
+            "value" : "“Send an Offgrid Chat group message” — bir mesh kanalına mesaj gönderir."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "«Надіслати групове повідомлення Meshtastic» — надіслати повідомлення в mesh-канал."
+            "value" : "«Надіслати групове повідомлення Offgrid Chat» — надіслати повідомлення в mesh-канал."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "发送Meshtastic群发消息"
+            "value" : "发送Offgrid Chat群发消息"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "使用 Siri 發送 Meshtastic 群組訊息 - 將訊息發送到網格頻道"
+            "value" : "使用 Siri 發送 Offgrid Chat 群組訊息 - 將訊息發送到網格頻道"
           }
         },
         "zh-Hant-TW" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "「傳送 Meshtastic 群組訊息」— 將訊息傳送至 Mesh 頻道。"
+            "value" : "「傳送 Offgrid Chat 群組訊息」— 將訊息傳送至 Mesh 頻道。"
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "”Send a Meshtastic group message” – lähettää viestin mesh-kanavalle."
+            "value" : "”Send an Offgrid Chat group message” – lähettää viestin mesh-kanavalle."
           }
         }
       }
     },
-    "\"Shut down my Meshtastic node\" or \"Restart my Meshtastic node\"." : {
+    "\"Shut down my Offgrid Chat node\" or \"Restart my Offgrid Chat node\"." : {
       "comment" : "A description of how to use Siri to restart or shut down a node.",
       "isCommentAutoGenerated" : true,
       "localizations" : {
         "da" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "„Shut down my Meshtastic node“ eller „Restart my Meshtastic node“."
+            "value" : "„Shut down my Offgrid Chat node“ eller „Restart my Offgrid Chat node“."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Schalte mein Meshtastic-Node aus oder starte ihn neu."
+            "value" : "Schalte mein Offgrid Chat-Node aus oder starte ihn neu."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "“Apaga mi nodo Meshtastic\" or \"Reinicia mi nodo Meshtastic\"."
+            "value" : "“Apaga mi nodo Offgrid Chat\" or \"Reinicia mi nodo Offgrid Chat\"."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Fermer mon nœud Meshtastic ou redémarrer mon nœud Meshtastic"
+            "value" : "Fermer mon nœud Offgrid Chat ou redémarrer mon nœud Offgrid Chat"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Chiudi il mio nodo Meshtastic o riavvia il mio nodo Meshtastic"
+            "value" : "Chiudi il mio nodo Offgrid Chat o riavvia il mio nodo Offgrid Chat"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Meshtasticノードをシャットダウンまたはリスタートします"
+            "value" : "Offgrid Chatノードをシャットダウンまたはリスタートします"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "“내 Meshtastic 노드 종료” 또는 “내 Meshtastic 노드 재시작”"
+            "value" : "“내 Offgrid Chat 노드 종료” 또는 “내 Offgrid Chat 노드 재시작”"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "“Shut down my Meshtastic node” of “Restart my Meshtastic node”."
+            "value" : "“Shut down my Offgrid Chat node” of “Restart my Offgrid Chat node”."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "„Shut down my Meshtastic node” lub „Restart my Meshtastic node”."
+            "value" : "„Shut down my Offgrid Chat node” lub „Restart my Offgrid Chat node”."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Desligue meu nó Meshtastic ou reinicie meu nó Meshtastic"
+            "value" : "Desligue meu nó Offgrid Chat ou reinicie meu nó Offgrid Chat"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "«Shut down my Meshtastic node» ou «Restart my Meshtastic node»."
+            "value" : "«Shut down my Offgrid Chat node» ou «Restart my Offgrid Chat node»."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "«Выключи мою ноду Meshtastic» или «Перезапусти мою ноду Meshtastic»."
+            "value" : "«Выключи мою ноду Offgrid Chat» или «Перезапусти мою ноду Offgrid Chat»."
           }
         },
         "sr" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "„Shut down my Meshtastic node“ или „Restart my Meshtastic node“."
+            "value" : "„Shut down my Offgrid Chat node“ или „Restart my Offgrid Chat node“."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "“Shut down my Meshtastic node” veya “Restart my Meshtastic node”."
+            "value" : "“Shut down my Offgrid Chat node” veya “Restart my Offgrid Chat node”."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "«Вимкни мій вузол Meshtastic» або «Перезапусти мій вузол Meshtastic»."
+            "value" : "«Вимкни мій вузол Offgrid Chat» або «Перезапусти мій вузол Offgrid Chat»."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "关闭我的Meshtastic节点或重启我的Meshtastic节点"
+            "value" : "关闭我的Offgrid Chat节点或重启我的Offgrid Chat节点"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "「關閉我的Meshtastic節點」或「重新啟動我的Meshtastic節點」。"
+            "value" : "「關閉我的Offgrid Chat節點」或「重新啟動我的Offgrid Chat節點」。"
           }
         },
         "zh-Hant-TW" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "「關閉我的 Meshtastic 節點」或「重新啟動我的 Meshtastic 節點」。"
+            "value" : "「關閉我的 Offgrid Chat 節點」或「重新啟動我的 Offgrid Chat 節點」。"
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "”Shut down my Meshtastic node” tai ”Restart my Meshtastic node”."
+            "value" : "”Shut down my Offgrid Chat node” tai ”Restart my Offgrid Chat node”."
           }
         }
       }
@@ -132611,79 +132611,79 @@
         }
       }
     },
-    "About Meshtastic" : {
+    "About Offgrid Chat" : {
       "comment" : "Settings screen",
       "localizations" : {
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Om Meshtastic"
+            "value" : "Om Offgrid Chat"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Über Meshtastic"
+            "value" : "Über Offgrid Chat"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Acerca de Meshtastic"
+            "value" : "Acerca de Offgrid Chat"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "À propos de Meshtastic"
+            "value" : "À propos de Offgrid Chat"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Informazioni su Meshtastic"
+            "value" : "Informazioni su Offgrid Chat"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Meshtasticについて"
+            "value" : "Offgrid Chatについて"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Meshtastic에 대하여"
+            "value" : "Offgrid Chat에 대하여"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Over Meshtastic"
+            "value" : "Over Offgrid Chat"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O Meshtastic"
+            "value" : "O Offgrid Chat"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sobre Meshtastic"
+            "value" : "Sobre Offgrid Chat"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Acerca do Meshtastic"
+            "value" : "Acerca do Offgrid Chat"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "О Meshtastic"
+            "value" : "О Offgrid Chat"
           }
         },
         "sr" : {
@@ -132695,37 +132695,37 @@
         "tr" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Meshtastic Hakkında"
+            "value" : "Offgrid Chat Hakkında"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Про Meshtastic"
+            "value" : "Про Offgrid Chat"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "关于Meshtastic"
+            "value" : "关于Offgrid Chat"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "關於 Meshtastic"
+            "value" : "關於 Offgrid Chat"
           }
         },
         "zh-Hant-TW" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "關於Meshtastic"
+            "value" : "關於Offgrid Chat"
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Tietoja Meshtasticista"
+            "value" : "Tietoja Offgrid Chatista"
           }
         }
       }
@@ -269293,38 +269293,38 @@
         }
       }
     },
-    "Meshtastic does not collect any personal information. We do anonymously collect usage and crash data to improve the app." : {
+    "Offgrid Chat does not collect any personal information. We do anonymously collect usage and crash data to improve the app." : {
       "comment" : "A description of how user data is used by Meshtastic.",
       "isCommentAutoGenerated" : true,
       "localizations" : {
         "da" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Meshtastic indsamler ingen personlige oplysninger. Vi indsamler anonymt brugs- og nedbrudsdata for at forbedre appen."
+            "value" : "Offgrid Chat indsamler ingen personlige oplysninger. Vi indsamler anonymt brugs- og nedbrudsdata for at forbedre appen."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Meshtastic sammelt keine persönlichen Daten. Wir sammeln anonym die Nutzung und Absturzdaten, um die App zu verbessern."
+            "value" : "Offgrid Chat sammelt keine persönlichen Daten. Wir sammeln anonym die Nutzung und Absturzdaten, um die App zu verbessern."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Meshtastic no recopila ninguna información personal. Recopilamos de forma anónima datos de uso y errores para mejorar la aplicación."
+            "value" : "Offgrid Chat no recopila ninguna información personal. Recopilamos de forma anónima datos de uso y errores para mejorar la aplicación."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Meshtastic ne collecte aucune information personnelle. Nous collectons anonymement les données d'utilisation et de crash pour améliorer l'application."
+            "value" : "Offgrid Chat ne collecte aucune information personnelle. Nous collectons anonymement les données d'utilisation et de crash pour améliorer l'application."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Meshtastic non raccoglie alcuna informazione personale. Raccogliamo anonimamente i dati di utilizzo e di crash per migliorare l'app."
+            "value" : "Offgrid Chat non raccoglie alcuna informazione personale. Raccogliamo anonimamente i dati di utilizzo e di crash per migliorare l'app."
           }
         },
         "ja" : {
@@ -269336,79 +269336,79 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Meshtastic은 개인 정보를 수집하지 않습니다. 앱 개선을 위해 사용 현황 및 충돌 데이터를 익명으로 수집합니다."
+            "value" : "Offgrid Chat은 개인 정보를 수집하지 않습니다. 앱 개선을 위해 사용 현황 및 충돌 데이터를 익명으로 수집합니다."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Meshtastic verzamelt geen persoonlijke gegevens. We verzamelen wel anoniem gebruiks- en crashgegevens om de app te verbeteren."
+            "value" : "Offgrid Chat verzamelt geen persoonlijke gegevens. We verzamelen wel anoniem gebruiks- en crashgegevens om de app te verbeteren."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Meshtastic nie zbiera żadnych danych osobowych. Anonimowo zbieramy dane o użyciu i awariach, aby ulepszać aplikację."
+            "value" : "Offgrid Chat nie zbiera żadnych danych osobowych. Anonimowo zbieramy dane o użyciu i awariach, aby ulepszać aplikację."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Meshtastic não coleta nenhuma informação pessoal. Nós coletamos anonimamente dados de uso e falhas para melhorar o aplicativo."
+            "value" : "Offgrid Chat não coleta nenhuma informação pessoal. Nós coletamos anonimamente dados de uso e falhas para melhorar o aplicativo."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "O Meshtastic não recolhe quaisquer informações pessoais. Recolhemos, de forma anónima, dados de utilização e de falhas para melhorar a app."
+            "value" : "O Offgrid Chat não recolhe quaisquer informações pessoais. Recolhemos, de forma anónima, dados de utilização e de falhas para melhorar a app."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Meshtastic не собирает никаких персональных данных. Мы анонимно собираем данные об использовании и сбоях, чтобы улучшать приложение."
+            "value" : "Offgrid Chat не собирает никаких персональных данных. Мы анонимно собираем данные об использовании и сбоях, чтобы улучшать приложение."
           }
         },
         "sr" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Meshtastic не прикупља никакве личне податке. Анонимно прикупљамо податке о коришћењу и падовима апликације да бисмо је побољшали."
+            "value" : "Offgrid Chat не прикупља никакве личне податке. Анонимно прикупљамо податке о коришћењу и падовима апликације да бисмо је побољшали."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Meshtastic hiçbir kişisel bilgi toplamaz. Uygulamayı iyileştirmek için kullanım ve çökme verilerini anonim olarak topluyoruz."
+            "value" : "Offgrid Chat hiçbir kişisel bilgi toplamaz. Uygulamayı iyileştirmek için kullanım ve çökme verilerini anonim olarak topluyoruz."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Meshtastic не збирає персональну інформацію. Ми анонімно збираємо дані використання та збоїв, щоб покращувати застосунок."
+            "value" : "Offgrid Chat не збирає персональну інформацію. Ми анонімно збираємо дані використання та збоїв, щоб покращувати застосунок."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Meshtastic不收集任何个人信息。我们通过匿名收集使用和崩溃数据来改进应用程序。"
+            "value" : "Offgrid Chat不收集任何个人信息。我们通过匿名收集使用和崩溃数据来改进应用程序。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Meshtastic 不收集任何個人資料。我們會匿名收集使用和崩潰數據來改善應用程式。"
+            "value" : "Offgrid Chat 不收集任何個人資料。我們會匿名收集使用和崩潰數據來改善應用程式。"
           }
         },
         "zh-Hant-TW" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Meshtastic 不收集任何個人資料。我們會匿名收集使用和崩潰資料來改善應用程式。"
+            "value" : "Offgrid Chat 不收集任何個人資料。我們會匿名收集使用和崩潰資料來改善應用程式。"
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Meshtastic ei kerää henkilötietoja. Keräämme anonyymisti käyttö- ja kaatumistietoja apin parantamiseksi."
+            "value" : "Offgrid Chat ei kerää henkilötietoja. Keräämme anonyymisti käyttö- ja kaatumistietoja apin parantamiseksi."
           }
         }
       }
@@ -269651,79 +269651,79 @@
         }
       }
     },
-    "Meshtastic uses your phone's location to enable a number of features. You can update your location permissions at any time from settings." : {
+    "Offgrid Chat uses your phone's location to enable a number of features. You can update your location permissions at any time from settings." : {
       "extractionState" : "stale",
       "localizations" : {
         "da" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Meshtastic bruger telefonens placering til en række funktioner. Du kan til enhver tid ændre tilladelserne til placering i Indstillinger."
+            "value" : "Offgrid Chat bruger telefonens placering til en række funktioner. Du kan til enhver tid ændre tilladelserne til placering i Indstillinger."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Meshtastic verwendet den Standort deines Handys, um eine Reihe von Funktionen zu ermöglichen. Du kannst deine Standortberechtigungen jederzeit in den Einstellungen aktualisieren."
+            "value" : "Offgrid Chat verwendet den Standort deines Handys, um eine Reihe von Funktionen zu ermöglichen. Du kannst deine Standortberechtigungen jederzeit in den Einstellungen aktualisieren."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Meshtastic utiliza la ubicación de su teléfono para habilitar una serie de funciones. Puede actualizar sus permisos de ubicación en cualquier momento desde la configuración."
+            "value" : "Offgrid Chat utiliza la ubicación de su teléfono para habilitar una serie de funciones. Puede actualizar sus permisos de ubicación en cualquier momento desde la configuración."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Meshtastic utilise votre localisation pour activer plusieurs fonctionnalités. Vous pouvez mettre à jour vos autorisations de localisation à tout moment depuis les paramètres."
+            "value" : "Offgrid Chat utilise votre localisation pour activer plusieurs fonctionnalités. Vous pouvez mettre à jour vos autorisations de localisation à tout moment depuis les paramètres."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Meshtastic utilizza la posizione del tuo telefono per abilitare una serie di funzionalità. Puoi aggiornare le tue permessi di posizione in qualsiasi momento dalle impostazioni."
+            "value" : "Offgrid Chat utilizza la posizione del tuo telefono per abilitare una serie di funzionalità. Puoi aggiornare le tue permessi di posizione in qualsiasi momento dalle impostazioni."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Meshtasticは、あなたのスマートフォンの位置情報を利用して、いくつかの機能を有効にします。設定からいつでも位置情報の許可を更新できます。"
+            "value" : "Offgrid Chatは、あなたのスマートフォンの位置情報を利用して、いくつかの機能を有効にします。設定からいつでも位置情報の許可を更新できます。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Meshtastic은 여러 기능을 제공하기 위해 휴대폰의 위치 정보를 사용합니다. 위치 권한은 언제든지 설정에서 변경할 수 있습니다."
+            "value" : "Offgrid Chat은 여러 기능을 제공하기 위해 휴대폰의 위치 정보를 사용합니다. 위치 권한은 언제든지 설정에서 변경할 수 있습니다."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Meshtastic gebruikt de locatie van je telefoon voor een aantal functies. Je kunt de toestemming voor locatie altijd wijzigen in Instellingen."
+            "value" : "Offgrid Chat gebruikt de locatie van je telefoon voor een aantal functies. Je kunt de toestemming voor locatie altijd wijzigen in Instellingen."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Meshtastic używa lokalizacji telefonu do obsługi wielu funkcji. Uprawnienia do lokalizacji możesz w każdej chwili zmienić w ustawieniach."
+            "value" : "Offgrid Chat używa lokalizacji telefonu do obsługi wielu funkcji. Uprawnienia do lokalizacji możesz w każdej chwili zmienić w ustawieniach."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Meshtastic usa a localização do seu telefone para habilitar várias funcionalidades. Você pode atualizar as permissões de localização a qualquer momento nas configurações."
+            "value" : "Offgrid Chat usa a localização do seu telefone para habilitar várias funcionalidades. Você pode atualizar as permissões de localização a qualquer momento nas configurações."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "O Meshtastic utiliza a localização do telemóvel para ativar várias funcionalidades. Pode atualizar as permissões de localização a qualquer momento nas Definições."
+            "value" : "O Offgrid Chat utiliza a localização do telemóvel para ativar várias funcionalidades. Pode atualizar as permissões de localização a qualquer momento nas Definições."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Meshtastic использует местоположение вашего телефона для включения ряда функций. Вы можете изменить разрешения на определение местоположения в любое время в настройках."
+            "value" : "Offgrid Chat использует местоположение вашего телефона для включения ряда функций. Вы можете изменить разрешения на определение местоположения в любое время в настройках."
           }
         },
         "sr" : {
@@ -269735,37 +269735,37 @@
         "tr" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Meshtastic, çeşitli özellikleri etkinleştirmek için telefonunuzun konumunu kullanır. Konum izinlerinizi istediğiniz zaman Ayarlar’dan değiştirebilirsiniz."
+            "value" : "Offgrid Chat, çeşitli özellikleri etkinleştirmek için telefonunuzun konumunu kullanır. Konum izinlerinizi istediğiniz zaman Ayarlar’dan değiştirebilirsiniz."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Meshtastic використовує місцезнаходження вашого телефона для низки функцій. Ви можете будь-коли змінити дозволи місцезнаходження в налаштуваннях."
+            "value" : "Offgrid Chat використовує місцезнаходження вашого телефона для низки функцій. Ви можете будь-коли змінити дозволи місцезнаходження в налаштуваннях."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Meshtastic 使用您的手机位置来启用多种功能。您可以在设置中随时更新您的位置权限。"
+            "value" : "Offgrid Chat 使用您的手机位置来启用多种功能。您可以在设置中随时更新您的位置权限。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Meshtastic 使用您的手機位置來啟用多種功能。您可以在設定中隨時更新位置權限。"
+            "value" : "Offgrid Chat 使用您的手機位置來啟用多種功能。您可以在設定中隨時更新位置權限。"
           }
         },
         "zh-Hant-TW" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Meshtastic 使用您的手機位置來啟用多種功能。您可以在設定中隨時更新位置權限。"
+            "value" : "Offgrid Chat 使用您的手機位置來啟用多種功能。您可以在設定中隨時更新位置權限。"
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Meshtastic käyttää puhelimesi sijaintia useissa ominaisuuksissa. Voit muuttaa sijaintioikeuksia milloin tahansa asetuksissa."
+            "value" : "Offgrid Chat käyttää puhelimesi sijaintia useissa ominaisuuksissa. Voit muuttaa sijaintioikeuksia milloin tahansa asetuksissa."
           }
         }
       }
@@ -360183,122 +360183,122 @@
         }
       }
     },
-    "Open Meshtastic and connect once. You can share later while disconnected." : {
+    "Open Offgrid Chat and connect once. You can share later while disconnected." : {
       "comment" : "A description of the content that is unavailable when there is no recent radio.",
       "isCommentAutoGenerated" : true,
       "localizations" : {
         "da" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Åbn Meshtastic, og opret forbindelse én gang. Derefter kan du dele, selv uden forbindelse."
+            "value" : "Åbn Offgrid Chat, og opret forbindelse én gang. Derefter kan du dele, selv uden forbindelse."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Öffne Meshtastic und verbinde dich einmal. Danach kannst du auch ohne Verbindung teilen."
+            "value" : "Öffne Offgrid Chat und verbinde dich einmal. Danach kannst du auch ohne Verbindung teilen."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Abre Meshtastic y conéctate una vez. Podrás compartir más tarde, aunque estés desconectado."
+            "value" : "Abre Offgrid Chat y conéctate una vez. Podrás compartir más tarde, aunque estés desconectado."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Ouvrez Meshtastic et connectez-vous une fois. Vous pourrez ensuite partager même sans connexion."
+            "value" : "Ouvrez Offgrid Chat et connectez-vous une fois. Vous pourrez ensuite partager même sans connexion."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Apri Meshtastic ed esegui la connessione una volta. In seguito potrai condividere anche senza connessione."
+            "value" : "Apri Offgrid Chat ed esegui la connessione una volta. In seguito potrai condividere anche senza connessione."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Meshtasticを開いて一度接続してください。その後は接続していなくても共有できます。"
+            "value" : "Offgrid Chatを開いて一度接続してください。その後は接続していなくても共有できます。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Meshtastic을 열고 한 번 연결하십시오. 이후에는 연결되지 않은 상태에서도 공유할 수 있습니다."
+            "value" : "Offgrid Chat을 열고 한 번 연결하십시오. 이후에는 연결되지 않은 상태에서도 공유할 수 있습니다."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Open Meshtastic en maak één keer verbinding. Daarna kun je ook zonder verbinding delen."
+            "value" : "Open Offgrid Chat en maak één keer verbinding. Daarna kun je ook zonder verbinding delen."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Otwórz Meshtastic i połącz się raz. Później możesz udostępniać bez połączenia."
+            "value" : "Otwórz Offgrid Chat i połącz się raz. Później możesz udostępniać bez połączenia."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Abra o Meshtastic e conecte-se uma vez. Depois, você pode compartilhar mesmo sem conexão."
+            "value" : "Abra o Offgrid Chat e conecte-se uma vez. Depois, você pode compartilhar mesmo sem conexão."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Abra o Meshtastic e ligue-se uma vez. Depois, pode partilhar mesmo sem ligação."
+            "value" : "Abra o Offgrid Chat e ligue-se uma vez. Depois, pode partilhar mesmo sem ligação."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Откройте Meshtastic и подключитесь один раз. После этого делиться можно и без подключения."
+            "value" : "Откройте Offgrid Chat и подключитесь один раз. После этого делиться можно и без подключения."
           }
         },
         "sr" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Отвори Meshtastic и повежи се једном. Касније можеш да делиш и кад ниси повезан."
+            "value" : "Отвори Offgrid Chat и повежи се једном. Касније можеш да делиш и кад ниси повезан."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Meshtastic’i açın ve bir kez bağlanın. Daha sonra bağlı değilken de paylaşabilirsiniz."
+            "value" : "Offgrid Chat’i açın ve bir kez bağlanın. Daha sonra bağlı değilken de paylaşabilirsiniz."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Відкрийте Meshtastic і підключіться один раз. Після цього ділитися можна й без підключення."
+            "value" : "Відкрийте Offgrid Chat і підключіться один раз. Після цього ділитися можна й без підключення."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "请打开 Meshtastic 并连接一次。之后即使未连接，您也可以分享。"
+            "value" : "请打开 Offgrid Chat 并连接一次。之后即使未连接，您也可以分享。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "請開啟Meshtastic並連線一次。之後即使未連線，您也可以分享。"
+            "value" : "請開啟Offgrid Chat並連線一次。之後即使未連線，您也可以分享。"
           }
         },
         "zh-Hant-TW" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "開啟 Meshtastic 並連線一次。您可以稍後在斷線時分享。"
+            "value" : "開啟 Offgrid Chat 並連線一次。您可以稍後在斷線時分享。"
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Avaa Meshtastic ja muodosta yhteys kerran. Voit jakaa myöhemmin myös ilman yhteyttä."
+            "value" : "Avaa Offgrid Chat ja muodosta yhteys kerran. Voit jakaa myöhemmin myös ilman yhteyttä."
           }
         }
       }
@@ -393693,122 +393693,122 @@
         }
       }
     },
-    "Review in Meshtastic" : {
+    "Review in Offgrid Chat" : {
       "comment" : "A button that opens a web page in the user's browser.",
       "isCommentAutoGenerated" : true,
       "localizations" : {
         "da" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Gennemgå i Meshtastic"
+            "value" : "Gennemgå i Offgrid Chat"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "In Meshtastic prüfen"
+            "value" : "In Offgrid Chat prüfen"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Reseña en Meshtastic"
+            "value" : "Reseña en Offgrid Chat"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Examiner dans Meshtastic"
+            "value" : "Examiner dans Offgrid Chat"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Esamina in Meshtastic"
+            "value" : "Esamina in Offgrid Chat"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Meshtasticで確認"
+            "value" : "Offgrid Chatで確認"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Meshtastic에서 검토"
+            "value" : "Offgrid Chat에서 검토"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Bekijk in Meshtastic"
+            "value" : "Bekijk in Offgrid Chat"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Przejrzyj w Meshtastic"
+            "value" : "Przejrzyj w Offgrid Chat"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Revisar no Meshtastic"
+            "value" : "Revisar no Offgrid Chat"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Rever no Meshtastic"
+            "value" : "Rever no Offgrid Chat"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Просмотреть в Meshtastic"
+            "value" : "Просмотреть в Offgrid Chat"
           }
         },
         "sr" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Прегледај у Meshtastic-у"
+            "value" : "Прегледај у Offgrid Chat-у"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Meshtastic’te İncele"
+            "value" : "Offgrid Chat’te İncele"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Переглянути в Meshtastic"
+            "value" : "Переглянути в Offgrid Chat"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "在 Meshtastic 中查看"
+            "value" : "在 Offgrid Chat 中查看"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "在Meshtastic中檢閱"
+            "value" : "在Offgrid Chat中檢閱"
           }
         },
         "zh-Hant-TW" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "在 Meshtastic 中檢閱"
+            "value" : "在 Offgrid Chat 中檢閱"
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Tarkista Meshtasticissa"
+            "value" : "Tarkista Offgrid Chatissa"
           }
         }
       }
@@ -441318,7 +441318,7 @@
         }
       }
     },
-    "The Meshtastic Apple app requires firmware version %@ or later. Older firmware versions are no longer supported and may have compatibility issues or missing features." : {
+    "Offgrid Chat requires firmware version %@ or later. Older firmware versions are no longer supported and may have compatibility issues or missing features." : {
       "comment" : "A body text that explains that the app requires a certain version of the firmware.",
       "extractionState" : "stale",
       "isCommentAutoGenerated" : true,
@@ -441326,115 +441326,115 @@
         "da" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Meshtastic-appen til Apple kræver firmwareversion %@ eller nyere. Ældre firmwareversioner understøttes ikke længere og kan have kompatibilitetsproblemer eller mangle funktioner."
+            "value" : "Offgrid Chat-appen til Apple kræver firmwareversion %@ eller nyere. Ældre firmwareversioner understøttes ikke længere og kan have kompatibilitetsproblemer eller mangle funktioner."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Die Meshtastic-App von Apple benötigt eine Firmware-Version %@ oder höher. Ältere Firmware-Versionen werden nicht mehr unterstützt und können Kompatibilitätsprobleme oder fehlende Funktionen aufweisen."
+            "value" : "Die Offgrid Chat-App von Apple benötigt eine Firmware-Version %@ oder höher. Ältere Firmware-Versionen werden nicht mehr unterstützt und können Kompatibilitätsprobleme oder fehlende Funktionen aufweisen."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La aplicación Meshtastic de Apple requiere una versión de firmware %@ o posterior. Las versiones de firmware anteriores ya no se soportan y pueden tener problemas de compatibilidad o faltar funcionalidad."
+            "value" : "La aplicación Offgrid Chat de Apple requiere una versión de firmware %@ o posterior. Las versiones de firmware anteriores ya no se soportan y pueden tener problemas de compatibilidad o faltar funcionalidad."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "L'application Meshtastic Apple nécessite une version de la firmware %@ ou ultérieure. Les versions de firmware plus anciennes ne sont plus supportées et peuvent présenter des problèmes de compatibilité ou des fonctionnalités manquantes."
+            "value" : "L'application Offgrid Chat Apple nécessite une version de la firmware %@ ou ultérieure. Les versions de firmware plus anciennes ne sont plus supportées et peuvent présenter des problèmes de compatibilité ou des fonctionnalités manquantes."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "L'app Meshtastic Apple richiede la versione del firmware %@ o successiva. Le versioni di firmware più vecchie non sono più supportate e potrebbero presentare problemi di compatibilità o funzionalità mancanti."
+            "value" : "L'app Offgrid Chat Apple richiede la versione del firmware %@ o successiva. Le versioni di firmware più vecchie non sono più supportate e potrebbero presentare problemi di compatibilità o funzionalità mancanti."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "MeshtasticのAppleアプリは、%@またはそれ以上のファームウェアが必要です。古いファームウェアバージョンはサポートされなくなり、互換性問題や機能欠如が発生する可能性があります。"
+            "value" : "Offgrid ChatのAppleアプリは、%@またはそれ以上のファームウェアが必要です。古いファームウェアバージョンはサポートされなくなり、互換性問題や機能欠如が発生する可能性があります。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Meshtastic Apple 앱은 %@ 이상의 펌웨어 버전이 필요합니다. 이전 펌웨어 버전은 더 이상 지원되지 않으며 호환성 문제나 일부 기능 누락이 발생할 수 있습니다."
+            "value" : "Offgrid Chat Apple 앱은 %@ 이상의 펌웨어 버전이 필요합니다. 이전 펌웨어 버전은 더 이상 지원되지 않으며 호환성 문제나 일부 기능 누락이 발생할 수 있습니다."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "De Meshtastic-app voor Apple vereist firmwareversie %@ of nieuwer. Oudere firmwareversies worden niet meer ondersteund en kunnen compatibiliteitsproblemen hebben of functies missen."
+            "value" : "De Offgrid Chat-app voor Apple vereist firmwareversie %@ of nieuwer. Oudere firmwareversies worden niet meer ondersteund en kunnen compatibiliteitsproblemen hebben of functies missen."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Aplikacja Meshtastic na Apple wymaga firmware'u w wersji %@ lub nowszej. Starsze wersje nie są już obsługiwane i mogą mieć problemy ze zgodnością lub brakujące funkcje."
+            "value" : "Aplikacja Offgrid Chat na Apple wymaga firmware'u w wersji %@ lub nowszej. Starsze wersje nie są już obsługiwane i mogą mieć problemy ze zgodnością lub brakujące funkcje."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "O aplicativo Meshtastic da Apple requer a versão %@ de firmware ou superior. Versões mais antigas de firmware não são mais suportadas e podem ter problemas de compatibilidade ou recursos ausentes."
+            "value" : "O aplicativo Offgrid Chat da Apple requer a versão %@ de firmware ou superior. Versões mais antigas de firmware não são mais suportadas e podem ter problemas de compatibilidade ou recursos ausentes."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "A app Meshtastic para Apple requer o firmware na versão %@ ou posterior. As versões de firmware mais antigas já não são suportadas e podem ter problemas de compatibilidade ou não ter algumas funcionalidades."
+            "value" : "A app Offgrid Chat para Apple requer o firmware na versão %@ ou posterior. As versões de firmware mais antigas já não são suportadas e podem ter problemas de compatibilidade ou não ter algumas funcionalidades."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Приложению Meshtastic для Apple требуется прошивка версии %@ или новее. Более старые версии прошивки больше не поддерживаются: возможны проблемы совместимости или отсутствие некоторых функций."
+            "value" : "Приложению Offgrid Chat для Apple требуется прошивка версии %@ или новее. Более старые версии прошивки больше не поддерживаются: возможны проблемы совместимости или отсутствие некоторых функций."
           }
         },
         "sr" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Meshtastic апликација за Apple уређаје захтева фирмвер верзије %@ или новији. Старије верзије фирмвера више нису подржане и могу имати проблеме са компатибилношћу или им недостају функције."
+            "value" : "Offgrid Chat апликација за Apple уређаје захтева фирмвер верзије %@ или новији. Старије верзије фирмвера више нису подржане и могу имати проблеме са компатибилношћу или им недостају функције."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Meshtastic Apple uygulaması için %@ veya üstü aygıt yazılımı sürümü gerekir. Eski aygıt yazılımı sürümleri artık desteklenmiyor; bu sürümlerde uyumluluk sorunları yaşanabilir veya bazı özellikler eksik olabilir."
+            "value" : "Offgrid Chat Apple uygulaması için %@ veya üstü aygıt yazılımı sürümü gerekir. Eski aygıt yazılımı sürümleri artık desteklenmiyor; bu sürümlerde uyumluluk sorunları yaşanabilir veya bazı özellikler eksik olabilir."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Застосунок Meshtastic Apple потребує прошивки версії %@ або новішої. Старіші версії прошивки більше не підтримуються та можуть мати проблеми сумісності або відсутні функції."
+            "value" : "Застосунок Offgrid Chat Apple потребує прошивки версії %@ або новішої. Старіші версії прошивки більше не підтримуються та можуть мати проблеми сумісності або відсутні функції."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Meshtastic Apple 应用程序需要 %@ 或更高版本的固件。较旧的固件版本不再支持，可能存在兼容性问题或功能缺失。"
+            "value" : "Offgrid Chat Apple 应用程序需要 %@ 或更高版本的固件。较旧的固件版本不再支持，可能存在兼容性问题或功能缺失。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Meshtastic 應用程式需要 %@ 或更新的固件版本。較舊的固件版本已不再支援，可能存在兼容性問題或缺少功能。"
+            "value" : "Offgrid Chat 應用程式需要 %@ 或更新的固件版本。較舊的固件版本已不再支援，可能存在兼容性問題或缺少功能。"
           }
         },
         "zh-Hant-TW" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Meshtastic Apple App 需要韌體 %@ 或更新版本。較舊的韌體版本已不再支援，可能有相容性問題或缺少功能。"
+            "value" : "Offgrid Chat Apple App 需要韌體 %@ 或更新版本。較舊的韌體版本已不再支援，可能有相容性問題或缺少功能。"
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Meshtasticin Apple-appi vaatii laiteohjelmistoversion %@ tai uudemman. Vanhempia laiteohjelmistoversioita ei enää tueta, ja niissä voi olla yhteensopivuusongelmia tai puuttuvia ominaisuuksia."
+            "value" : "Offgrid Chatin Apple-appi vaatii laiteohjelmistoversion %@ tai uudemman. Vanhempia laiteohjelmistoversioita ei enää tueta, ja niissä voi olla yhteensopivuusongelmia tai puuttuvia ominaisuuksia."
           }
         }
       }
@@ -450366,120 +450366,120 @@
         }
       }
     },
-    "This map uses a tile format that Meshtastic cannot display." : {
+    "This map uses a tile format that Offgrid Chat cannot display." : {
       "localizations" : {
         "da" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Kortet bruger et fliseformat, som Meshtastic ikke kan vise."
+            "value" : "Kortet bruger et fliseformat, som Offgrid Chat ikke kan vise."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Diese Karte verwendet ein Kachelformat, das Meshtastic nicht anzeigen kann."
+            "value" : "Diese Karte verwendet ein Kachelformat, das Offgrid Chat nicht anzeigen kann."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Este mapa utiliza un formato de cuadrícula que Meshtastic no puede mostrar."
+            "value" : "Este mapa utiliza un formato de cuadrícula que Offgrid Chat no puede mostrar."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Cette carte utilise un format de tuiles que Meshtastic ne peut pas afficher."
+            "value" : "Cette carte utilise un format de tuiles que Offgrid Chat ne peut pas afficher."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "La mappa usa un formato di tile che Meshtastic non può visualizzare."
+            "value" : "La mappa usa un formato di tile che Offgrid Chat non può visualizzare."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "このマップはMeshtasticで表示できないタイル形式を使用しています。"
+            "value" : "このマップはOffgrid Chatで表示できないタイル形式を使用しています。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "이 지도는 Meshtastic에서 표시할 수 없는 타일 형식을 사용합니다."
+            "value" : "이 지도는 Offgrid Chat에서 표시할 수 없는 타일 형식을 사용합니다."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Deze kaart gebruikt een tegelformaat dat Meshtastic niet kan weergeven."
+            "value" : "Deze kaart gebruikt een tegelformaat dat Offgrid Chat niet kan weergeven."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ta mapa używa formatu kafelków, którego Meshtastic nie może wyświetlić."
+            "value" : "Ta mapa używa formatu kafelków, którego Offgrid Chat nie może wyświetlić."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Este mapa usa um formato de blocos que o Meshtastic não consegue exibir."
+            "value" : "Este mapa usa um formato de blocos que o Offgrid Chat não consegue exibir."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Este mapa utiliza um formato de mosaicos que o Meshtastic não consegue apresentar."
+            "value" : "Este mapa utiliza um formato de mosaicos que o Offgrid Chat não consegue apresentar."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Эта карта использует формат тайлов, который Meshtastic не может отобразить."
+            "value" : "Эта карта использует формат тайлов, который Offgrid Chat не может отобразить."
           }
         },
         "sr" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Ова мапа користи формат плочица који Meshtastic не може да прикаже."
+            "value" : "Ова мапа користи формат плочица који Offgrid Chat не може да прикаже."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Bu harita, Meshtastic’in görüntüleyemediği bir döşeme biçimi kullanıyor."
+            "value" : "Bu harita, Offgrid Chat’in görüntüleyemediği bir döşeme biçimi kullanıyor."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Ця мапа використовує формат тайлів, який Meshtastic не може показати."
+            "value" : "Ця мапа використовує формат тайлів, який Offgrid Chat не може показати."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "此地图使用的瓦片格式无法在 Meshtastic 中显示。"
+            "value" : "此地图使用的瓦片格式无法在 Offgrid Chat 中显示。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "此地圖使用Meshtastic無法顯示的圖磚格式。"
+            "value" : "此地圖使用Offgrid Chat無法顯示的圖磚格式。"
           }
         },
         "zh-Hant-TW" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "此地圖使用 Meshtastic 無法顯示的圖磚格式。"
+            "value" : "此地圖使用 Offgrid Chat 無法顯示的圖磚格式。"
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Kartta käyttää karttaruutujen muotoa, jota Meshtastic ei pysty näyttämään."
+            "value" : "Kartta käyttää karttaruutujen muotoa, jota Offgrid Chat ei pysty näyttämään."
           }
         }
       }
@@ -481915,38 +481915,38 @@
         }
       }
     },
-    "Welcome to Meshtastic" : {
+    "Welcome to Offgrid Chat" : {
       "comment" : "The title of the onboarding screen.",
       "isCommentAutoGenerated" : true,
       "localizations" : {
         "da" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Velkommen til Meshtastic"
+            "value" : "Velkommen til Offgrid Chat"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Willkommen bei Meshtastic"
+            "value" : "Willkommen bei Offgrid Chat"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bienvenido a Meshtastic"
+            "value" : "Bienvenido a Offgrid Chat"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bienvenue sur Meshtastic"
+            "value" : "Bienvenue sur Offgrid Chat"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Benvenuti a Meshtastic"
+            "value" : "Benvenuti a Offgrid Chat"
           }
         },
         "ja" : {
@@ -481958,79 +481958,79 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Meshtastic에 오신 것을 환영합니다"
+            "value" : "Offgrid Chat에 오신 것을 환영합니다"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Welkom bij Meshtastic"
+            "value" : "Welkom bij Offgrid Chat"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Witaj w Meshtastic"
+            "value" : "Witaj w Offgrid Chat"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bem-vindo ao Meshtastic"
+            "value" : "Bem-vindo ao Offgrid Chat"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Boas-vindas ao Meshtastic"
+            "value" : "Boas-vindas ao Offgrid Chat"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Добро пожаловать в Meshtastic"
+            "value" : "Добро пожаловать в Offgrid Chat"
           }
         },
         "sr" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Добро дошли у Meshtastic"
+            "value" : "Добро дошли у Offgrid Chat"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Meshtastic’e Hoş Geldiniz"
+            "value" : "Offgrid Chat’e Hoş Geldiniz"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ласкаво просимо до Meshtastic"
+            "value" : "Ласкаво просимо до Offgrid Chat"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "欢迎来到Meshtastic"
+            "value" : "欢迎来到Offgrid Chat"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "歡迎來到 Meshtastic"
+            "value" : "歡迎來到 Offgrid Chat"
           }
         },
         "zh-Hant-TW" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "歡迎來到 Meshtastic"
+            "value" : "歡迎來到 Offgrid Chat"
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Tervetuloa Meshtasticiin"
+            "value" : "Tervetuloa Offgrid Chatiin"
           }
         }
       }

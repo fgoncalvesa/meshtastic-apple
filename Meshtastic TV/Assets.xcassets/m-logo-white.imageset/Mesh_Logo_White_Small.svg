@@ -1,12 +1,8 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
-<svg width="100%" height="100%" viewBox="0 0 50 28" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" xmlns:serif="http://www.serif.com/" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;">
-    <g transform="matrix(1.10116,0,0,0.631321,-207.228,-202.833)">
-        <g transform="matrix(0.201804,0,0,0.351989,167.289,216.061)">
-            <path d="M250.912,334.664L195.175,416.403L178.889,405.297L242.753,311.64C244.587,308.95 247.631,307.339 250.887,307.336C254.143,307.333 257.19,308.938 259.029,311.625L323.04,405.135L306.774,416.27L250.912,334.664Z" style="fill:white;"/>
-        </g>
-        <g transform="matrix(0.205009,0,0,0.357578,174.224,154.227)">
-            <path d="M89.878,582.923L156.993,484.502L140.402,473.188L73.287,571.609L89.878,582.923Z" style="fill:white;"/>
-        </g>
-    </g>
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="50" height="50" viewBox="128 150 768 768" xmlns="http://www.w3.org/2000/svg">
+  <g fill="none" stroke="#FFFFFF" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M512 214C318 214 176 334 176 492c0 92 48 172 126 224l-22 118c-3 17 15 29 30 20l122-70c26 5 53 7 80 7 194 0 336-120 336-299S706 214 512 214Z" stroke-width="60"/>
+    <path d="M352 560L500 384L682 440L616 624Z" stroke-width="40"/>
+    <circle cx="352" cy="560" r="62" fill="#FFFFFF" stroke="none"/><circle cx="500" cy="384" r="62" fill="#FFFFFF" stroke="none"/><circle cx="616" cy="624" r="62" fill="#FFFFFF" stroke="none"/><circle cx="682" cy="440" r="62" fill="#FFFFFF" stroke="none"/>
+  </g>
 </svg>

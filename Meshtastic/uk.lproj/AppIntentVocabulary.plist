@@ -7,8 +7,8 @@
 		<dict>
 			<key>IntentExamples</key>
 			<array>
-				<string>Надіслати повідомлення в Meshtastic</string>
-				<string>Надіслати повідомлення Meshtastic Івану</string>
+				<string>Надіслати повідомлення в Offgrid Chat</string>
+				<string>Надіслати повідомлення Offgrid Chat Івану</string>
 			</array>
 			<key>IntentName</key>
 			<string>INSendMessageIntent</string>
@@ -16,8 +16,8 @@
 		<dict>
 			<key>IntentExamples</key>
 			<array>
-				<string>Шукати повідомлення Meshtastic</string>
-				<string>Знайти повідомлення в Meshtastic</string>
+				<string>Шукати повідомлення Offgrid Chat</string>
+				<string>Знайти повідомлення в Offgrid Chat</string>
 			</array>
 			<key>IntentName</key>
 			<string>INSearchForMessagesIntent</string>
@@ -25,8 +25,8 @@
 		<dict>
 			<key>IntentExamples</key>
 			<array>
-				<string>Позначити повідомлення Meshtastic як прочитане</string>
-				<string>Позначити повідомлення Meshtastic як прочитані</string>
+				<string>Позначити повідомлення Offgrid Chat як прочитане</string>
+				<string>Позначити повідомлення Offgrid Chat як прочитані</string>
 			</array>
 			<key>IntentName</key>
 			<string>INSetMessageAttributeIntent</string>

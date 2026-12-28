@@ -97,7 +97,7 @@ struct MessageText: View {
 		return AnyView(baseMessageContent)
 	}
 
-	/// The link token is too faint on a bubble: 4.0:1 on an incoming one and 1.5:1 on the blue one.
+	/// The link token is too faint on the blue bubble.
 	private var linkColor: Color { isCurrentUser ? .white : .accentColor }
 
 	private func colorLinks(in source: AttributedString) -> AttributedString {

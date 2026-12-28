@@ -95,7 +95,7 @@ enum NiimbotPrinterError: LocalizedError, Equatable {
 				return String(localized: "The printer stopped with error 0x\(hex).", comment: "Label printer error; the argument is a hex error code")
 			}
 		case .unsupported:
-			return String(localized: "This printer doesn't support printing from Meshtastic.", comment: "Label printer error")
+			return String(localized: "This printer doesn't support printing from Offgrid Chat.", comment: "Label printer error")
 		case .noResponse:
 			return String(localized: "The printer didn't answer. Check that it's on and nearby.", comment: "Label printer error")
 		}

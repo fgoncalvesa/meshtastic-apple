@@ -6,7 +6,7 @@
 //
 //  Renders the map widget's images in the app, in the trace route share
 //  image's look: the same dark, muted tiles, node circles in their colors and
-//  the connected radio ringed in brand green — a square for small and medium,
+//  the connected radio ringed in light blue — a square for small and medium,
 //  a wide one for large and a tall one for extra large portrait, for each node
 //  filter (All, Online, Favorites) a widget on a screen uses. Renders are throttled, and the throttle only
 //  advances on success: a failed render (offline launch, snapshotter error)
@@ -229,7 +229,7 @@ final class WidgetMapRenderer {
 }
 
 /// The tiles with a circle for each node, styled like the share image's map:
-/// node color, white rim and a soft shadow, the radio ringed in brand green
+/// node color, white rim and a soft shadow, the radio ringed in light blue
 /// and drawn on top, inside the same rounded frame.
 private struct WidgetMapPinsView: View {
 	let tiles: UIImage
@@ -239,7 +239,7 @@ private struct WidgetMapPinsView: View {
 	let radioNum: Int64?
 
 	private static let circleSize: CGFloat = 22
-	private static let brand = Color(red: 0x67 / 255, green: 0xEA / 255, blue: 0x94 / 255)
+	private static let brand = Color(red: 0xA9 / 255, green: 0xB8 / 255, blue: 0xFF / 255)
 
 	var body: some View {
 		ZStack(alignment: .topLeading) {

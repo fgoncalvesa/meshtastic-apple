@@ -9,8 +9,8 @@
 			<string>INSendMessageIntent</string>
 			<key>IntentExamples</key>
 			<array>
-				<string>Meshtasticでメッセージを送信</string>
-				<string>Meshtasticで太郎にメッセージを送って</string>
+				<string>Offgrid Chatでメッセージを送信</string>
+				<string>Offgrid Chatで太郎にメッセージを送って</string>
 			</array>
 		</dict>
 		<dict>
@@ -18,8 +18,8 @@
 			<string>INSearchForMessagesIntent</string>
 			<key>IntentExamples</key>
 			<array>
-				<string>Meshtasticのメッセージを検索</string>
-				<string>Meshtasticでメッセージを探して</string>
+				<string>Offgrid Chatのメッセージを検索</string>
+				<string>Offgrid Chatでメッセージを探して</string>
 			</array>
 		</dict>
 		<dict>
@@ -27,8 +27,8 @@
 			<string>INSetMessageAttributeIntent</string>
 			<key>IntentExamples</key>
 			<array>
-				<string>Meshtasticのメッセージを既読にして</string>
-				<string>Meshtasticのメッセージを既読にする</string>
+				<string>Offgrid Chatのメッセージを既読にして</string>
+				<string>Offgrid Chatのメッセージを既読にする</string>
 			</array>
 		</dict>
 	</array>

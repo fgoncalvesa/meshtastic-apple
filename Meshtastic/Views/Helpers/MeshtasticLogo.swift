@@ -17,7 +17,7 @@ struct MeshtasticLogo: View {
 		Link(destination: URL(string: "meshtastic:///settings/about")!) {
 			standardLogo
 		}
-		.accessibilityLabel(String(localized: "About Meshtastic", comment: "VoiceOver label for the logo in the top bar, which opens the About screen"))
+		.accessibilityLabel(String(localized: "About Offgrid Chat", comment: "VoiceOver label for the logo in the top bar, which opens the About screen"))
 	}
 
 	@ViewBuilder

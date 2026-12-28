@@ -91,7 +91,7 @@ struct SendMessageIntentDestinationTests {
 			content: "on my way",
 			speakableGroupName: nil,
 			conversationIdentifier: "channel-1",
-			serviceName: "Meshtastic",
+			serviceName: "Offgrid Chat",
 			sender: nil,
 			attachments: nil
 		)
@@ -108,7 +108,7 @@ struct SendMessageIntentDestinationTests {
 			content: "hello",
 			speakableGroupName: nil,
 			conversationIdentifier: nil,
-			serviceName: "Meshtastic",
+			serviceName: "Offgrid Chat",
 			sender: nil,
 			attachments: nil
 		)

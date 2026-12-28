@@ -15,8 +15,8 @@ import AppIntents
 import SwiftUI
 import WidgetKit
 
-/// Meshtastic brand green, the tint for the controls' symbols.
-private let controlTint = Color(red: 0x67 / 255, green: 0xEA / 255, blue: 0x94 / 255)
+/// Sky, #A9B8FF, the tint for the controls' symbols.
+private let controlTint = Color(red: 0xA9 / 255, green: 0xB8 / 255, blue: 0xFF / 255)
 
 @available(iOS 18.0, *)
 struct MeshMessagesControl: ControlWidget {
@@ -28,7 +28,7 @@ struct MeshMessagesControl: ControlWidget {
 			.tint(controlTint)
 		}
 		.displayName("Mesh Messages")
-		.description("Open your Meshtastic messages.")
+		.description("Open your messages.")
 	}
 }
 
@@ -42,7 +42,7 @@ struct MeshConnectControl: ControlWidget {
 			.tint(controlTint)
 		}
 		.displayName("Connect Radio")
-		.description("Open Meshtastic to connect to your radio.")
+		.description("Open Offgrid Chat to connect to your radio.")
 	}
 }
 
@@ -56,7 +56,7 @@ struct MeshMapControl: ControlWidget {
 			.tint(controlTint)
 		}
 		.displayName("Mesh Map")
-		.description("Open the Meshtastic node map.")
+		.description("Open the node map.")
 	}
 }
 #endif
